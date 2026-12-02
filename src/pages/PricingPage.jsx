@@ -124,7 +124,7 @@ export function PricingPage() {
     // Pro / Enterprise are marked Coming Soon on PricingPage, so only Plus is purchasable.
     if (isAutoCheckout || (paramPlan && paramPlan.toLowerCase() === 'plus')) {
       const redirectParams = new URLSearchParams(searchParams);
-      redirectParams.set('plan', 'plus');
+      redirectParams.set('plan', (paramPlan || 'plus').toLowerCase());
       redirectParams.set('cycle', paramCycle || 'yearly');
       if (paramEmail) redirectParams.set('email', paramEmail);
       navigate(`/checkout?${redirectParams.toString()}`, { replace: true });
@@ -162,7 +162,7 @@ export function PricingPage() {
     };
 
     loadPlans();
-  }, [isAutoCheckout, paramPlan, paramCycle, paramEmail, navigate]);
+  }, [isAutoCheckout, paramPlan, paramCycle, paramEmail, searchParams, navigate]);
 
   return (
     <PageContainer

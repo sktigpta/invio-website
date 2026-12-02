@@ -64,9 +64,13 @@ export function HowItWorksSection() {
   return (
     <section
       id="how-it-works"
-      className="w-full bg-white py-16 sm:py-24 px-6 sm:px-8 border-b border-slate-200"
+      className="relative w-full bg-white bg-dot-grid py-16 sm:py-24 px-6 sm:px-8 border-b border-slate-200 overflow-hidden"
     >
-      <div className="max-w-[1200px] mx-auto">
+      <div
+        className="absolute inset-0 bg-gradient-to-b from-white via-transparent to-white pointer-events-none"
+        aria-hidden="true"
+      />
+      <div className="relative z-10 max-w-[1200px] mx-auto">
         <div className="max-w-3xl mx-auto text-center mb-12 sm:mb-14">
           <span className="text-[11px] font-bold uppercase tracking-wider text-[#7C3AED] bg-purple-100/70 border border-purple-200/80 px-3 py-1 rounded-full inline-block mb-4">
             EASY TO START
@@ -86,12 +90,20 @@ export function HowItWorksSection() {
             return (
               <div
                 key={item.step}
+                role="button"
+                tabIndex={0}
                 onMouseEnter={() => setActiveStep(item.step)}
                 onClick={() => setActiveStep(item.step)}
-                className={`p-6 rounded-squircle border transition-all duration-300 flex flex-col justify-between gap-4 cursor-pointer ${
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setActiveStep(item.step);
+                  }
+                }}
+                className={`group p-6 rounded-squircle border surface-card-interactive flex flex-col justify-between gap-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3AED] ${
                   isSelected
-                    ? 'bg-white border-[#7C3AED]/60 shadow-lg shadow-purple-900/5 -translate-y-0.5'
-                    : 'bg-slate-50/70 border-slate-200/80 hover:bg-white hover:border-slate-300'
+                    ? 'bg-white border-[#7C3AED]/60 shadow-xl shadow-purple-900/10 -translate-y-1 ring-1 ring-[#7C3AED]/10'
+                    : 'bg-white/90 border-slate-200/80 hover:bg-white hover:border-[#7C3AED]/30'
                 }`}
               >
                 <div>

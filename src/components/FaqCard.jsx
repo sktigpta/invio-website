@@ -1,4 +1,4 @@
-import { ChevronDownIcon, ChevronUpIcon } from './Icons';
+import { ChevronDownIcon } from './Icons';
 
 export function FaqCard({
   id,
@@ -16,8 +16,8 @@ export function FaqCard({
     <div
       className={`border rounded-squircle-sm bg-white overflow-hidden transition-all duration-200 ${
         isOpen
-          ? 'border-[#7C3AED]/40 shadow-sm ring-1 ring-[#7C3AED]/10'
-          : 'border-slate-200/90 hover:border-slate-300 hover:shadow-sm'
+          ? 'border-[#7C3AED]/45 shadow-md shadow-purple-900/5 ring-1 ring-[#7C3AED]/10'
+          : 'border-slate-200/90 hover:border-[#7C3AED]/30 hover:shadow-sm'
       } ${className}`}
     >
       <button
@@ -44,18 +44,14 @@ export function FaqCard({
         </div>
 
         <div
-          className={`size-6 rounded-full flex items-center justify-center shrink-0 transition-all ${
+          className={`size-6 rounded-full flex items-center justify-center shrink-0 transition-transform duration-200 ${
             isOpen
-              ? 'bg-purple-100/70 text-[#7C3AED]'
-              : 'bg-slate-100/70 text-slate-400 group-hover:text-slate-600 group-hover:bg-slate-100'
+              ? 'bg-purple-100/80 text-[#7C3AED] rotate-180'
+              : 'bg-slate-100/80 text-slate-400 group-hover:text-[#7C3AED] group-hover:bg-purple-50'
           }`}
           aria-hidden="true"
         >
-          {isOpen ? (
-            <ChevronUpIcon className="size-3.5 text-[#7C3AED]" />
-          ) : (
-            <ChevronDownIcon className="size-3.5 text-slate-500" />
-          )}
+          <ChevronDownIcon className="size-3.5" />
         </div>
       </button>
 

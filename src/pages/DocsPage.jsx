@@ -287,38 +287,106 @@ export function DocsPage() {
   const renderDocHubOverview = () => (
     <>
       <p>
-        Welcome to the official <strong>Invio Invoice</strong> documentation. Pick any guide below to install the app, connect receipt printers or barcode scanners, turn on POS or Restaurant add-ons, and back up your shop records.
+        Welcome to the official <strong>Invio Invoice</strong> documentation. Browse the guide tree below to install the app, connect receipt printers or barcode scanners, turn on POS or Restaurant add-ons, and back up your shop records.
       </p>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 my-4 not-prose">
-        {DOC_CATEGORIES.map((cat) => (
-          <div
-            key={cat.id}
-            className="p-4 rounded-xl border border-slate-200/90 bg-slate-50/50 space-y-2"
-          >
-            <h2 className="text-xs font-bold uppercase tracking-wider text-slate-900">
-              {cat.name}
-            </h2>
-            <ul className="space-y-1.5">
-              {cat.steps.map((step) => (
-                <li key={step.id}>
-                  <Link
-                    to={`/docs/${step.id}`}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      handleSelectDoc(step.id);
-                    }}
-                    className="text-xs text-[#7C3AED] hover:underline font-medium inline-flex items-baseline gap-1.5"
-                  >
-                    <span className="font-mono text-[10px] text-slate-400">{step.stepNumber}.</span>
-                    <span>{step.title}</span>
-                  </Link>
-                  <p className="text-[11px] text-slate-500 pl-4">{step.shortDesc}</p>
-                </li>
-              ))}
-            </ul>
+      <div className="my-5 not-prose font-sans">
+        <div className="flex items-center justify-between pb-2.5 mb-2 border-b border-slate-200/80">
+          <div className="flex items-center gap-2 text-xs font-bold text-slate-900">
+            <span className="inline-block size-2 rounded-full bg-[#7C3AED]" aria-hidden="true" />
+            <span>Invio Documentation Tree</span>
+            <span className="text-[10px] font-mono font-semibold text-slate-400">
+              ({ALL_DOC_STEPS.length} guides)
+            </span>
           </div>
-        ))}
+          <div className="flex items-center gap-3 text-[11px] font-semibold">
+            <button
+              type="button"
+              onClick={() =>
+                setOpenCategories(
+                  Object.fromEntries(DOC_CATEGORIES.map((c) => [c.id, true]))
+                )
+              }
+              className="text-slate-500 hover:text-[#7C3AED] transition-colors cursor-pointer"
+            >
+              Expand all
+            </button>
+            <button
+              type="button"
+              onClick={() =>
+                setOpenCategories(
+                  Object.fromEntries(DOC_CATEGORIES.map((c) => [c.id, false]))
+                )
+              }
+              className="text-slate-500 hover:text-[#7C3AED] transition-colors cursor-pointer"
+            >
+              Collapse all
+            </button>
+          </div>
+        </div>
+
+        <ul role="tree" aria-label="Documentation guides" className="space-y-1.5 pl-1">
+          {DOC_CATEGORIES.map((cat) => {
+            const isExpanded = openCategories[cat.id] !== false;
+            return (
+              <li key={cat.id} role="treeitem" aria-expanded={isExpanded} className="select-none">
+                <button
+                  type="button"
+                  onClick={() => toggleCategory(cat.id)}
+                  className="w-full flex items-center gap-2 py-1.5 px-1.5 rounded-md hover:bg-slate-50 text-left transition-colors cursor-pointer group"
+                >
+                  <ChevronDownIcon
+                    className={`size-3.5 text-slate-400 group-hover:text-slate-700 transition-transform duration-150 shrink-0 ${
+                      isExpanded ? 'rotate-0' : '-rotate-90'
+                    }`}
+                  />
+                  <span className="text-xs font-bold uppercase tracking-wider text-slate-900">
+                    {cat.name}
+                  </span>
+                  <span className="text-[10px] font-mono text-slate-400">
+                    ({cat.steps.length})
+                  </span>
+                </button>
+
+                {isExpanded && (
+                  <ul
+                    role="group"
+                    className="ml-3 pl-4 border-l border-slate-200 space-y-0.5 mt-0.5 mb-2"
+                  >
+                    {cat.steps.map((step) => (
+                      <li key={step.id} role="treeitem" className="relative">
+                        <span
+                          aria-hidden="true"
+                          className="absolute -left-4 top-3.5 w-3 border-t border-slate-200"
+                        />
+                        <Link
+                          to={`/docs/${step.id}`}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            handleSelectDoc(step.id);
+                          }}
+                          className="group flex flex-col sm:flex-row sm:items-baseline sm:gap-2 py-1.5 px-2 rounded-md hover:bg-purple-50/60 transition-colors"
+                        >
+                          <span className="inline-flex items-baseline gap-1.5 shrink-0">
+                            <span className="font-mono text-[10px] text-slate-400 group-hover:text-[#7C3AED]">
+                              {String(step.stepNumber).padStart(2, '0')}.
+                            </span>
+                            <span className="text-xs font-semibold text-[#7C3AED] group-hover:underline">
+                              {step.title}
+                            </span>
+                          </span>
+                          <span className="text-[11px] text-slate-500 leading-snug">
+                            — {step.shortDesc}
+                          </span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </>
   );

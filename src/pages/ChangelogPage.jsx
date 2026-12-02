@@ -1061,10 +1061,10 @@ export function ChangelogPage() {
    * If newer versions exist on GitHub, they are automatically merged into the list
    * and the Jump-To navigation bar updates without requiring manual page edits.
    */
-  const fetchLiveReleases = useCallback(async () => {
+  const fetchLiveReleases = useCallback(async (signal) => {
     setIsLoading(true);
     try {
-      const res = await fetch(`${API_BASE_URL}/api/download/meta/releases`);
+      const res = await fetch(`${API_BASE_URL}/api/download/meta/releases`, { signal });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
 
@@ -1075,9 +1075,13 @@ export function ChangelogPage() {
           // Build a merged release list keyed by tag
           const releaseMap = new Map();
 
-          // 1. Preload curated fallbacks
+          // 1. Preload curated fallbacks (clear isLatest; recomputed after merge)
           prevList.forEach((rel) => {
-            releaseMap.set(rel.tag, rel);
+            releaseMap.set(rel.tag, {
+              ...rel,
+              isLatest: false,
+              name: rel.name ? rel.name.replace(/\s*\(Latest Production Release\)$/i, '') : `Version ${rel.version}`,
+            });
           });
 
           // 2. Merge live release metadata from GitHub
@@ -1134,32 +1138,49 @@ export function ChangelogPage() {
           });
 
           // Convert back to sorted array (latest first)
-          return Array.from(releaseMap.values()).sort((a, b) => {
-            // Semantic version sort descending
-            const vA = a.version.split('.').map(Number);
-            const vB = b.version.split('.').map(Number);
+          const sorted = Array.from(releaseMap.values()).sort((a, b) => {
+            // Semantic version sort descending (strip prerelease suffixes before numeric parse)
+            const parseCore = (v) => String(v || '0').split('-')[0].split('.').map((n) => parseInt(n, 10) || 0);
+            const vA = parseCore(a.version);
+            const vB = parseCore(b.version);
             for (let i = 0; i < Math.max(vA.length, vB.length); i++) {
               const diff = (vB[i] || 0) - (vA[i] || 0);
               if (diff !== 0) return diff;
             }
+            // Prefer non-prerelease over prerelease for equal core versions
+            const aPre = String(a.version || '').includes('-');
+            const bPre = String(b.version || '').includes('-');
+            if (aPre !== bPre) return aPre ? 1 : -1;
             return 0;
           });
+          if (sorted.length > 0) {
+            sorted[0] = {
+              ...sorted[0],
+              isLatest: true,
+              name: `Version ${sorted[0].version} (Latest Production Release)`,
+            };
+          }
+          return sorted;
         });
       }
     } catch (err) {
-      console.warn('[ChangelogPage] Using offline fallback release catalogue:', err);
+      if (err?.name !== 'AbortError') {
+        console.warn('[ChangelogPage] Using offline fallback release catalogue:', err);
+      }
     } finally {
       setIsLoading(false);
     }
   }, []);
 
   useEffect(() => {
-    fetchLiveReleases();
+    const controller = new AbortController();
+    fetchLiveReleases(controller.signal);
+    return () => controller.abort();
   }, [fetchLiveReleases]);
 
   return (
     <A4DocLayout
-      title="Invio Desktop Release Notes &amp; Version History"
+      title="Invio Desktop Release Notes & Version History"
       subtitle="Official release documentation, verified distribution binaries, and hardware specifications • Published by Timrio • Last updated: November 2026"
     >
       {/* Sticky, Horizontal Scrollable Jump-To Navigation (Auto-Populates for Every Release) */}

@@ -58,8 +58,15 @@ export function CheckoutPage() {
 
   const paramEmail = searchParams.get('email') || '';
   const paramCycle = searchParams.get('cycle') || 'yearly';
-  const selectedPlanId = 'plus';
-  const selectedPlanName = 'Invio Plus';
+  const rawParamPlan = (searchParams.get('plan') || 'plus').trim().toLowerCase();
+  const selectedPlanId =
+    rawParamPlan === 'enterprise' ? 'enterprise' : rawParamPlan === 'pro' ? 'pro' : 'plus';
+  const selectedPlanName =
+    selectedPlanId === 'enterprise'
+      ? 'Invio Enterprise'
+      : selectedPlanId === 'pro'
+      ? 'Invio Pro'
+      : 'Invio Plus';
   const paramCoupon = searchParams.get('coupon') || searchParams.get('discount') || searchParams.get('promo') || '';
   const isFromDesktop = Boolean(paramEmail || searchParams.get('source') === 'desktop');
 
@@ -320,7 +327,7 @@ export function CheckoutPage() {
             validity: billingCycle,
             businessName: effectiveBiz,
             firstName: effectiveName || undefined,
-            password: password || undefined,
+            password: currentUser ? undefined : password || undefined,
           });
 
           setPaying(false);
@@ -503,7 +510,12 @@ export function CheckoutPage() {
       return;
     }
 
-    if (!password || password.length < 6) {
+    if (authTab === 'login') {
+      if (!password) {
+        setAuthError('Please enter your password.');
+        return;
+      }
+    } else if (!password || password.length < 6) {
       setAuthError('Password must be at least 6 characters.');
       return;
     }
@@ -655,17 +667,17 @@ export function CheckoutPage() {
           </div>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-            <Link
-              to="/download"
+            <a
+              href="invio://refresh-account?page=extensions"
               className="w-full sm:w-auto py-2.5 px-6 bg-[#7C3AED] hover:bg-[#6D28D9] text-white rounded-full font-semibold text-xs sm:text-sm transition-colors shadow-sm text-center cursor-pointer"
             >
-              Download Desktop App
-            </Link>
+              Open Invio Desktop
+            </a>
             <Link
-              to="/"
+              to="/download"
               className="w-full sm:w-auto py-2.5 px-6 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-full font-semibold text-xs sm:text-sm transition-colors text-center cursor-pointer"
             >
-              Back to Home
+              Download App
             </Link>
           </div>
         </div>
@@ -1066,9 +1078,16 @@ export function CheckoutPage() {
                   </div>
 
                   <div className="space-y-2.5 pt-2">
+                    <a
+                      href="invio://refresh-account?page=extensions"
+                      className="w-full py-3 px-5 bg-[#7C3AED] hover:bg-[#6D28D9] text-white rounded-full font-semibold text-xs sm:text-sm transition-all shadow-sm flex items-center justify-center gap-2 text-center cursor-pointer"
+                    >
+                      Open Invio Desktop
+                    </a>
+
                     <Link
                       to="/download"
-                      className="w-full py-3 px-5 bg-[#7C3AED] hover:bg-[#6D28D9] text-white rounded-full font-semibold text-xs sm:text-sm transition-all shadow-sm flex items-center justify-center gap-2 text-center cursor-pointer"
+                      className="w-full py-2.5 px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-full font-semibold text-xs sm:text-sm transition-colors flex items-center justify-center gap-2 text-center cursor-pointer"
                     >
                       Download Desktop App
                     </Link>
@@ -1076,7 +1095,7 @@ export function CheckoutPage() {
                     <button
                       type="button"
                       onClick={handleSwitchAccount}
-                      className="w-full py-2.5 px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-full font-semibold text-xs sm:text-sm transition-colors text-center cursor-pointer"
+                      className="w-full py-2 px-4 text-slate-500 hover:text-slate-800 rounded-full font-medium text-xs transition-colors text-center cursor-pointer"
                     >
                       Sign In with Another Account
                     </button>

@@ -70,9 +70,13 @@ export function WhyInvioAndFaqSection() {
   return (
     <section
       id="why-invio"
-      className="w-full bg-slate-50/50 py-16 sm:py-24 px-6 sm:px-8"
+      className="relative w-full bg-slate-50/50 bg-dot-grid py-16 sm:py-24 px-6 sm:px-8 overflow-hidden"
     >
-      <div className="max-w-[1200px] mx-auto space-y-16 sm:space-y-20">
+      <div
+        className="absolute inset-0 bg-gradient-to-b from-slate-50/90 via-transparent to-slate-50/90 pointer-events-none"
+        aria-hidden="true"
+      />
+      <div className="relative z-10 max-w-[1200px] mx-auto space-y-16 sm:space-y-20">
         {/* 1. Comparison - Clean Unified Split (No Gap, No Inner Border Radius, Matching Rhythm) */}
         <div>
           <div className="max-w-3xl mx-auto text-center mb-10 sm:mb-12">
@@ -174,7 +178,7 @@ export function WhyInvioAndFaqSection() {
               <Link
                 key={item.to}
                 to={item.to}
-                className="px-4 py-2 rounded-full bg-white hover:bg-purple-50 text-xs sm:text-sm font-semibold text-slate-700 hover:text-[#7C3AED] transition-all shadow-[0_2px_8px_rgba(0,0,0,0.04)] hover:shadow-sm"
+                className="px-4 py-2 rounded-full bg-white hover:bg-purple-50 border border-slate-200/80 hover:border-purple-200 text-xs sm:text-sm font-semibold text-slate-700 hover:text-[#7C3AED] pill-interactive shadow-[0_2px_8px_rgba(0,0,0,0.04)]"
               >
                 {item.label}
               </Link>
@@ -198,10 +202,10 @@ export function WhyInvioAndFaqSection() {
           <div className="mt-6 text-center">
             <Link
               to="/faq"
-              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#7C3AED] hover:underline"
+              className="group inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#7C3AED] hover:underline"
             >
               <span>View all frequently asked questions</span>
-              <span aria-hidden="true">→</span>
+              <span className="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>
             </Link>
           </div>
         </div>

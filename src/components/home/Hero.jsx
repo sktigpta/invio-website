@@ -53,9 +53,13 @@ export function Hero() {
         <div className="absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-white via-white/80 to-transparent" />
       </div>
 
-      {/* Soft Ambient Radial Violet Glow */}
+      {/* Soft Ambient Radial Violet Glow & Subtle Architectural Dot Texture */}
       <div
-        className="absolute top-0 left-0 w-[500px] h-[500px] bg-[#7C3AED]/5 rounded-full blur-3xl pointer-events-none z-10"
+        className="absolute inset-0 bg-dot-grid [mask-image:radial-gradient(ellipse_at_top_left,black_20%,transparent_70%)] pointer-events-none z-0"
+        aria-hidden="true"
+      />
+      <div
+        className="absolute -top-12 -left-12 w-[540px] h-[540px] bg-[#7C3AED]/[0.06] rounded-full blur-3xl pointer-events-none z-10"
         aria-hidden="true"
       />
 
@@ -142,7 +146,7 @@ export function Hero() {
                     href={MICROSOFT_STORE_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="h-12 px-7 bg-[#7C3AED] hover:bg-[#6D28D9] active:scale-[0.98] text-white text-xs sm:text-sm font-semibold rounded-full shadow-md hover:shadow-purple-200/80 transition-all flex items-center justify-center gap-2.5 cursor-pointer"
+                    className="h-12 px-7 bg-[#7C3AED] hover:bg-[#6D28D9] btn-tactile text-white text-xs sm:text-sm font-semibold rounded-full flex items-center justify-center gap-2.5 cursor-pointer"
                     title="Get from Microsoft Store"
                   >
                     <MicrosoftStoreIcon className="size-4 shrink-0" />
@@ -152,7 +156,7 @@ export function Hero() {
                   <button
                     type="button"
                     onClick={() => openDownloadModal(PLATFORM_DOWNLOADS.windows)}
-                    className="h-12 px-5 bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 text-xs sm:text-sm font-medium rounded-full shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
+                    className="h-12 px-5 bg-white hover:bg-slate-50 border border-slate-300 hover:border-slate-400 text-slate-700 hover:text-slate-900 text-xs sm:text-sm font-medium rounded-full pill-interactive shadow-sm flex items-center justify-center gap-2 cursor-pointer"
                     title="Download for Windows"
                   >
                     <DownloadIcon className="size-3.5 text-slate-500" />
@@ -163,7 +167,7 @@ export function Hero() {
                 <button
                   type="button"
                   onClick={handleDownload}
-                  className="h-12 px-8 bg-[#7C3AED] hover:bg-[#6D28D9] active:scale-[0.98] text-white text-xs sm:text-sm font-semibold rounded-full shadow-md hover:shadow-purple-200/80 transition-all flex items-center justify-center gap-2.5 cursor-pointer"
+                  className="h-12 px-8 bg-[#7C3AED] hover:bg-[#6D28D9] btn-tactile text-white text-xs sm:text-sm font-semibold rounded-full flex items-center justify-center gap-2.5 cursor-pointer"
                 >
                   {getOsIcon(selectedOSId)}
                   <span>Download for {selectedOSId === 'mac' ? 'Mac' : currentOS.name}</span>

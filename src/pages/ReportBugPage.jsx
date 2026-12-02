@@ -18,6 +18,7 @@ export function ReportBugPage() {
   const [stepsToReproduce, setStepsToReproduce] = useState('');
   const [email, setEmail] = useState('');
   const [logs, setLogs] = useState('');
+  const [attachments, setAttachments] = useState([]);
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
   const [createdTicket, setCreatedTicket] = useState(null);
@@ -55,6 +56,7 @@ export function ReportBugPage() {
         stepsToReproduce,
         email,
         logs,
+        attachments,
       });
       setCreatedTicket(res.ticketId || res.report?.ticketId || 'BUG-REGISTERED');
     } catch (err) {
@@ -169,6 +171,7 @@ export function ReportBugPage() {
                     setDescription('');
                     setStepsToReproduce('');
                     setLogs('');
+                    setAttachments([]);
                   }}
                   className="w-full sm:w-auto px-5 py-2.5 bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 text-xs font-semibold rounded-xl transition cursor-pointer"
                 >
@@ -290,7 +293,7 @@ export function ReportBugPage() {
                   rows={2}
                   value={stepsToReproduce}
                   onChange={(e) => setStepsToReproduce(e.target.value)}
-                  placeholder="1. Open Invoices tab&#10;2. Click New Invoice&#10;3. Click Save &amp; Print"
+                  placeholder={'1. Open Invoices tab\n2. Click New Invoice\n3. Click Save & Print'}
                   className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-[#7C3AED] text-slate-800"
                 />
               </div>
@@ -321,6 +324,44 @@ export function ReportBugPage() {
                     className="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-[#7C3AED] text-slate-800"
                   />
                 </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  Screenshots or Log Files (Optional, up to 5 files)
+                </label>
+                <input
+                  type="file"
+                  multiple
+                  accept="image/*,.log,.txt,.pdf"
+                  onChange={(e) => {
+                    const files = Array.from(e.target.files || []).slice(0, 5);
+                    const maxSingleBytes = 10 * 1024 * 1024;
+                    const maxTotalBytes = 25 * 1024 * 1024;
+                    const oversized = files.find((f) => f.size > maxSingleBytes);
+                    const totalBytes = files.reduce((sum, f) => sum + f.size, 0);
+                    if (oversized) {
+                      setErrorMsg(`File "${oversized.name}" exceeds the 10 MB per-file limit.`);
+                      e.target.value = '';
+                      setAttachments([]);
+                      return;
+                    }
+                    if (totalBytes > maxTotalBytes) {
+                      setErrorMsg('Total attachment size must not exceed 25 MB.');
+                      e.target.value = '';
+                      setAttachments([]);
+                      return;
+                    }
+                    setErrorMsg('');
+                    setAttachments(files);
+                  }}
+                  className="w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-purple-50 file:text-[#7C3AED] hover:file:bg-purple-100 cursor-pointer"
+                />
+                {attachments.length > 0 && (
+                  <p className="mt-1 text-[11px] text-slate-500">
+                    {attachments.length} file(s) selected: {attachments.map((f) => f.name).join(', ')}
+                  </p>
+                )}
               </div>
 
               <div className="pt-2">

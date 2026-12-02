@@ -2039,7 +2039,7 @@ export function InvoiceGeneratorTool({ isOverview = false }) {
       </div>
 
       {/* Right Printable Invoice Preview */}
-      <aside className="w-full lg:w-80 xl:w-96 h-full border-t lg:border-t-0 lg:border-l border-slate-200 bg-white flex flex-col justify-between shrink-0 overflow-hidden printable-slip-target text-xs">
+      <aside className="w-full lg:w-80 xl:w-96 lg:h-full border-t lg:border-t-0 lg:border-l border-slate-200 bg-white flex flex-col shrink-0 overflow-hidden printable-slip-target text-xs">
         <div className="w-full h-14 px-5 border-b border-slate-200 shrink-0 flex items-center justify-between bg-white no-print">
           <div>
             <h3 className="text-xs font-bold uppercase tracking-wider text-slate-800">Live Invoice Preview</h3>
@@ -2047,82 +2047,80 @@ export function InvoiceGeneratorTool({ isOverview = false }) {
           <span className="text-[10px] text-slate-400 font-mono font-semibold">{invoiceNumber || 'INV'}</span>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-5 flex flex-col justify-between">
-          <div>
-            <SlipPrintHeader
-              title={`TAX INVOICE • ${invoiceNumber || 'INV'}`}
-              refPrefix="INV"
-              subtitle={`${sellerName}${sellerGstin ? ` • GSTIN: ${sellerGstin}` : ''}`}
-            />
+        <div className="flex-1 min-h-0 overflow-y-auto p-5">
+          <SlipPrintHeader
+            title={`TAX INVOICE • ${invoiceNumber || 'INV'}`}
+            refPrefix="INV"
+            subtitle={`${sellerName}${sellerGstin ? ` • GSTIN: ${sellerGstin}` : ''}`}
+          />
 
-            <div className="mb-3 pb-2 border-b border-slate-100">
-              <div className="font-bold text-slate-900">{sellerName || 'Your Business'}</div>
-              {sellerGstin && <div className="text-[10px] font-mono text-slate-500">GSTIN: {sellerGstin}</div>}
-              <div className="text-[11px] text-slate-600 mt-1">
-                Bill To: <strong className="text-slate-900">{customerName || 'Customer'}</strong>
-              </div>
-            </div>
-
-            <div className="space-y-1.5 pb-3 border-b border-slate-100">
-              {items.map((item) => {
-                const lineTotal = Math.max(0, Number(item.qty) || 0) * Math.max(0, Number(item.price) || 0);
-                return (
-                  <div key={item.id} className="flex justify-between gap-2 text-xs">
-                    <span className="text-slate-700 truncate">
-                      {item.name || 'Item'} <span className="text-slate-400">×{item.qty || 0}</span>
-                    </span>
-                    <strong className="text-slate-900 shrink-0">{fmt(lineTotal)}</strong>
-                  </div>
-                );
-              })}
-            </div>
-
-            <div className="flex flex-col gap-1.5 pt-3 text-xs">
-              <div className="flex justify-between text-slate-600">
-                <span>Subtotal:</span>
-                <strong className="text-slate-900">{fmt(summary.subtotal)}</strong>
-              </div>
-              {summary.disc > 0 && (
-                <div className="flex justify-between text-emerald-700">
-                  <span>Discount:</span>
-                  <strong>−{fmt(summary.disc)}</strong>
-                </div>
-              )}
-              <div className="flex justify-between text-slate-600">
-                <span>Tax / GST ({taxRate}%):</span>
-                <strong className="text-slate-900">{fmt(summary.tax)}</strong>
-              </div>
+          <div className="mb-3 pb-2 border-b border-slate-100">
+            <div className="font-bold text-slate-900">{sellerName || 'Your Business'}</div>
+            {sellerGstin && <div className="text-[10px] font-mono text-slate-500">GSTIN: {sellerGstin}</div>}
+            <div className="text-[11px] text-slate-600 mt-1">
+              Bill To: <strong className="text-slate-900">{customerName || 'Customer'}</strong>
             </div>
           </div>
 
-          <div className="pt-4 mt-auto">
-            <div className="p-4 bg-[#F5F3FF] border border-[#DDD6FE] rounded-xl mb-3 print:bg-transparent print:border-y-2 print:border-x-0 print:border-slate-900 print:rounded-none print:p-2 print:my-2 print:shadow-none flex items-center justify-between">
-              <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-purple-900 print:text-slate-900 block font-mono">Total Amount</span>
-                <span className="text-2xl font-black text-[#7C3AED] print:text-slate-900 font-heading leading-tight print:font-mono print:text-base">{fmt(summary.total)}</span>
+          <div className="space-y-1.5 pb-3 border-b border-slate-100">
+            {items.map((item) => {
+              const lineTotal = Math.max(0, Number(item.qty) || 0) * Math.max(0, Number(item.price) || 0);
+              return (
+                <div key={item.id} className="flex justify-between gap-2 text-xs">
+                  <span className="text-slate-700 truncate">
+                    {item.name || 'Item'} <span className="text-slate-400">×{item.qty || 0}</span>
+                  </span>
+                  <strong className="text-slate-900 shrink-0">{fmt(lineTotal)}</strong>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="flex flex-col gap-1.5 pt-3 text-xs">
+            <div className="flex justify-between text-slate-600">
+              <span>Subtotal:</span>
+              <strong className="text-slate-900">{fmt(summary.subtotal)}</strong>
+            </div>
+            {summary.disc > 0 && (
+              <div className="flex justify-between text-emerald-700">
+                <span>Discount:</span>
+                <strong>−{fmt(summary.disc)}</strong>
               </div>
+            )}
+            <div className="flex justify-between text-slate-600">
+              <span>Tax / GST ({taxRate}%):</span>
+              <strong className="text-slate-900">{fmt(summary.tax)}</strong>
             </div>
+          </div>
+        </div>
 
-            <SlipPrintFooter />
-
-            <div className="grid grid-cols-2 gap-2 no-print">
-              <button
-                type="button"
-                onClick={copyBreakdown}
-                className="py-2.5 px-3 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-bold rounded-lg shadow-sm transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
-              >
-                {copied ? <CheckIcon /> : <CopyIcon />}
-                <span>{copied ? 'Copied' : 'Copy'}</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => window.print()}
-                className="py-2.5 px-3 bg-[#7C3AED] hover:bg-[#6D28D9] text-white text-xs font-bold rounded-lg shadow-sm transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
-              >
-                <PrinterIcon />
-                <span>Print / PDF</span>
-              </button>
+        <div className="shrink-0 p-4 border-t border-slate-100 bg-white">
+          <div className="p-3.5 bg-[#F5F3FF] border border-[#DDD6FE] rounded-xl mb-3 print:bg-transparent print:border-y-2 print:border-x-0 print:border-slate-900 print:rounded-none print:p-2 print:my-2 print:shadow-none flex items-center justify-between">
+            <div>
+              <span className="text-[10px] font-bold uppercase tracking-wider text-purple-900 print:text-slate-900 block font-mono">Total Amount</span>
+              <span className="text-2xl font-black text-[#7C3AED] print:text-slate-900 font-heading leading-tight print:font-mono print:text-base">{fmt(summary.total)}</span>
             </div>
+          </div>
+
+          <SlipPrintFooter />
+
+          <div className="grid grid-cols-2 gap-2 no-print">
+            <button
+              type="button"
+              onClick={copyBreakdown}
+              className="py-2.5 px-3 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-bold rounded-lg shadow-sm transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+            >
+              {copied ? <CheckIcon /> : <CopyIcon />}
+              <span>{copied ? 'Copied' : 'Copy'}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => window.print()}
+              className="py-2.5 px-3 bg-[#7C3AED] hover:bg-[#6D28D9] text-white text-xs font-bold rounded-lg shadow-sm transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+            >
+              <PrinterIcon />
+              <span>Print / PDF</span>
+            </button>
           </div>
         </div>
       </aside>

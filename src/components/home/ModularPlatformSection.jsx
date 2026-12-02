@@ -6,8 +6,13 @@ import {
 import { PuzzleIcon, CheckIcon } from '../Icons';
 import { API_BASE_URL } from '../../utils/osDetector';
 
-export function ModularPlatformSection() {
+export function ModularPlatformSection({
+  id = 'modularity',
+  asH1 = false,
+  badge = 'OFFICIAL INVIO ADD-ONS',
+} = {}) {
   const [extensions, setExtensions] = useState(OFFICIAL_EXTENSIONS_SHOWCASE);
+  const HeadingTag = asH1 ? 'h1' : 'h2';
 
   useEffect(() => {
     let active = true;
@@ -57,19 +62,19 @@ export function ModularPlatformSection() {
 
   return (
     <section
-      id="modularity"
-      className="w-full bg-white py-16 sm:py-24 px-6 sm:px-8 border-b border-slate-200"
+      id={id}
+      className="w-full bg-white py-16 sm:py-24 px-6 sm:px-8 border-b border-slate-200 scroll-mt-20"
     >
       <div className="max-w-[1200px] mx-auto">
         {/* Section Header */}
         <div className="max-w-3xl mx-auto text-center mb-14 sm:mb-16">
           <span className="text-[11px] font-bold uppercase tracking-wider text-[#7C3AED] bg-purple-100/70 border border-purple-200/80 px-3 py-1 rounded-full inline-flex items-center gap-1.5 mb-4">
             <PuzzleIcon className="size-3.5 text-[#7C3AED]" />
-            <span>OFFICIAL INVIO ADD-ONS</span>
+            <span>{badge}</span>
           </span>
-          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 mb-4 leading-tight">
+          <HeadingTag className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 mb-4 leading-tight">
             Start simple with billing. <span className="text-[#7C3AED]">Add tools as you grow.</span>
-          </h2>
+          </HeadingTag>
           <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
             Turn on POS, Customer Screen, Restaurant QR ordering, Email, or WhatsApp in 1 click—without slowing down your computer.
           </p>
@@ -119,13 +124,17 @@ export function ModularPlatformSection() {
 
                 {/* Visual Logo Card Column */}
                 <div className="flex-1 w-full flex items-center justify-center">
-                  <div className="w-full max-w-[224px] aspect-square rounded-squircle bg-white border border-slate-200/90 shadow-sm hover:shadow-md hover:border-[#7C3AED]/30 transition-all duration-300 overflow-hidden group">
+                  <div className="relative w-full max-w-[224px] aspect-square rounded-squircle bg-slate-50/70 bg-dot-grid border border-slate-200/90 surface-card-interactive hover:border-[#7C3AED]/40 overflow-hidden group">
+                    <div
+                      className="absolute inset-0 bg-gradient-to-br from-[#7C3AED]/0 via-transparent to-[#7C3AED]/0 group-hover:from-[#7C3AED]/[0.06] group-hover:to-purple-500/[0.08] transition-all duration-500 pointer-events-none"
+                      aria-hidden="true"
+                    />
                     <img
                       src={ext.logoUrl}
                       alt={`${ext.name} add-on`}
-                      className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                      className="relative z-10 w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500 ease-out"
                       loading="lazy"
-                      onError={(e) => { e.currentTarget.style.display = 'none'; }}
+                      onError={(e) => { e.currentTarget.style.opacity = '0'; }}
                     />
                   </div>
                 </div>
@@ -139,8 +148,11 @@ export function ModularPlatformSection() {
           {MODULARITY_PILLARS.map((pillar) => {
             const Icon = pillar.icon;
             return (
-              <div key={pillar.title} className="flex items-start gap-3.5">
-                <div className="size-10 rounded-squircle-sm bg-purple-50 text-[#7C3AED] flex items-center justify-center shrink-0 mt-0.5">
+              <div
+                key={pillar.title}
+                className="group flex items-start gap-3.5 p-3 -m-3 rounded-squircle-sm hover:bg-slate-50/90 transition-colors duration-200"
+              >
+                <div className="size-10 rounded-squircle-sm bg-purple-50 text-[#7C3AED] group-hover:bg-[#7C3AED] group-hover:text-white group-hover:scale-105 transition-all duration-200 flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
                   <Icon className="size-5" />
                 </div>
                 <div>

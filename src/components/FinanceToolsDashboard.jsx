@@ -122,32 +122,33 @@ export function FinanceToolsDashboard({
   };
 
   return (
-    <div className="w-full h-[calc(100dvh-64px)] mt-16 bg-[#f8fafc] flex overflow-hidden print:mt-0 print:h-auto print:overflow-visible print:block">
-      {/* Mobile Tool Selector Header (< 1024px) */}
-      <div className="lg:hidden fixed top-16 left-0 right-0 z-30 bg-white border-b border-slate-200 px-4 py-2.5 flex items-center justify-between shadow-sm no-print print:hidden">
-        <div className="flex items-center gap-2">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Tool:</span>
-          <span className="text-xs font-bold text-slate-900 truncate max-w-[200px]">{activeTool.name}</span>
+    <div className="w-full h-[calc(100dvh-64px)] mt-16 bg-[#f8fafc] flex flex-col overflow-hidden print:mt-0 print:h-auto print:overflow-visible print:block">
+      <div className="flex-1 min-h-0 flex overflow-hidden print:block print:h-auto print:overflow-visible">
+        {/* Mobile Tool Selector Header (< 1024px) */}
+        <div className="lg:hidden fixed top-16 left-0 right-0 z-30 bg-white border-b border-slate-200 px-4 py-2.5 flex items-center justify-between shadow-sm no-print print:hidden">
+          <div className="flex items-center gap-2">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Tool:</span>
+            <span className="text-xs font-bold text-slate-900 truncate max-w-[200px]">{activeTool.name}</span>
+          </div>
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="finance-tools-navigation"
+            className="py-1 px-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-md text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+          >
+            <span>{mobileMenuOpen ? 'Close Menu' : `All ${ALL_TOOLS.length} Tools`}</span>
+            <ChevronDownIcon className={`size-3 text-slate-500 transition-transform ${mobileMenuOpen ? 'rotate-180' : ''}`} />
+          </button>
         </div>
-        <button
-          type="button"
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          aria-expanded={mobileMenuOpen}
-          aria-controls="finance-tools-navigation"
-          className="py-1 px-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-md text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
-        >
-          <span>{mobileMenuOpen ? 'Close Menu' : `All ${ALL_TOOLS.length} Tools`}</span>
-          <ChevronDownIcon className={`size-3 text-slate-500 transition-transform ${mobileMenuOpen ? 'rotate-180' : ''}`} />
-        </button>
-      </div>
 
-      {/* Left Fixed Sidebar (Exact Full Height from y=64px to bottom) */}
-      <aside
-        id="finance-tools-navigation"
-        className={`w-full lg:w-72 xl:w-80 lg:h-full border-r border-slate-200 bg-white flex flex-col shrink-0 z-20 transition-all duration-200 no-print print:hidden ${
-          mobileMenuOpen ? 'fixed inset-x-0 top-[112px] bottom-0 h-[calc(100dvh-112px)] w-full bg-white flex' : 'hidden lg:flex'
-        }`}
-      >
+        {/* Left Fixed Sidebar (Exact Full Height of workspace) */}
+        <aside
+          id="finance-tools-navigation"
+          className={`w-full lg:w-72 xl:w-80 lg:h-full border-r border-slate-200 bg-white flex flex-col shrink-0 z-20 transition-all duration-200 no-print print:hidden ${
+            mobileMenuOpen ? 'fixed inset-x-0 top-[112px] bottom-0 h-[calc(100dvh-112px)] w-full bg-white flex' : 'hidden lg:flex'
+          }`}
+        >
         {/* Search Header - Exact h-14 matching middle and right headers */}
         <div className="h-14 px-4 bg-white border-b border-slate-200 shrink-0 flex items-center">
           <label htmlFor="dashboard-tools-search" className="sr-only">Search Tools</label>
@@ -247,20 +248,21 @@ export function FinanceToolsDashboard({
         </div>
       </aside>
 
-      {/* Center + Right Workspace Area (Scrollable on mobile, fixed full height on desktop) */}
-      <main className="flex-1 h-full overflow-y-auto lg:overflow-hidden bg-[#f8fafc] pt-12 lg:pt-0 print:pt-0 print:overflow-visible print:block print:w-full print:h-auto print:bg-white">
-        {isOverview && (
-          <div className="bg-purple-50/70 border-b border-purple-100 px-5 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 no-print print:hidden">
-            <h1 className="text-xs font-extrabold text-slate-900 tracking-tight">
-              Free Online Invoice Generator, GST &amp; Tax Tools Suite
-            </h1>
-            <span className="text-[11px] text-slate-600">
-              100% Free • Runs in Your Browser
-            </span>
-          </div>
-        )}
-        {renderActiveToolPanel()}
-      </main>
+        {/* Center + Right Workspace Area (Scrollable on mobile, fixed full height on desktop) */}
+        <main className="flex-1 h-full min-w-0 min-h-0 overflow-y-auto lg:overflow-hidden bg-[#f8fafc] pt-12 lg:pt-0 print:pt-0 print:overflow-visible print:block print:w-full print:h-auto print:bg-white">
+          {renderActiveToolPanel()}
+        </main>
+      </div>
+
+      {/* Tight 100%-width darker primary footer */}
+      <footer className="w-full bg-[#4C1D95] text-white px-4 sm:px-6 py-1.5 shrink-0 flex flex-wrap items-center justify-between gap-2 text-[11px] no-print print:hidden">
+        <span className="font-bold tracking-tight">
+          Free Online Invoice Generator, GST &amp; Tax Tools Suite
+        </span>
+        <span className="text-purple-100 font-medium">
+          100% Free • Runs in Your Browser
+        </span>
+      </footer>
     </div>
   );
 }

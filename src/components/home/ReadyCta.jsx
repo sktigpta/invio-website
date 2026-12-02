@@ -42,7 +42,7 @@ export function ReadyCta() {
             <Link
               key={tool.path}
               to={tool.path}
-              className="px-3.5 py-1.5 rounded-full bg-white hover:bg-purple-50 border border-slate-200 hover:border-purple-200 text-xs font-semibold text-slate-700 hover:text-[#7C3AED] transition-all shadow-sm"
+              className="px-3.5 py-1.5 rounded-full bg-white hover:bg-purple-50 border border-slate-200 hover:border-purple-200 text-xs font-semibold text-slate-700 hover:text-[#7C3AED] pill-interactive shadow-sm"
             >
               {tool.label}
             </Link>
@@ -51,15 +51,15 @@ export function ReadyCta() {
 
         <Link
           to="/tools"
-          className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#7C3AED] hover:text-[#6D28D9] hover:underline transition-colors"
+          className="group inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#7C3AED] hover:text-[#6D28D9] hover:underline transition-colors"
         >
           <span>Explore All Free Financial Tools</span>
-          <span aria-hidden="true">→</span>
+          <span className="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>
         </Link>
       </div>
 
       {/* Main Ready CTA Card */}
-      <div className="w-[90%] max-w-[1200px] mx-auto rounded-t-3xl rounded-b-none bg-slate-900 text-white p-8 sm:p-12 pb-10 sm:pb-12 text-center flex flex-col items-center justify-center relative overflow-hidden shadow-lg mb-0 border-b-0">
+      <div className="w-[90%] max-w-[1200px] mx-auto rounded-t-3xl rounded-b-none bg-slate-900 bg-dot-grid-dark text-white p-8 sm:p-12 pb-10 sm:pb-12 text-center flex flex-col items-center justify-center relative overflow-hidden shadow-xl mb-0 border-b-0">
         {/* Subtle violet ambient glow */}
         <div
           className="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-96 bg-[#7C3AED]/25 rounded-full blur-3xl pointer-events-none"
@@ -82,7 +82,7 @@ export function ReadyCta() {
                 href={MICROSOFT_STORE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="h-10 px-6 rounded-full bg-[#7C3AED] hover:bg-[#6D28D9] text-white text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer transition-colors shadow-sm select-none"
+                className="h-10 px-6 rounded-full bg-[#7C3AED] hover:bg-[#6D28D9] btn-tactile text-white text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer select-none"
                 title="Get Invio from Microsoft Store"
               >
                 <MicrosoftStoreIcon className="size-4 shrink-0" />
@@ -92,7 +92,7 @@ export function ReadyCta() {
               <button
                 type="button"
                 onClick={() => openDownloadModal(PLATFORM_DOWNLOADS.windows)}
-                className="h-10 px-5 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-medium flex items-center justify-center gap-2 cursor-pointer transition-colors border border-slate-700 select-none"
+                className="h-10 px-5 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-medium flex items-center justify-center gap-2 cursor-pointer pill-interactive border border-slate-700 hover:border-slate-500 select-none"
                 title="Download for Windows"
               >
                 <WindowsIcon className="size-3.5 shrink-0" />
@@ -103,7 +103,7 @@ export function ReadyCta() {
             <button
               type="button"
               onClick={() => openDownloadModal(activeOS)}
-              className="h-10 px-6 rounded-full bg-[#7C3AED] hover:bg-[#6D28D9] text-white text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer transition-colors shadow-sm select-none"
+              className="h-10 px-6 rounded-full bg-[#7C3AED] hover:bg-[#6D28D9] btn-tactile text-white text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer select-none"
               title={`Download Invio for ${activeOS.id === 'mac' || activeOS.id === 'macIntel' ? 'Mac' : activeOS.name}`}
             >
               {getOsIcon(activeOS.id)}

@@ -60,14 +60,11 @@ export function DownloadCard({
       setPlatform(effectivePlatform);
     }
 
-    if (detectedMobile) {
-      setPhase('thankyou');
-      return undefined;
-    }
-
-    if (effectivePlatform?.id === 'windows') {
+    if (detectedMobile || effectivePlatform?.id === 'windows') {
       setPhase('windows_options');
-      return undefined;
+      return () => {
+        if (downloadTimer.current) clearTimeout(downloadTimer.current);
+      };
     }
 
     if (autoTrigger && effectivePlatform && !effectivePlatform.isMobileFallback && !hasAutoTriggeredRef.current) {
@@ -81,7 +78,7 @@ export function DownloadCard({
     return () => {
       if (downloadTimer.current) clearTimeout(downloadTimer.current);
     };
-  }, []);
+  }, [autoTrigger, hasExplicitPlatform, initialPlatform]);
 
   const handleRetryDownload = () => {
     startPlatformDownload(platform, isWindows ? 'exe' : 'direct');

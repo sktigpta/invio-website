@@ -35,7 +35,7 @@ export function DownloadModal() {
   return (
     <div
       // z-[1000] exceeds the Navbar mobile drawer z-[999] (U4).
-      className="fixed inset-0 z-[1000] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-fadeIn"
+      className="fixed inset-0 z-[1000] flex items-center justify-center p-4 bg-slate-900/45 backdrop-blur-md backdrop-saturate-150 animate-fadeIn"
       role="dialog"
       aria-modal="true"
       aria-labelledby="download-modal-title"
@@ -43,7 +43,7 @@ export function DownloadModal() {
         if (e.target === e.currentTarget) closeDownloadModal();
       }}
     >
-      <div ref={modalRef} onMouseDown={(e) => e.stopPropagation()}>
+      <div ref={modalRef} className="animate-applePop" onMouseDown={(e) => e.stopPropagation()}>
         <DownloadCard
           initialPlatform={platform}
           autoTrigger={true}

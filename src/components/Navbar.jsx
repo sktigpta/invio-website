@@ -88,14 +88,14 @@ export function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 h-16 z-50 transition-transform duration-300 ease-out flex items-center ${
+      className={`fixed top-0 left-0 right-0 h-16 z-50 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] flex items-center ${
         hidden && !isFullWidthPage ? '-translate-y-full' : 'translate-y-0'
       } ${
         isFullWidthPage
           ? 'bg-white border-b border-slate-200 shadow-sm'
           : scrolled
-          ? 'bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm'
-          : 'bg-white/90 backdrop-blur-sm border-b border-slate-100'
+          ? 'apple-glass border-b border-slate-900/[0.06] shadow-[0_1px_12px_rgba(15,23,42,0.04)]'
+          : 'bg-white/85 backdrop-blur-md backdrop-saturate-150 border-b border-slate-100/80'
       }`}
     >
       {/* Container: 100% width on Tools & Docs page, max-w-[1200px] on all other pages */}
@@ -143,17 +143,17 @@ export function Navbar() {
 
         {/* Desktop Navigation Links: Home, Features, Pricing, FAQ, Free Tools */}
         <div className="hidden md:flex items-center gap-7">
-          <nav className="flex items-center gap-6" aria-label="Main Navigation">
+          <nav className="flex items-center gap-2" aria-label="Main Navigation">
             {navLinks.map((link) => {
               const active = isActive(link.path);
               return (
                 <Link
                   key={link.path}
                   to={link.path}
-                  className={`text-[13.5px] font-medium transition-colors relative py-1 ${
+                  className={`text-[13.5px] font-medium transition-all duration-200 relative px-3 py-1.5 rounded-full ${
                     active
                       ? 'text-[#7C3AED] font-semibold'
-                      : 'text-slate-600 hover:text-slate-900'
+                      : 'text-slate-600 hover:text-slate-900 hover:bg-slate-900/[0.04]'
                   }`}
                 >
                   {link.name}

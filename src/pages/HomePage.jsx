@@ -6,6 +6,7 @@ import { HowItWorksSection } from '../components/home/HowItWorksSection';
 import { ModularPlatformSection } from '../components/home/ModularPlatformSection';
 import { WhyInvioAndFaqSection } from '../components/home/WhyInvioAndFaqSection';
 import { ReadyCta } from '../components/home/ReadyCta';
+import { Reveal } from '../components/common/Reveal';
 
 export function HomePage() {
   useEffect(() => {
@@ -19,19 +20,29 @@ export function HomePage() {
       <Hero />
 
       {/* 2. Explore Our Features (Sticky Left Column & Filterable Grid) */}
-      <StickyFeatures />
+      <Reveal>
+        <StickyFeatures />
+      </Reveal>
 
       {/* 3. How Invio Works in 3 Simple Steps */}
-      <HowItWorksSection />
+      <Reveal>
+        <HowItWorksSection />
+      </Reveal>
 
       {/* 4. Modularity & Official Extensions Overview */}
-      <ModularPlatformSection />
+      <Reveal>
+        <ModularPlatformSection />
+      </Reveal>
 
       {/* 5. Why Invio Invoice & Top Frequently Asked Questions */}
-      <WhyInvioAndFaqSection />
+      <Reveal>
+        <WhyInvioAndFaqSection />
+      </Reveal>
 
       {/* 6. Merged Section: Free Online Finance Suite + Invoicing Ready CTA */}
-      <ReadyCta />
+      <Reveal>
+        <ReadyCta />
+      </Reveal>
     </main>
   );
 }

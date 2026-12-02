@@ -2,8 +2,8 @@ import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { applySEO } from '../utils/seoHelper';
 import { FEATURES_DATA } from '../data/featuresData';
-import { OFFICIAL_EXTENSIONS_SHOWCASE } from '../data/extensionsShowcaseData';
 import { useDownloadModal } from '../context/DownloadModalContext';
+import { ModularPlatformSection } from '../components/home/ModularPlatformSection';
 
 const CATEGORY_ACCENTS = [
   'text-[#7C3AED] bg-purple-50 border-purple-200/70',
@@ -25,86 +25,8 @@ export function FeaturesPage() {
 
   return (
     <div className="w-full bg-white text-slate-900 overflow-hidden">
-      {/* 1. Official Add-ons / Extensions (Sorted Most-Used to Least-Used) */}
-      <section id="extensions" className="w-full py-14 sm:py-20 bg-slate-50/60 border-b border-slate-200 scroll-mt-20">
-        <div className="container mx-auto px-6 sm:px-8 max-w-[1200px]">
-          <div className="max-w-3xl mx-auto text-center mb-10 sm:mb-12">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-[#7C3AED] bg-purple-100/70 border border-purple-200/80 px-3 py-1 rounded-full inline-block mb-3">
-              Add-ons &amp; Features
-            </span>
-            <h1 className="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight mb-3 leading-tight">
-              Official <span className="text-[#7C3AED]">Add-ons</span>
-            </h1>
-            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              Extra tools built into Invio, sorted from the most commonly used to specialized shop tools.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {OFFICIAL_EXTENSIONS_SHOWCASE.map((ext, index) => {
-              const isLastOdd =
-                OFFICIAL_EXTENSIONS_SHOWCASE.length % 2 === 1 &&
-                index === OFFICIAL_EXTENSIONS_SHOWCASE.length - 1;
-
-              return (
-                <article
-                  key={ext.id}
-                  className={`p-6 sm:p-7 rounded-squircle bg-white border border-slate-200/90 shadow-sm hover:border-[#7C3AED]/40 hover:shadow-md transition-all ${
-                    isLastOdd ? 'md:col-span-2' : ''
-                  }`}
-                >
-                  <div className={isLastOdd ? 'flex flex-col lg:flex-row lg:items-start gap-6 lg:gap-10' : 'space-y-4'}>
-                    <div className={isLastOdd ? 'lg:w-5/12 space-y-3' : 'space-y-3'}>
-                      <div className="flex items-center justify-between gap-3">
-                        <div className="flex items-center gap-3.5">
-                          <div className="size-11 rounded-squircle-sm overflow-hidden shrink-0 border border-slate-100 bg-slate-50">
-                            <img
-                              src={ext.logoUrl}
-                              alt={`${ext.name} logo`}
-                              className="w-full h-full object-cover"
-                              loading="lazy"
-                              onError={(e) => { e.currentTarget.style.display = 'none'; }}
-                            />
-                          </div>
-                          <div>
-                            <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 leading-tight">
-                              {ext.name}
-                            </h2>
-                            <span className="text-xs font-medium text-slate-500">{ext.category}</span>
-                          </div>
-                        </div>
-
-                        <span
-                          className={`text-[10px] font-bold uppercase px-2.5 py-1 rounded-full border shrink-0 ${
-                            ext.tier === 'Free'
-                              ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                              : 'bg-purple-50 text-[#7C3AED] border-purple-200'
-                          }`}
-                        >
-                          {ext.tier}{ext.status === 'Beta' ? ' · Beta' : ''}
-                        </span>
-                      </div>
-
-                      <p className="text-sm text-slate-600 leading-relaxed">
-                        {ext.summary}
-                      </p>
-                    </div>
-
-                    <ul className={`space-y-2 ${isLastOdd ? 'lg:w-7/12' : ''}`}>
-                      {ext.highlights.map((item) => (
-                        <li key={item} className="flex items-start gap-2.5 text-sm text-slate-700">
-                          <span className="size-1.5 rounded-full bg-[#7C3AED] mt-2 shrink-0" />
-                          <span className="leading-relaxed">{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+      {/* 1. Official Add-ons / Extensions (Same alternating showcase as Home Page) */}
+      <ModularPlatformSection id="extensions" asH1={true} badge="Add-ons & Features" />
 
       {/* 2. All Core Features (After Extensions) */}
       <section id="all-features" className="w-full pt-14 sm:pt-20 bg-white scroll-mt-20">

@@ -3,13 +3,49 @@ import { Link } from 'react-router-dom';
 import { FEATURES_DATA } from '../../data/featuresData';
 import { InteractiveTabs } from '../common/InteractiveTabs';
 
-const ICON_ACCENTS = [
-  'bg-purple-50/90 text-[#7C3AED]',
-  'bg-sky-50/90 text-sky-600',
-  'bg-emerald-50/90 text-emerald-600',
-  'bg-amber-50/90 text-amber-600',
-  'bg-indigo-50/90 text-indigo-600',
-  'bg-rose-50/90 text-rose-600',
+const CARD_THEMES = [
+  {
+    icon: 'bg-purple-100/90 text-[#7C3AED]',
+    cardBg: 'bg-purple-50/85 hover:bg-purple-100/90',
+    expandedBg: 'bg-purple-100/95',
+    scrim: 'from-purple-50/95 via-purple-50/60 to-transparent',
+    pill: 'bg-purple-100/80 text-[#7C3AED]',
+  },
+  {
+    icon: 'bg-sky-100/90 text-sky-600',
+    cardBg: 'bg-sky-50/85 hover:bg-sky-100/90',
+    expandedBg: 'bg-sky-100/95',
+    scrim: 'from-sky-50/95 via-sky-50/60 to-transparent',
+    pill: 'bg-sky-100/80 text-sky-700',
+  },
+  {
+    icon: 'bg-emerald-100/90 text-emerald-600',
+    cardBg: 'bg-emerald-50/85 hover:bg-emerald-100/90',
+    expandedBg: 'bg-emerald-100/95',
+    scrim: 'from-emerald-50/95 via-emerald-50/60 to-transparent',
+    pill: 'bg-emerald-100/80 text-emerald-700',
+  },
+  {
+    icon: 'bg-amber-100/90 text-amber-600',
+    cardBg: 'bg-amber-50/85 hover:bg-amber-100/90',
+    expandedBg: 'bg-amber-100/95',
+    scrim: 'from-amber-50/95 via-amber-50/60 to-transparent',
+    pill: 'bg-amber-100/80 text-amber-700',
+  },
+  {
+    icon: 'bg-indigo-100/90 text-indigo-600',
+    cardBg: 'bg-indigo-50/85 hover:bg-indigo-100/90',
+    expandedBg: 'bg-indigo-100/95',
+    scrim: 'from-indigo-50/95 via-indigo-50/60 to-transparent',
+    pill: 'bg-indigo-100/80 text-indigo-700',
+  },
+  {
+    icon: 'bg-rose-100/90 text-rose-600',
+    cardBg: 'bg-rose-50/85 hover:bg-rose-100/90',
+    expandedBg: 'bg-rose-100/95',
+    scrim: 'from-rose-50/95 via-rose-50/60 to-transparent',
+    pill: 'bg-rose-100/80 text-rose-700',
+  },
 ];
 
 const FEATURE_FILTERS = [
@@ -95,7 +131,7 @@ export function StickyFeatures() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 items-stretch">
               {features.map((feature, idx) => {
                 const Icon = feature.icon;
-                const accentClass = ICON_ACCENTS[idx % ICON_ACCENTS.length];
+                const theme = CARD_THEMES[idx % CARD_THEMES.length];
                 const isExpanded = expandedId === feature.id;
                 return (
                   <article
@@ -108,10 +144,10 @@ export function StickyFeatures() {
                       }
                     }}
                     tabIndex={0}
-                    className={`group text-left relative p-6 rounded-squircle bg-white border transition-all duration-300 flex flex-col justify-between min-h-[240px] sm:min-h-[250px] h-full overflow-hidden cursor-pointer shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3AED] ${
+                    className={`group text-left relative p-6 rounded-squircle transition-all duration-300 flex flex-col justify-between min-h-[240px] sm:min-h-[250px] h-full overflow-hidden cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3AED] ${
                       isExpanded
-                        ? 'border-[#7C3AED] shadow-xl shadow-purple-900/10 ring-1 ring-[#7C3AED]/15'
-                        : 'border-slate-200/90 hover:border-[#7C3AED]/40 hover:-translate-y-1 hover:shadow-xl hover:shadow-purple-900/10'
+                        ? `${theme.expandedBg} shadow-xl shadow-purple-900/15 -translate-y-0.5`
+                        : `${theme.cardBg} shadow-sm hover:-translate-y-1 hover:shadow-xl hover:shadow-purple-900/12`
                     }`}
                   >
                     {/* Feature Background Image */}
@@ -122,18 +158,18 @@ export function StickyFeatures() {
                           alt=""
                           loading="lazy"
                           className={`w-full h-full object-cover object-center transition-all duration-500 ${
-                            isExpanded ? 'opacity-20 scale-105' : 'opacity-55 group-hover:opacity-70 group-hover:scale-105'
+                            isExpanded ? 'opacity-25 scale-105' : 'opacity-60 group-hover:opacity-75 group-hover:scale-105'
                           }`}
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-white via-white/70 to-transparent" />
+                        <div className={`absolute inset-0 bg-gradient-to-t ${theme.scrim}`} />
                       </div>
                     )}
 
                     <div className="relative z-10 flex flex-col justify-between h-full w-full">
                       {/* Top: Icon & Accessible Expand button */}
                       <div className="flex items-center justify-between gap-2 w-full">
-                        <div className={`size-11 rounded-squircle-sm backdrop-blur-sm flex items-center justify-center group-hover:bg-[#7C3AED] group-hover:text-white group-hover:scale-105 transition-all duration-200 shrink-0 shadow-sm ${accentClass}`}>
-                          <Icon className="size-5 transition-colors duration-200" />
+                        <div className={`size-11 rounded-squircle-sm backdrop-blur-sm flex items-center justify-center group-hover:scale-105 transition-transform duration-200 shrink-0 shadow-sm ${theme.icon}`}>
+                          <Icon className="size-5" />
                         </div>
                         <button
                           type="button"
@@ -143,11 +179,7 @@ export function StickyFeatures() {
                           }}
                           aria-expanded={isExpanded}
                           aria-label={`${isExpanded ? 'Hide details for' : 'Show details for'} ${feature.title}`}
-                          className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full border transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3AED] ${
-                            isExpanded
-                              ? 'bg-purple-50 text-[#7C3AED] border-purple-200'
-                              : 'bg-white/80 text-slate-500 border-slate-200/80 group-hover:text-[#7C3AED] group-hover:border-purple-200'
-                          }`}
+                          className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3AED] ${theme.pill}`}
                         >
                           {isExpanded ? 'Less' : 'Details'}
                         </button>

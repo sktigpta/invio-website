@@ -32,11 +32,30 @@ async function fetchWithTimeout(url, options = {}, timeoutMs = 15000) {
  * @param {string} [report.logs]
  */
 export async function submitBugReport(report) {
-  const res = await fetchWithTimeout(`${apiBase()}/api/bugs`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(report),
-  });
+  const { attachments, ...fields } = report || {};
+  const files = Array.isArray(attachments) ? attachments.slice(0, 5) : [];
+
+  let fetchOptions;
+  if (files.length > 0 && typeof FormData !== 'undefined') {
+    const formData = new FormData();
+    for (const [key, val] of Object.entries(fields)) {
+      if (val !== undefined && val !== null && val !== '') {
+        formData.append(key, String(val));
+      }
+    }
+    for (const file of files) {
+      formData.append('attachments', file);
+    }
+    fetchOptions = { method: 'POST', body: formData };
+  } else {
+    fetchOptions = {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(fields),
+    };
+  }
+
+  const res = await fetchWithTimeout(`${apiBase()}/api/bugs`, fetchOptions);
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
     throw new Error(data.error || 'Failed to submit bug report. Please try again.');
