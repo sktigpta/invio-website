@@ -80,11 +80,11 @@ export function WhyInvioAndFaqSection() {
         {/* 1. Comparison - Clean Unified Split (No Gap, No Inner Border Radius, Matching Rhythm) */}
         <div>
           <div className="max-w-3xl mx-auto text-center mb-10 sm:mb-12">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-[#7C3AED] bg-purple-100/70 px-3.5 py-1 rounded-full inline-block mb-4">
-              WHAT MATTERS AT YOUR COUNTER
-            </span>
-            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 mb-4 leading-tight">
-              Why shops choose <span className="text-[#7C3AED]">Invio free invoice software</span>
+            <p className="text-xs font-medium text-[#7C3AED] mb-2">
+              Why Invio
+            </p>
+            <h2 className="text-2xl sm:text-4xl lg:text-[42px] font-semibold tracking-tight text-slate-900 mb-4 leading-[1.15]">
+              Why shops choose Invio free invoice software
             </h2>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
               Built for shopkeepers, freelancers, and growing teams who want fast billing without forced cloud subscriptions.
@@ -92,16 +92,16 @@ export function WhyInvioAndFaqSection() {
           </div>
 
           {/* Unified Comparison Container: Zero Gap, Matches Across Both Sides */}
-          <div className="bg-white rounded-3xl overflow-hidden shadow-sm max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-0">
+          <div className="bg-white rounded-3xl border border-slate-200/80 overflow-hidden shadow-xs max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-0">
             {/* Left: Invio Invoice */}
             <div className="p-6 sm:p-8 bg-white flex flex-col justify-between">
               <div>
                 <div className="mb-6">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full inline-block mb-3">
-                    Recommended for Counters
-                  </span>
-                  <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900">
-                    Invio Invoice <span className="text-sm font-semibold text-slate-500 block sm:inline">(by Timrio)</span>
+                  <p className="text-xs font-medium text-emerald-700 mb-1.5">
+                    Recommended for counters
+                  </p>
+                  <h3 className="text-xl sm:text-2xl font-semibold text-slate-900">
+                    Invio Invoice <span className="text-sm font-medium text-slate-500 block sm:inline">(by Timrio)</span>
                   </h3>
                 </div>
 
@@ -133,13 +133,13 @@ export function WhyInvioAndFaqSection() {
             </div>
 
             {/* Right: Monthly Cloud Billing Apps */}
-            <div className="p-6 sm:p-8 bg-slate-50/80 flex flex-col justify-between">
+            <div className="p-6 sm:p-8 bg-slate-50/80 flex flex-col justify-between border-t md:border-t-0 md:border-l border-slate-200/80">
               <div>
                 <div className="mb-6">
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 bg-slate-200/70 px-3 py-1 rounded-full inline-block mb-3">
-                    Traditional Cloud SaaS
-                  </span>
-                  <h3 className="text-xl sm:text-2xl font-extrabold text-slate-700">
+                  <p className="text-xs font-medium text-slate-500 mb-1.5">
+                    Traditional cloud SaaS
+                  </p>
+                  <h3 className="text-xl sm:text-2xl font-semibold text-slate-700">
                     Monthly Cloud Billing Apps
                   </h3>
                 </div>

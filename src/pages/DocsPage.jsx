@@ -249,8 +249,8 @@ export function DocsPage() {
   }, [selectedDocId]);
 
   const currentIndex = ALL_DOC_STEPS.findIndex((s) => s.id === activeDoc.id);
-  const prevDoc = !docId ? null : (currentIndex > 0 ? ALL_DOC_STEPS[currentIndex - 1] : null);
-  const nextDoc = !docId ? ALL_DOC_STEPS[0] : (currentIndex < ALL_DOC_STEPS.length - 1 ? ALL_DOC_STEPS[currentIndex + 1] : null);
+  const prevDoc = currentIndex > 0 ? ALL_DOC_STEPS[currentIndex - 1] : null;
+  const nextDoc = currentIndex < ALL_DOC_STEPS.length - 1 ? ALL_DOC_STEPS[currentIndex + 1] : null;
 
   useEffect(() => {
     applySEO(docId ? (activeDoc.seoKey || 'docs') : 'docs');
@@ -265,7 +265,7 @@ export function DocsPage() {
   const handleSelectDoc = (id) => {
     setSelectedDocId(id);
     setMobileMenuOpen(false);
-    navigate(`/docs/${id}`);
+    navigate(id === 'download' ? '/docs' : `/docs/${id}`);
   };
 
   const debouncedSearchQuery = useDebounce(searchQuery, 200);
@@ -284,115 +284,7 @@ export function DocsPage() {
     })).filter((cat) => cat.steps.length > 0);
   }, [debouncedSearchQuery]);
 
-  const renderDocHubOverview = () => (
-    <>
-      <p>
-        Welcome to the official <strong>Invio Invoice</strong> documentation. Browse the guide tree below to install the app, connect receipt printers or barcode scanners, turn on POS or Restaurant add-ons, and back up your shop records.
-      </p>
-
-      <div className="my-5 not-prose font-sans">
-        <div className="flex items-center justify-between pb-2.5 mb-2 border-b border-slate-200/80">
-          <div className="flex items-center gap-2 text-xs font-bold text-slate-900">
-            <span className="inline-block size-2 rounded-full bg-[#7C3AED]" aria-hidden="true" />
-            <span>Invio Documentation Tree</span>
-            <span className="text-[10px] font-mono font-semibold text-slate-400">
-              ({ALL_DOC_STEPS.length} guides)
-            </span>
-          </div>
-          <div className="flex items-center gap-3 text-[11px] font-semibold">
-            <button
-              type="button"
-              onClick={() =>
-                setOpenCategories(
-                  Object.fromEntries(DOC_CATEGORIES.map((c) => [c.id, true]))
-                )
-              }
-              className="text-slate-500 hover:text-[#7C3AED] transition-colors cursor-pointer"
-            >
-              Expand all
-            </button>
-            <button
-              type="button"
-              onClick={() =>
-                setOpenCategories(
-                  Object.fromEntries(DOC_CATEGORIES.map((c) => [c.id, false]))
-                )
-              }
-              className="text-slate-500 hover:text-[#7C3AED] transition-colors cursor-pointer"
-            >
-              Collapse all
-            </button>
-          </div>
-        </div>
-
-        <ul role="tree" aria-label="Documentation guides" className="space-y-1.5 pl-1">
-          {DOC_CATEGORIES.map((cat) => {
-            const isExpanded = openCategories[cat.id] !== false;
-            return (
-              <li key={cat.id} role="treeitem" aria-expanded={isExpanded} className="select-none">
-                <button
-                  type="button"
-                  onClick={() => toggleCategory(cat.id)}
-                  className="w-full flex items-center gap-2 py-1.5 px-1.5 rounded-md hover:bg-slate-50 text-left transition-colors cursor-pointer group"
-                >
-                  <ChevronDownIcon
-                    className={`size-3.5 text-slate-400 group-hover:text-slate-700 transition-transform duration-150 shrink-0 ${
-                      isExpanded ? 'rotate-0' : '-rotate-90'
-                    }`}
-                  />
-                  <span className="text-xs font-bold uppercase tracking-wider text-slate-900">
-                    {cat.name}
-                  </span>
-                  <span className="text-[10px] font-mono text-slate-400">
-                    ({cat.steps.length})
-                  </span>
-                </button>
-
-                {isExpanded && (
-                  <ul
-                    role="group"
-                    className="ml-3 pl-4 border-l border-slate-200 space-y-0.5 mt-0.5 mb-2"
-                  >
-                    {cat.steps.map((step) => (
-                      <li key={step.id} role="treeitem" className="relative">
-                        <span
-                          aria-hidden="true"
-                          className="absolute -left-4 top-3.5 w-3 border-t border-slate-200"
-                        />
-                        <Link
-                          to={`/docs/${step.id}`}
-                          onClick={(e) => {
-                            e.preventDefault();
-                            handleSelectDoc(step.id);
-                          }}
-                          className="group flex flex-col sm:flex-row sm:items-baseline sm:gap-2 py-1.5 px-2 rounded-md hover:bg-purple-50/60 transition-colors"
-                        >
-                          <span className="inline-flex items-baseline gap-1.5 shrink-0">
-                            <span className="font-mono text-[10px] text-slate-400 group-hover:text-[#7C3AED]">
-                              {String(step.stepNumber).padStart(2, '0')}.
-                            </span>
-                            <span className="text-xs font-semibold text-[#7C3AED] group-hover:underline">
-                              {step.title}
-                            </span>
-                          </span>
-                          <span className="text-[11px] text-slate-500 leading-snug">
-                            — {step.shortDesc}
-                          </span>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </li>
-            );
-          })}
-        </ul>
-      </div>
-    </>
-  );
-
   const renderDocContent = () => {
-    if (!docId) return renderDocHubOverview();
     switch (activeDoc.id) {
       case 'download':
         return (
@@ -1241,7 +1133,7 @@ export function DocsPage() {
       {/* Left Fixed Sidebar (Dropdown Menus & Submenus) */}
       <aside
         id="docs-navigation"
-        className={`w-full lg:w-64 xl:w-72 lg:h-full border-r border-slate-200 bg-white flex flex-col shrink-0 z-20 transition-all duration-200 no-print print:hidden ${
+        className={`w-full lg:w-64 xl:w-72 lg:h-full border-r border-slate-200 bg-white flex flex-col shrink-0 z-20 transition-[transform,opacity] duration-200 no-print print:hidden ${
           mobileMenuOpen ? 'fixed inset-x-0 top-[112px] bottom-0 h-[calc(100dvh-112px)] w-full bg-white flex' : 'hidden lg:flex'
         }`}
       >
@@ -1293,12 +1185,12 @@ export function DocsPage() {
                 {isOpen && (
                   <div className="ml-3 pl-1 flex flex-col gap-0.5 mt-0.5 mb-1.5">
                     {category.steps.map((step) => {
-                      const isSelected = Boolean(docId) && selectedDocId === step.id;
+                      const isSelected = selectedDocId === step.id;
 
                       return (
                         <Link
                           key={step.id}
-                          to={`/docs/${step.id}`}
+                          to={step.id === 'download' ? '/docs' : `/docs/${step.id}`}
                           onClick={(e) => {
                             e.preventDefault();
                             handleSelectDoc(step.id);
@@ -1350,7 +1242,7 @@ export function DocsPage() {
       >
         <div className="max-w-[780px] w-full mx-auto px-4 sm:px-6 pt-6 pb-12 sm:pt-8 sm:pb-16">
           <A4DocLayout
-            title={docId ? activeDoc.title : 'Invio Documentation Hub & Setup Guides'}
+            title={activeDoc.title}
             subtitle={`Invio Documentation • Simple Store Owner Guide • Published by Timrio`}
           >
             {renderDocContent()}
@@ -1360,7 +1252,7 @@ export function DocsPage() {
           <div className="mt-10 pt-4 flex items-center justify-between text-xs gap-3">
             {prevDoc ? (
               <Link
-                to={`/docs/${prevDoc.id}`}
+                to={prevDoc.id === 'download' ? '/docs' : `/docs/${prevDoc.id}`}
                 onClick={(e) => {
                   e.preventDefault();
                   handleSelectDoc(prevDoc.id);

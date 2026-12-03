@@ -137,9 +137,9 @@ export function DownloadCard({
               key={item.id}
               type="button"
               onClick={() => handleSelectPlatform(item)}
-              className={`flex-1 py-1 px-3 text-xs font-semibold rounded-full transition-all cursor-pointer ${
+              className={`flex-1 py-1 px-3 text-xs font-medium rounded-full transition-[color,background-color,box-shadow] duration-150 cursor-pointer ${
                 isSelected
-                  ? 'bg-white text-slate-900 shadow-sm font-bold'
+                  ? 'bg-white text-slate-900 shadow-xs font-semibold'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -153,16 +153,16 @@ export function DownloadCard({
       {isWindows && phase === 'windows_options' && (
         <div className="flex flex-col text-center pt-1 animate-fadeIn">
           {/* Primary Recommended: Microsoft Store */}
-          <div className="bg-gradient-to-b from-purple-50/80 to-white rounded-2xl border border-purple-200/90 p-5 shadow-sm mb-3 text-left relative overflow-hidden">
+          <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs mb-3 text-left relative overflow-hidden">
             <div className="flex items-center justify-between gap-2 mb-2">
-              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#7C3AED] text-white uppercase tracking-wider">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-medium bg-purple-50 text-[#7C3AED]">
                 <ShieldCheckIcon className="size-3" />
-                Recommended &bull; Verified
+                Recommended · Verified
               </span>
-              <span className="text-[11px] text-slate-400 font-medium">Windows 10 / 11</span>
+              <span className="text-xs text-slate-500">Windows 10 / 11</span>
             </div>
 
-            <h3 id="download-modal-title" className="text-base font-bold text-slate-900 tracking-tight flex items-center gap-2">
+            <h3 id="download-modal-title" className="text-base font-semibold text-slate-900 tracking-tight flex items-center gap-2">
               <MicrosoftStoreIcon className="size-4 shrink-0" />
               <span>Get from Microsoft Store</span>
             </h3>
@@ -174,18 +174,18 @@ export function DownloadCard({
             <button
               type="button"
               onClick={handleStoreClick}
-              className="mt-3.5 w-full py-2.5 px-4 bg-[#7C3AED] hover:bg-[#6D28D9] text-white rounded-full font-semibold text-xs text-center transition-all shadow-sm flex items-center justify-center gap-2 cursor-pointer group"
+              className="mt-3.5 w-full py-2.5 px-4 bg-[#7C3AED] hover:bg-[#6D28D9] text-white rounded-full font-semibold text-xs text-center transition-colors duration-150 flex items-center justify-center gap-2 cursor-pointer group"
             >
               <MicrosoftStoreIcon className="size-4 shrink-0" />
               <span>Get from Microsoft Store (Free)</span>
-              <ExternalLinkIcon className="size-3 text-white/80 group-hover:translate-x-0.5 transition-transform" />
+              <ExternalLinkIcon className="size-3 text-white/80 group-hover:translate-x-0.5 transition-transform duration-150" />
             </button>
           </div>
 
           {/* Divider */}
           <div className="flex items-center gap-3 my-1.5 text-slate-300 text-xs">
             <div className="h-px bg-slate-200 flex-1" />
-            <span className="text-[11px] text-slate-400 font-medium uppercase tracking-wider">or direct installer</span>
+            <span className="text-xs text-slate-500">or direct installer</span>
             <div className="h-px bg-slate-200 flex-1" />
           </div>
 
@@ -217,7 +217,7 @@ export function DownloadCard({
       {/* PHASE 1: Downloading... State (Used for Mac, Linux, or standalone .exe) */}
       {phase === 'downloading' && (
         <div className="min-h-[280px] flex flex-col items-center justify-center text-center p-6 animate-fadeIn">
-          <div className="size-16 rounded-2xl bg-purple-50 text-[#7C3AED] flex items-center justify-center mx-auto mb-5 shadow-sm animate-pulse">
+          <div className="size-16 rounded-2xl bg-purple-50 text-[#7C3AED] flex items-center justify-center mx-auto mb-5">
             <DownloadIcon className="size-8" />
           </div>
           <h3 id="download-modal-title" className="text-2xl font-bold text-slate-900 tracking-tight">

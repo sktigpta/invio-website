@@ -145,7 +145,7 @@ export function FinanceToolsDashboard({
         {/* Left Fixed Sidebar (Exact Full Height of workspace) */}
         <aside
           id="finance-tools-navigation"
-          className={`w-full lg:w-72 xl:w-80 lg:h-full border-r border-slate-200 bg-white flex flex-col shrink-0 z-20 transition-all duration-200 no-print print:hidden ${
+          className={`w-full lg:w-72 xl:w-80 lg:h-full border-r border-slate-200 bg-white flex flex-col shrink-0 z-20 transition-[transform,opacity] duration-200 no-print print:hidden ${
             mobileMenuOpen ? 'fixed inset-x-0 top-[112px] bottom-0 h-[calc(100dvh-112px)] w-full bg-white flex' : 'hidden lg:flex'
           }`}
         >

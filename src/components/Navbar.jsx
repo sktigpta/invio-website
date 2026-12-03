@@ -88,7 +88,7 @@ export function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 h-16 z-50 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] flex items-center ${
+      className={`fixed top-0 left-0 right-0 h-16 z-50 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] flex items-center ${
         hidden && !isFullWidthPage ? '-translate-y-full' : 'translate-y-0'
       } ${
         isFullWidthPage
@@ -150,7 +150,7 @@ export function Navbar() {
                 <Link
                   key={link.path}
                   to={link.path}
-                  className={`text-[13.5px] font-medium transition-all duration-200 relative px-3 py-1.5 rounded-full ${
+                  className={`text-[13.5px] font-medium transition-colors duration-150 relative px-3 py-1.5 rounded-full ${
                     active
                       ? 'text-[#7C3AED] font-semibold'
                       : 'text-slate-600 hover:text-slate-900 hover:bg-slate-900/[0.04]'
@@ -233,7 +233,7 @@ export function Navbar() {
               <button
                 type="button"
                 onClick={handleDownload}
-                className="w-full py-2.5 bg-[#7C3AED] text-white rounded-full font-semibold text-xs hover:bg-[#6D28D9] active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer shadow-sm"
+                className="w-full py-2.5 bg-[#7C3AED] text-white rounded-full font-semibold text-xs hover:bg-[#6D28D9] transition-colors duration-150 flex items-center justify-center gap-2 cursor-pointer"
               >
                 {getOsIcon(activeOS.id, "size-3.5 shrink-0 pointer-events-none")}
                 <span>Download for {activeOS.isMobileFallback ? 'Desktop' : activeOS.name}</span>

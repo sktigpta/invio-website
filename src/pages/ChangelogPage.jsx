@@ -1197,15 +1197,15 @@ export function ChangelogPage() {
             <a
               key={rel.tag}
               href={`#${rel.anchorId}`}
-              className={`shrink-0 text-xs px-2.5 py-1 rounded-full transition-all flex items-center gap-1.5 ${
+              className={`shrink-0 text-xs px-2.5 py-1 rounded-full transition-colors flex items-center gap-1.5 ${
                 rel.isLatest
                   ? 'bg-[#7C3AED] text-white shadow-sm font-semibold hover:bg-[#6D28D9]'
                   : 'bg-white text-slate-700 hover:text-[#7C3AED] hover:bg-slate-100 border border-slate-200/90 font-medium'
               }`}
             >
-              {rel.isLatest && <span className="size-1.5 rounded-full bg-emerald-400 animate-pulse"></span>}
+              {rel.isLatest && <span className="size-1.5 rounded-full bg-emerald-400"></span>}
               <span>{rel.tag}</span>
-              {rel.isLatest && <span className="text-[10px] uppercase font-bold opacity-90">(Latest)</span>}
+              {rel.isLatest && <span className="text-[11px] font-medium opacity-90">(Latest)</span>}
             </a>
           ))}
 

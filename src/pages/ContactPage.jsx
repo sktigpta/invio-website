@@ -91,7 +91,7 @@ export function ContactPage() {
           {/* Status info row */}
           <div className="pt-3.5 flex items-center justify-between gap-3 text-xs">
             <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
-              <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="size-1.5 rounded-full bg-emerald-500" />
               Direct Email Channel
             </span>
             <span className="text-xs text-slate-500 font-medium">
@@ -106,7 +106,7 @@ export function ContactPage() {
             <div className="size-12 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-3">
               <CheckIcon className="size-6" />
             </div>
-            <h4 className="text-sm font-bold text-slate-900 mb-1">Thank you! We received your message.</h4>
+            <h4 className="text-sm font-semibold text-slate-900 mb-1">We received your message</h4>
             <p className="text-xs text-slate-600">
               We will get back to you soon — a confirmation email is on its way to <span className="font-mono font-semibold">{email}</span>.
             </p>

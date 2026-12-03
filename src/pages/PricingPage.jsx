@@ -186,7 +186,7 @@ export function PricingPage() {
             onClick={() => setBillingCycle('monthly')}
             role="radio"
             aria-checked={billingCycle === 'monthly'}
-            className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+            className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
               billingCycle === 'monthly'
                 ? 'bg-white text-[#7C3AED] shadow-sm'
                 : 'text-slate-600 hover:text-slate-900'
@@ -199,7 +199,7 @@ export function PricingPage() {
             onClick={() => setBillingCycle('yearly')}
             role="radio"
             aria-checked={billingCycle === 'yearly'}
-            className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
+            className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer flex items-center gap-1.5 ${
               billingCycle === 'yearly'
                 ? 'bg-[#7C3AED] text-white shadow-sm'
                 : 'text-slate-600 hover:text-slate-900'

@@ -39,7 +39,7 @@ export function DownloadCta({
                 href={MICROSOFT_STORE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="h-10 px-5 bg-[#7C3AED] hover:bg-[#6D28D9] active:scale-95 text-white text-xs font-semibold rounded-full transition-all flex items-center gap-2 cursor-pointer shadow-sm hover:shadow-purple-200"
+                className="h-10 px-5 bg-[#7C3AED] hover:bg-[#6D28D9] text-white text-xs font-semibold rounded-full transition-colors duration-150 flex items-center gap-2 cursor-pointer"
                 title="Get Invio from Microsoft Store"
               >
                 <MicrosoftStoreIcon className="size-3.5" />
@@ -49,7 +49,7 @@ export function DownloadCta({
               <button
                 type="button"
                 onClick={() => openDownloadModal(PLATFORM_DOWNLOADS.windows)}
-                className="h-10 px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium rounded-full transition-all cursor-pointer"
+                className="h-10 px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium rounded-full transition-colors duration-150 cursor-pointer"
                 title="Download for Windows"
               >
                 Download for Windows
@@ -59,7 +59,7 @@ export function DownloadCta({
             <button
               type="button"
               onClick={() => openDownloadModal(activeOS)}
-              className="h-10 px-5 bg-[#7C3AED] hover:bg-[#6D28D9] active:scale-95 text-white text-xs font-semibold rounded-full transition-all flex items-center gap-2 cursor-pointer shadow-sm hover:shadow-purple-200"
+              className="h-10 px-5 bg-[#7C3AED] hover:bg-[#6D28D9] text-white text-xs font-semibold rounded-full transition-colors duration-150 flex items-center gap-2 cursor-pointer"
             >
               {getOsIcon(activeOS.id)}
               <span>Download for {activeOS.isMobileFallback ? 'Desktop' : (activeOS.id === 'mac' || activeOS.id === 'macIntel' ? 'Mac' : activeOS.name)}</span>

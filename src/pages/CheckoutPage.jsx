@@ -438,7 +438,7 @@ export function CheckoutPage() {
         setPendingVerificationEmail('');
         setAuthTab('login');
         setAuthError('');
-        setAuthSuccess('Email verified successfully! Please sign in with your password to continue.');
+        setAuthSuccess('Email verified. Sign in with your password to continue.');
       }
     } else {
       setAuthSuccess('');
@@ -697,7 +697,7 @@ export function CheckoutPage() {
             </p>
             <p>1. Open the Invio desktop application.</p>
             <p>2. Sign in with <strong className="text-slate-900 font-mono">{successData.email}</strong>.</p>
-            <p>3. Your {selectedPlanName} features unlock automatically!</p>
+            <p>3. Your {selectedPlanName} features unlock automatically.</p>
           </div>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -1095,8 +1095,8 @@ export function CheckoutPage() {
                 <div className="space-y-5 text-center">
                   <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-left space-y-2">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-600 text-white">
-                        <span className="size-1.5 rounded-full bg-white animate-pulse" />
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-600 text-white">
+                        <span className="size-1.5 rounded-full bg-white" />
                         Invio {membershipInfo.plan} Active
                       </span>
                       {membershipInfo.isAutoPay && (

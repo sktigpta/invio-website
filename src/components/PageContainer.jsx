@@ -4,11 +4,11 @@ export function PageContainer({ title, subtitle, badge, children, className = ''
       {title && (
         <header className={`mb-6 sm:mb-8 ${center ? 'text-center max-w-2xl mx-auto' : ''}`}>
           {badge && (
-            <span className="inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-purple-50 text-[#7C3AED] border border-purple-200/80 mb-2">
+            <p className="text-xs font-medium text-[#7C3AED] mb-2">
               {badge}
-            </span>
+            </p>
           )}
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 mb-2">
+          <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mb-2">
             {title}
           </h1>
           {subtitle && (

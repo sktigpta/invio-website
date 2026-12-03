@@ -49,9 +49,9 @@ export function InteractiveTabs({
             tabIndex={isActive ? 0 : -1}
             onClick={() => onChange(tab.id)}
             onKeyDown={(e) => handleKeyDown(e, idx)}
-            className={`px-3.5 sm:px-4 py-2 rounded-full text-xs font-semibold transition-all duration-200 flex items-center gap-1.5 cursor-pointer select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3AED] ${
+            className={`px-3.5 sm:px-4 py-2 rounded-full text-xs font-medium transition-[color,background-color,box-shadow] duration-150 flex items-center gap-1.5 cursor-pointer select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3AED] ${
               isActive
-                ? 'bg-white text-[#7C3AED] shadow-sm font-bold'
+                ? 'bg-white text-[#7C3AED] shadow-xs font-semibold'
                 : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
             }`}
           >

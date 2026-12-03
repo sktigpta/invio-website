@@ -95,14 +95,14 @@ export function FeaturesPage() {
                             loading="lazy"
                           />
                         ) : (
-                          <div className="w-full h-full p-8 flex flex-col items-center justify-center text-center select-none bg-gradient-to-br from-purple-50/50 via-white to-slate-50">
-                            <div className="size-16 rounded-squircle bg-purple-50/90 shadow-sm flex items-center justify-center mb-4 text-[#7C3AED] group-hover:scale-110 transition-transform duration-300">
+                          <div className="w-full h-full p-8 flex flex-col items-center justify-center text-center select-none bg-slate-50/70">
+                            <div className="size-16 rounded-squircle bg-purple-50/90 border border-purple-100 flex items-center justify-center mb-4 text-[#7C3AED]">
                               {feature.icon ? <feature.icon className="size-8" /> : null}
                             </div>
-                            <span className="text-xs font-bold uppercase tracking-wider text-[#7C3AED] bg-purple-100/70 px-3 py-1 rounded-full mb-2">
+                            <span className="text-xs font-semibold text-[#7C3AED] bg-purple-100/70 px-3 py-1 rounded-full mb-2">
                               {feature.category}
                             </span>
-                            <span className="text-sm font-bold text-slate-800 max-w-xs leading-snug">
+                            <span className="text-sm font-semibold text-slate-800 max-w-xs leading-snug">
                               {feature.tagline}
                             </span>
                           </div>

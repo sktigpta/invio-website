@@ -53,36 +53,32 @@ export function Hero() {
         <div className="absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-white via-white/80 to-transparent" />
       </div>
 
-      {/* Soft Ambient Radial Violet Glow & Subtle Architectural Dot Texture */}
+      {/* Subtle Architectural Dot Texture */}
       <div
         className="absolute inset-0 bg-dot-grid [mask-image:radial-gradient(ellipse_at_top_left,black_20%,transparent_70%)] pointer-events-none z-0"
-        aria-hidden="true"
-      />
-      <div
-        className="absolute -top-12 -left-12 w-[540px] h-[540px] bg-[#7C3AED]/[0.06] rounded-full blur-3xl pointer-events-none z-10"
         aria-hidden="true"
       />
 
       {/* Hero Foreground Content */}
       <div className="relative z-10 w-full max-w-[1200px] mx-auto px-6 sm:px-8 py-16 sm:py-24">
-        <div className="max-w-2xl text-center flex flex-col items-center">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-[#7C3AED] bg-purple-100/70 border border-purple-200/80 px-3 py-1 rounded-full inline-block mb-4">
-            Invio Invoice • Free Forever for Windows, Mac &amp; Linux
-          </span>
+        <div className="max-w-2xl text-center lg:text-left flex flex-col items-center lg:items-start">
+          <p className="text-xs font-medium text-[#7C3AED] mb-3">
+            Free forever for Windows, Mac &amp; Linux
+          </p>
 
           {/* Main Headline */}
-          <h1 className="text-3xl sm:text-5xl lg:text-[56px] font-extrabold tracking-tight text-slate-900 leading-[1.12] mb-5">
+          <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-semibold tracking-[-0.025em] text-slate-900 leading-[1.08] mb-5">
             Free Invoice Software &amp; Offline Billing App
           </h1>
 
           {/* Subtitle */}
-          <p className="text-sm sm:text-base lg:text-[17px] text-slate-600 font-normal leading-relaxed mb-8 max-w-xl text-center">
+          <p className="text-sm sm:text-base lg:text-[17px] text-slate-600 font-normal leading-relaxed mb-8 max-w-xl text-center lg:text-left">
             Invio Invoice helps you create GST bills in seconds, print paper receipts with UPI QR codes, scan barcodes, and track stock—100% free forever for everyday billing, saved safely on your own computer.
           </p>
 
           {/* Platform Selector & Download Controls */}
-          <div className="flex flex-col items-center">
-            <div className="inline-flex flex-col items-center gap-3.5">
+          <div className="flex flex-col items-center lg:items-start">
+            <div className="inline-flex flex-col items-center lg:items-start gap-3.5">
               {/* Platform Selector Buttons */}
               <div
                 className="inline-flex items-center gap-1.5 bg-slate-100 p-1.5 rounded-full border border-slate-200/90 text-slate-700 shadow-sm"
@@ -98,9 +94,9 @@ export function Hero() {
                   onClick={() => setSelectedOSId('mac')}
                   role="radio"
                   aria-checked={selectedOSId === 'mac'}
-                  className={`px-4 py-2 min-h-[36px] rounded-full cursor-pointer flex items-center gap-1.5 text-xs transition-all ${
+                  className={`px-4 py-2 min-h-[36px] rounded-full cursor-pointer flex items-center gap-1.5 text-xs transition-[color,background-color,box-shadow] duration-150 ${
                     selectedOSId === 'mac'
-                      ? 'bg-white font-bold text-[#7C3AED] shadow-sm'
+                      ? 'bg-white font-semibold text-[#7C3AED] shadow-xs'
                       : 'text-slate-700 hover:text-slate-900'
                   }`}
                 >
@@ -113,9 +109,9 @@ export function Hero() {
                   onClick={() => setSelectedOSId('windows')}
                   role="radio"
                   aria-checked={selectedOSId === 'windows'}
-                  className={`px-4 py-2 min-h-[36px] rounded-full cursor-pointer flex items-center gap-1.5 text-xs transition-all ${
+                  className={`px-4 py-2 min-h-[36px] rounded-full cursor-pointer flex items-center gap-1.5 text-xs transition-[color,background-color,box-shadow] duration-150 ${
                     selectedOSId === 'windows'
-                      ? 'bg-white font-bold text-[#7C3AED] shadow-sm'
+                      ? 'bg-white font-semibold text-[#7C3AED] shadow-xs'
                       : 'text-slate-700 hover:text-slate-900'
                   }`}
                 >
@@ -128,9 +124,9 @@ export function Hero() {
                   onClick={() => setSelectedOSId('linux')}
                   role="radio"
                   aria-checked={selectedOSId === 'linux'}
-                  className={`px-4 py-2 min-h-[36px] rounded-full cursor-pointer flex items-center gap-1.5 text-xs transition-all ${
+                  className={`px-4 py-2 min-h-[36px] rounded-full cursor-pointer flex items-center gap-1.5 text-xs transition-[color,background-color,box-shadow] duration-150 ${
                     selectedOSId === 'linux'
-                      ? 'bg-white font-bold text-[#7C3AED] shadow-sm'
+                      ? 'bg-white font-semibold text-[#7C3AED] shadow-xs'
                       : 'text-slate-700 hover:text-slate-900'
                   }`}
                 >

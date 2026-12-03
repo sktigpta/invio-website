@@ -28,9 +28,9 @@ export function ReadyCta() {
     <section className="w-full pt-16 pb-0 mb-0">
       {/* Free In-Browser Tools Intro */}
       <div className="max-w-[1200px] mx-auto px-6 sm:px-8 mb-12 sm:mb-16 text-center flex flex-col items-center">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-purple-50 border border-purple-200/80 text-[#7C3AED] text-xs font-semibold mb-3.5">
+        <div className="inline-flex items-center gap-2 text-[#7C3AED] text-xs font-medium mb-3">
           <CalculatorIcon className="size-3.5 text-[#7C3AED]" />
-          <span>Free Online Invoice &amp; Tax Tools</span>
+          <span>Free online invoice &amp; tax tools</span>
         </div>
         <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl mx-auto mb-5 font-normal">
           Need quick billing or tax math without downloading anything? Try our free online invoice generator, GST calculator, and salary slip maker right in your browser.
@@ -42,7 +42,7 @@ export function ReadyCta() {
             <Link
               key={tool.path}
               to={tool.path}
-              className="px-3.5 py-1.5 rounded-full bg-white hover:bg-purple-50 border border-slate-200 hover:border-purple-200 text-xs font-semibold text-slate-700 hover:text-[#7C3AED] pill-interactive shadow-sm"
+              className="px-3.5 py-1.5 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 hover:border-slate-300 text-xs font-medium text-slate-700 hover:text-[#7C3AED] transition-colors duration-150"
             >
               {tool.label}
             </Link>
@@ -59,16 +59,10 @@ export function ReadyCta() {
       </div>
 
       {/* Main Ready CTA Card */}
-      <div className="w-[90%] max-w-[1200px] mx-auto rounded-t-3xl rounded-b-none bg-slate-900 bg-dot-grid-dark text-white p-8 sm:p-12 pb-10 sm:pb-12 text-center flex flex-col items-center justify-center relative overflow-hidden shadow-xl mb-0 border-b-0">
-        {/* Subtle violet ambient glow */}
-        <div
-          className="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-96 bg-[#7C3AED]/25 rounded-full blur-3xl pointer-events-none"
-          aria-hidden="true"
-        />
-
+      <div className="w-[90%] max-w-[1200px] mx-auto rounded-t-3xl rounded-b-none bg-slate-900 bg-dot-grid-dark text-white p-8 sm:p-12 pb-10 sm:pb-12 text-center flex flex-col items-center justify-center relative overflow-hidden border border-b-0 border-slate-800 mb-0">
         {/* Ready to Simplify Invoicing */}
         <div className="relative z-10 max-w-2xl text-center flex flex-col items-center">
-          <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-white mb-3 leading-tight">
+          <h2 className="text-2xl sm:text-4xl font-semibold tracking-tight text-white mb-3 leading-tight">
             Ready to try Invio free invoice software?
           </h2>
           <p className="text-sm sm:text-base text-slate-300 leading-relaxed mb-6 max-w-xl font-normal">

@@ -10,8 +10,6 @@ const STEPS = [
     description:
       'Install Invio on Windows, Mac, or Linux in 1 minute. No sign-up or credit card needed.',
     icon: DownloadIcon,
-    iconBg: 'bg-purple-100/80 text-[#7C3AED]',
-    badgeClass: 'text-[#7C3AED] border-purple-200/80 bg-purple-50',
   },
   {
     step: '2',
@@ -19,8 +17,6 @@ const STEPS = [
     description:
       'Add your shop name, products, and UPI ID to print scan-and-pay QR codes on bills.',
     icon: SparklesIcon,
-    iconBg: 'bg-sky-100/80 text-sky-600',
-    badgeClass: 'text-sky-700 border-sky-200/80 bg-sky-50',
   },
   {
     step: '3',
@@ -28,18 +24,7 @@ const STEPS = [
     description:
       'Pick items or scan barcodes, print receipts or PDFs, and track stock automatically.',
     icon: ReceiptIcon,
-    iconBg: 'bg-emerald-100/80 text-emerald-600',
-    badgeClass: 'text-emerald-700 border-emerald-200/80 bg-emerald-50',
   },
-];
-
-const PILL_STYLES = [
-  'bg-purple-50/80 text-purple-800 border-purple-200/70',
-  'bg-emerald-50/80 text-emerald-800 border-emerald-200/70',
-  'bg-sky-50/80 text-sky-800 border-sky-200/70',
-  'bg-amber-50/80 text-amber-800 border-amber-200/70',
-  'bg-rose-50/80 text-rose-800 border-rose-200/70',
-  'bg-indigo-50/80 text-indigo-800 border-indigo-200/70',
 ];
 
 const BUSINESS_TYPES = [
@@ -72,11 +57,11 @@ export function HowItWorksSection() {
       />
       <div className="relative z-10 max-w-[1200px] mx-auto">
         <div className="max-w-3xl mx-auto text-center mb-12 sm:mb-14">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-[#7C3AED] bg-purple-100/70 border border-purple-200/80 px-3 py-1 rounded-full inline-block mb-4">
-            EASY TO START
-          </span>
-          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 mb-4 leading-tight">
-            How Invio works in <span className="text-[#7C3AED]">3 simple steps</span>
+          <p className="text-xs font-medium text-[#7C3AED] mb-2">
+            How it works
+          </p>
+          <h2 className="text-2xl sm:text-4xl lg:text-[42px] font-semibold tracking-tight text-slate-900 mb-4 leading-[1.15]">
+            Start billing in three simple steps
           </h2>
           <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
             Anyone in your shop can learn Invio in 5 minutes and start making clean bills right away.
@@ -100,22 +85,26 @@ export function HowItWorksSection() {
                     setActiveStep(item.step);
                   }
                 }}
-                className={`group p-6 rounded-squircle border surface-card-interactive flex flex-col justify-between gap-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3AED] ${
+                className={`group p-6 rounded-squircle border transition-[border-color,box-shadow,background-color] duration-150 flex flex-col justify-between gap-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3AED] ${
                   isSelected
-                    ? 'bg-white border-[#7C3AED]/60 shadow-xl shadow-purple-900/10 -translate-y-1 ring-1 ring-[#7C3AED]/10'
-                    : 'bg-white/90 border-slate-200/80 hover:bg-white hover:border-[#7C3AED]/30'
+                    ? 'bg-white border-[#7C3AED]/45 shadow-sm ring-1 ring-[#7C3AED]/10'
+                    : 'bg-white border-slate-200/80 hover:border-slate-300'
                 }`}
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <div className={`size-10 rounded-squircle-sm flex items-center justify-center transition-transform duration-200 ${isSelected ? 'scale-105' : ''} ${item.iconBg}`}>
+                    <div className={`size-10 rounded-squircle-sm flex items-center justify-center transition-colors duration-150 ${
+                      isSelected ? 'bg-purple-50 text-[#7C3AED]' : 'bg-slate-100 text-slate-700'
+                    }`}>
                       <Icon className="size-5" />
                     </div>
-                    <span className={`text-xs font-extrabold border px-2.5 py-1 rounded-full ${item.badgeClass}`}>
+                    <span className={`text-xs font-medium tabular-nums px-2 py-0.5 rounded-md border ${
+                      isSelected ? 'text-[#7C3AED] border-purple-200/80 bg-purple-50' : 'text-slate-500 border-slate-200 bg-slate-50'
+                    }`}>
                       Step {item.step}
                     </span>
                   </div>
-                  <h3 className="text-base font-bold text-slate-900 mb-1.5">{item.title}</h3>
+                  <h3 className="text-base font-semibold text-slate-900 mb-1.5">{item.title}</h3>
                   <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                     {item.description}
                   </p>
@@ -179,20 +168,20 @@ export function HowItWorksSection() {
           >
             <div className="animate-marquee">
               <div className="flex items-center gap-3 pr-3 shrink-0">
-                {BUSINESS_TYPES.map((type, idx) => (
+                {BUSINESS_TYPES.map((type) => (
                   <span
                     key={type}
-                    className={`text-xs font-medium border px-4 py-2 rounded-full whitespace-nowrap shrink-0 ${PILL_STYLES[idx % PILL_STYLES.length]}`}
+                    className="text-xs font-medium border border-slate-200 bg-white text-slate-700 px-3.5 py-1.5 rounded-lg whitespace-nowrap shrink-0"
                   >
                     {type}
                   </span>
                 ))}
               </div>
               <div className="flex items-center gap-3 pr-3 shrink-0" aria-hidden="true">
-                {BUSINESS_TYPES.map((type, idx) => (
+                {BUSINESS_TYPES.map((type) => (
                   <span
                     key={`${type}-dup`}
-                    className={`text-xs font-medium border px-4 py-2 rounded-full whitespace-nowrap shrink-0 ${PILL_STYLES[idx % PILL_STYLES.length]}`}
+                    className="text-xs font-medium border border-slate-200 bg-white text-slate-700 px-3.5 py-1.5 rounded-lg whitespace-nowrap shrink-0"
                   >
                     {type}
                   </span>

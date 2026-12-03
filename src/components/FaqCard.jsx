@@ -14,10 +14,10 @@ export function FaqCard({
 
   return (
     <div
-      className={`border rounded-squircle-sm bg-white overflow-hidden transition-all duration-200 ${
+      className={`border rounded-squircle-sm bg-white overflow-hidden transition-[border-color,box-shadow] duration-150 ${
         isOpen
-          ? 'border-[#7C3AED]/45 shadow-md shadow-purple-900/5 ring-1 ring-[#7C3AED]/10'
-          : 'border-slate-200/90 hover:border-[#7C3AED]/30 hover:shadow-sm'
+          ? 'border-[#7C3AED]/45 shadow-sm ring-1 ring-[#7C3AED]/10'
+          : 'border-slate-200/90 hover:border-slate-300'
       } ${className}`}
     >
       <button
@@ -30,14 +30,14 @@ export function FaqCard({
       >
         <div className="flex items-center gap-2.5 flex-wrap">
           <h3
-            className={`text-xs sm:text-sm font-bold transition-colors leading-snug ${
+            className={`text-xs sm:text-sm font-semibold transition-colors leading-snug ${
               isOpen ? 'text-[#7C3AED]' : 'text-slate-900 group-hover:text-[#7C3AED]'
             }`}
           >
             {question}
           </h3>
           {badge && (
-            <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-purple-50 text-[#7C3AED] border border-purple-200/60 shrink-0">
+            <span className="text-xs font-medium px-2 py-0.5 rounded-md bg-purple-50 text-[#7C3AED] shrink-0">
               {badge}
             </span>
           )}
