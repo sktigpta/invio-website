@@ -1944,30 +1944,41 @@ function optimizeLogoToDataUrl(file) {
 export function InvoiceGeneratorTool({ isOverview = false }) {
   const invoiceDate = useMemo(() => new Date().toISOString().slice(0, 10), []);
   const invoiceNumber = 'INV-1001';
-  const initialShop = useMemo(() => readStoredShopDetails(), []);
-  const [logoUrl, setLogoUrl] = useState(() => initialShop.logoUrl || '');
-  const [sellerName, setSellerName] = useState(() => initialShop.sellerName ?? 'Sharma Enterprises');
-  const [sellerGstin, setSellerGstin] = useState(() => initialShop.sellerGstin || '');
-  const [sellerAddress, setSellerAddress] = useState(() => initialShop.sellerAddress || '');
+  const [logoUrl, setLogoUrl] = useState('');
+  const [sellerName, setSellerName] = useState('Sharma Enterprises');
+  const [sellerGstin, setSellerGstin] = useState('');
+  const [sellerAddress, setSellerAddress] = useState('');
   const [customerName, setCustomerName] = useState('Walk-in Customer');
-  const [currency, setCurrency] = useState(() => initialShop.currency || 'INR');
-  const [taxRate, setTaxRate] = useState(() => {
-    if (typeof initialShop.taxRate === 'number') return initialShop.taxRate;
-    const meta = TAX_PRESETS_BY_CURRENCY[initialShop.currency || 'INR'] || TAX_PRESETS_BY_CURRENCY.INR;
-    return meta.defaultRate;
-  });
-  const [taxMode, setTaxMode] = useState(() => initialShop.taxMode || 'intra'); // 'intra' (CGST+SGST) | 'inter' (IGST)
+  const [currency, setCurrency] = useState('INR');
+  const [taxRate, setTaxRate] = useState(18);
+  const [taxMode, setTaxMode] = useState('intra'); // 'intra' (CGST+SGST) | 'inter' (IGST)
   const [discount, setDiscount] = useState('');
   const [discountType, setDiscountType] = useState('amount'); // 'amount' | 'percent'
-  const [notes, setNotes] = useState(() => initialShop.notes ?? 'Thank you for your business!');
+  const [notes, setNotes] = useState('Thank you for your business!');
   const [items, setItems] = useState([
     { id: 1, name: 'Product or Service Item', qty: 1, price: 1000 },
   ]);
   const [copied, setCopied] = useState('');
   const [sendMenuOpen, setSendMenuOpen] = useState(false);
   const logoImgRef = useRef(null);
+  const hasHydratedShopRef = useRef(false);
+
+  // Hydrate saved shop details after mount so SSR HTML matches initial client render (prevents React #418)
+  useEffect(() => {
+    const saved = readStoredShopDetails();
+    if (saved.logoUrl) setLogoUrl(saved.logoUrl);
+    if (typeof saved.sellerName === 'string') setSellerName(saved.sellerName);
+    if (typeof saved.sellerGstin === 'string') setSellerGstin(saved.sellerGstin);
+    if (typeof saved.sellerAddress === 'string') setSellerAddress(saved.sellerAddress);
+    if (typeof saved.currency === 'string') setCurrency(saved.currency);
+    if (typeof saved.taxRate === 'number') setTaxRate(saved.taxRate);
+    if (typeof saved.taxMode === 'string') setTaxMode(saved.taxMode);
+    if (typeof saved.notes === 'string') setNotes(saved.notes);
+    hasHydratedShopRef.current = true;
+  }, []);
 
   useEffect(() => {
+    if (!hasHydratedShopRef.current) return;
     writeStoredShopDetails({
       logoUrl,
       sellerName,
