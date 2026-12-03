@@ -162,6 +162,168 @@ export async function createSubscriptionOrder(planId, validity, couponCode = nul
 }
 
 /**
+ * Creates a Razorpay AutoPay (recurring) subscription on the backend.
+ */
+export async function createAutoPaySubscription(planId, validity, customerUserId = null) {
+  const plan = String(planId || '').trim().toLowerCase();
+  const term = String(validity || '').trim().toLowerCase();
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 8000);
+  const token = getStoredToken();
+  const headers = {
+    'Content-Type': 'application/json',
+    Accept: 'application/json',
+    ...(token ? { Authorization: `Bearer ${token}` } : {}),
+  };
+  try {
+    const response = await fetch(`${apiBase()}/api/payment/create-autopay-subscription`, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({
+        planId: plan,
+        validity: term,
+        ...(customerUserId ? { customerUserId } : {}),
+      }),
+      signal: controller.signal,
+    });
+    const data = await response.json().catch(() => ({}));
+    if (response.ok && data && data.success && data.subscription_id && data.key_id) {
+      return {
+        success: true,
+        subscriptionId: data.subscription_id,
+        planId: data.plan_id,
+        amount: data.amount_rupees,
+        baseAmount: data.base_amount_rupees,
+        discountApplied: 0,
+        couponCode: null,
+        amountPaise: data.amount,
+        currency: data.currency || 'INR',
+        keyId: data.key_id,
+        plan: data.plan || plan,
+        validity: data.validity || term,
+        source: 'razorpay_autopay',
+      };
+    }
+    return {
+      success: false,
+      error: (data && data.error) || 'Could not start AutoPay checkout. Please try again.',
+      code: data && data.code,
+    };
+  } catch {
+    return {
+      success: false,
+      error: 'Could not reach the payment server. Check your connection and try again.',
+    };
+  } finally {
+    clearTimeout(timeoutId);
+  }
+}
+
+/**
+ * Verifies a Razorpay AutoPay subscription checkout signature server-side.
+ */
+export async function verifySubscriptionPayment({
+  paymentId,
+  subscriptionId,
+  signature,
+  email,
+  planId,
+  validity,
+  businessName,
+  firstName,
+  lastName,
+  password,
+}) {
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 8000);
+  const token = getStoredToken();
+  const headers = {
+    'Content-Type': 'application/json',
+    Accept: 'application/json',
+  };
+  if (token) {
+    headers.Authorization = `Bearer ${token}`;
+  }
+  try {
+    const response = await fetch(`${apiBase()}/api/payment/verify-subscription`, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({
+        razorpay_payment_id: paymentId,
+        razorpay_subscription_id: subscriptionId,
+        razorpay_signature: signature,
+        email: email || undefined,
+        planId: planId || undefined,
+        validity: validity || undefined,
+        businessName: businessName || undefined,
+        firstName: firstName || undefined,
+        lastName: lastName || undefined,
+        password: password || undefined,
+      }),
+      signal: controller.signal,
+    });
+    const data = await response.json().catch(() => ({}));
+    return { success: response.ok && data && data.verified === true, data };
+  } catch {
+    return { success: false };
+  } finally {
+    clearTimeout(timeoutId);
+  }
+}
+
+/**
+ * Fetches the authenticated user's membership and AutoPay status.
+ */
+export async function fetchMembership() {
+  const token = getStoredToken();
+  if (!token) return { success: false, error: 'Not authenticated.' };
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 6000);
+  try {
+    const response = await fetch(`${apiBase()}/api/payment/membership`, {
+      method: 'GET',
+      headers: { Accept: 'application/json', Authorization: `Bearer ${token}` },
+      signal: controller.signal,
+    });
+    const data = await response.json().catch(() => ({}));
+    if (response.ok && data?.success) {
+      return { success: true, membership: data.membership };
+    }
+    return { success: false, error: data?.error || 'Could not load membership details.' };
+  } catch {
+    return { success: false, error: 'Could not reach the server.' };
+  } finally {
+    clearTimeout(timeoutId);
+  }
+}
+
+/**
+ * Cancels the authenticated user's Razorpay AutoPay subscription at cycle end.
+ */
+export async function cancelAutoPay() {
+  const token = getStoredToken();
+  if (!token) return { success: false, error: 'Please sign in first.' };
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 8000);
+  try {
+    const response = await fetch(`${apiBase()}/api/payment/cancel-autopay`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json', Authorization: `Bearer ${token}` },
+      signal: controller.signal,
+    });
+    const data = await response.json().catch(() => ({}));
+    if (response.ok && data?.success) {
+      return { success: true, cancelAtPeriodEnd: true, expiresAt: data.expiresAt, message: data.message };
+    }
+    return { success: false, error: data?.error || 'Could not cancel AutoPay.' };
+  } catch {
+    return { success: false, error: 'Could not reach the payment server.' };
+  } finally {
+    clearTimeout(timeoutId);
+  }
+}
+
+/**
  * Asks the backend to verify the Razorpay Checkout signature server-side.
  * Client-reported success is never trusted on its own.
  */
@@ -272,6 +434,7 @@ export function loadRazorpayCheckout() {
 export function openRazorpayCheckout({
   keyId,
   orderId,
+  subscriptionId,
   amountPaise,
   currency = 'INR',
   amountRupees,
@@ -289,9 +452,8 @@ export function openRazorpayCheckout({
   try {
     const rzp = new window.Razorpay({
       key: keyId,
-      order_id: orderId,
-      amount: amountPaise,
-      currency,
+      ...(subscriptionId ? { subscription_id: subscriptionId } : { order_id: orderId }),
+      ...(subscriptionId ? {} : { amount: amountPaise, currency }),
       name: 'Invio',
       description: description || `Invio Plus subscription — ₹${amountRupees}`,
       theme: { color: '#7C3AED' },
@@ -302,6 +464,7 @@ export function openRazorpayCheckout({
       handler(response) {
         onSuccess?.({
           orderId: response.razorpay_order_id,
+          subscriptionId: response.razorpay_subscription_id,
           paymentId: response.razorpay_payment_id,
           signature: response.razorpay_signature,
         });

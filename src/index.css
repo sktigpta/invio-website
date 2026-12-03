@@ -241,7 +241,7 @@ html {
 
 /* High-precision Slip Print Stylesheet */
 @media print {
-  header,
+  header:not(.a4-print-header),
   nav,
   aside:not(.printable-slip-target),
   .no-print,
@@ -303,5 +303,29 @@ html {
 
   .printable-slip-target .no-print {
     display: none !important;
+  }
+
+  .printable-a4-target {
+    display: block !important;
+    position: relative !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    overflow: visible !important;
+    height: auto !important;
+  }
+
+  .printable-a4-target * {
+    visibility: visible !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  .printable-a4-target header.a4-print-header {
+    display: flex !important;
   }
 }

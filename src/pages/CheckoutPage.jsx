@@ -17,7 +17,10 @@ import {
 import {
   fetchSubscriptionPlans,
   createSubscriptionOrder,
+  createAutoPaySubscription,
   verifyPayment,
+  verifySubscriptionPayment,
+  cancelAutoPay,
   loadRazorpayCheckout,
   openRazorpayCheckout,
   validateDiscount,
@@ -112,6 +115,9 @@ export function CheckoutPage() {
   const [membershipInfo, setMembershipInfo] = useState(null);
   const [checkingMembership, setCheckingMembership] = useState(() => Boolean(getStoredUser()));
   const [allowReorder, setAllowReorder] = useState(false);
+  const [autoPay, setAutoPay] = useState(() => !paramCoupon);
+  const [cancellingAutoPay, setCancellingAutoPay] = useState(false);
+  const [autoPayMsg, setAutoPayMsg] = useState('');
 
   // OTP verification state
   const [pendingVerificationEmail, setPendingVerificationEmail] = useState('');
@@ -149,6 +155,7 @@ export function CheckoutPage() {
       const res = await validateDiscount(clean, selectedPlanId, billingCycle, currentUser?.id);
       if (res.valid) {
         setCouponApplied(res);
+        setAutoPay(false);
         setCouponInput(clean);
         setCouponError('');
         setShowCouponInput(false);
@@ -175,6 +182,8 @@ export function CheckoutPage() {
     let plan = (user.plan || '').toLowerCase();
     let status = 'active';
     let expiresAt = null;
+    let isAutoPay = false;
+    let cancelAtPeriodEnd = false;
 
     try {
       const ctx = await fetchAccountContext(token || getStoredToken());
@@ -182,6 +191,8 @@ export function CheckoutPage() {
         plan = (ctx.subscription.plan || plan).toLowerCase();
         status = (ctx.subscription.status || status).toLowerCase();
         expiresAt = ctx.subscription.expiresAt || null;
+        isAutoPay = Boolean(ctx.subscription.isAutoPay);
+        cancelAtPeriodEnd = Boolean(ctx.subscription.cancelAtPeriodEnd);
       }
     } catch {
       // Fall back to user.plan
@@ -198,6 +209,8 @@ export function CheckoutPage() {
         planId: plan,
         status,
         expiresAt,
+        isAutoPay,
+        cancelAtPeriodEnd,
       };
     }
     return null;
@@ -288,13 +301,17 @@ export function CheckoutPage() {
     const effectiveName = user?.fullName || currentUser?.fullName || fullName.trim();
     const effectiveBiz = user?.businessName || currentUser?.businessName || businessName.trim();
 
+    const useAutoPay = autoPay && !couponApplied;
+
     try {
-      const order = await createSubscriptionOrder(
-        selectedPlanId,
-        billingCycle,
-        couponApplied?.code || null,
-        user?.id || currentUser?.id
-      );
+      const order = useAutoPay
+        ? await createAutoPaySubscription(selectedPlanId, billingCycle, user?.id || currentUser?.id)
+        : await createSubscriptionOrder(
+            selectedPlanId,
+            billingCycle,
+            couponApplied?.code || null,
+            user?.id || currentUser?.id
+          );
       if (!order.success) {
         setPayError(order.error || 'Could not start checkout. Please try again.');
         setPaying(false);
@@ -311,24 +328,37 @@ export function CheckoutPage() {
       openRazorpayCheckout({
         keyId: order.keyId,
         orderId: order.orderId,
+        subscriptionId: order.subscriptionId,
         amountPaise: order.amountPaise,
         currency: order.currency,
         amountRupees: order.amount,
         customerEmail: targetEmail,
         customerPhone: undefined,
-        description: `${selectedPlanName} — ${billingCycle === 'yearly' ? 'Yearly' : 'Monthly'} Subscription`,
-        onSuccess: async ({ orderId, paymentId, signature }) => {
-          const result = await verifyPayment({
-            orderId,
-            paymentId,
-            signature,
-            email: targetEmail,
-            planId: selectedPlanId,
-            validity: billingCycle,
-            businessName: effectiveBiz,
-            firstName: effectiveName || undefined,
-            password: currentUser ? undefined : password || undefined,
-          });
+        description: `${selectedPlanName} — ${billingCycle === 'yearly' ? 'Yearly' : 'Monthly'} ${useAutoPay ? 'AutoPay Membership' : 'Subscription'}`,
+        onSuccess: async ({ orderId, subscriptionId, paymentId, signature }) => {
+          const result = useAutoPay && subscriptionId
+            ? await verifySubscriptionPayment({
+                paymentId,
+                subscriptionId,
+                signature,
+                email: targetEmail,
+                planId: selectedPlanId,
+                validity: billingCycle,
+                businessName: effectiveBiz,
+                firstName: effectiveName || undefined,
+                password: currentUser ? undefined : password || undefined,
+              })
+            : await verifyPayment({
+                orderId,
+                paymentId,
+                signature,
+                email: targetEmail,
+                planId: selectedPlanId,
+                validity: billingCycle,
+                businessName: effectiveBiz,
+                firstName: effectiveName || undefined,
+                password: currentUser ? undefined : password || undefined,
+              });
 
           setPaying(false);
 
@@ -342,13 +372,17 @@ export function CheckoutPage() {
               businessName: effectiveBiz,
               validity: billingCycle,
               amount: order.amount,
-              orderId,
+              orderId: subscriptionId || orderId,
               paymentId,
               activated: result.data?.activated,
+              isAutoPay: useAutoPay,
             });
             window.scrollTo({ top: 0, behavior: 'smooth' });
           } else {
-            setPayError('Payment verification could not be completed. If money was deducted, it will be refunded automatically.');
+            setPayError(
+              result.data?.error ||
+                'Payment verification could not be completed. If money was deducted, it will be refunded automatically.'
+            );
           }
         },
         onDismiss: () => setPaying(false),
@@ -1060,11 +1094,20 @@ export function CheckoutPage() {
                 /* Already has Active Membership State */
                 <div className="space-y-5 text-center">
                   <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-left space-y-2">
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
                       <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-600 text-white">
                         <span className="size-1.5 rounded-full bg-white animate-pulse" />
                         Invio {membershipInfo.plan} Active
                       </span>
+                      {membershipInfo.isAutoPay && (
+                        <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                          membershipInfo.cancelAtPeriodEnd
+                            ? 'bg-amber-100 text-amber-800'
+                            : 'bg-purple-100 text-[#7C3AED]'
+                        }`}>
+                          {membershipInfo.cancelAtPeriodEnd ? 'AutoPay Cancelled (Ends at period end)' : 'AutoPay Enabled'}
+                        </span>
+                      )}
                     </div>
                     <p className="text-xs text-emerald-900 leading-relaxed">
                       You already have an active license for <strong>Invio {membershipInfo.plan}</strong> on this account.
@@ -1073,8 +1116,36 @@ export function CheckoutPage() {
                       )}
                     </p>
                     <p className="text-[11px] text-emerald-700">
-                      You do not need to purchase this license again to use Invio {membershipInfo.plan}.
+                      {membershipInfo.isAutoPay && !membershipInfo.cancelAtPeriodEnd
+                        ? 'Your membership renews automatically via Razorpay AutoPay. You can cancel AutoPay anytime below.'
+                        : `You do not need to purchase this license again to use Invio ${membershipInfo.plan}.`}
                     </p>
+                    {autoPayMsg && (
+                      <p className="text-[11px] font-semibold text-emerald-900 pt-1">{autoPayMsg}</p>
+                    )}
+                    {membershipInfo.isAutoPay && !membershipInfo.cancelAtPeriodEnd && (
+                      <div className="pt-1">
+                        <button
+                          type="button"
+                          disabled={cancellingAutoPay}
+                          onClick={async () => {
+                            setCancellingAutoPay(true);
+                            setAutoPayMsg('');
+                            const res = await cancelAutoPay();
+                            setCancellingAutoPay(false);
+                            if (res.success) {
+                              setMembershipInfo((prev) => (prev ? { ...prev, cancelAtPeriodEnd: true } : prev));
+                              setAutoPayMsg(res.message || 'AutoPay cancelled. Access remains active until period end.');
+                            } else {
+                              setAutoPayMsg(res.error || 'Could not cancel AutoPay.');
+                            }
+                          }}
+                          className="text-[11px] font-semibold text-rose-700 hover:text-rose-900 underline disabled:opacity-50 cursor-pointer"
+                        >
+                          {cancellingAutoPay ? 'Cancelling AutoPay...' : 'Cancel AutoPay (keep access until period end)'}
+                        </button>
+                      </div>
+                    )}
                   </div>
 
                   <div className="space-y-2.5 pt-2">
@@ -1163,6 +1234,44 @@ export function CheckoutPage() {
                       >
                         <span>Monthly</span>
                         <span className="text-[11px] text-slate-500">₹{prices.monthly} / month</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Payment Mode: AutoPay vs One-Time */}
+                  <div className="mb-4">
+                    <div className="grid grid-cols-2 gap-2 p-1 bg-slate-100 rounded-2xl border border-slate-200/80">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (couponApplied) handleRemoveCoupon();
+                          setAutoPay(true);
+                        }}
+                        className={`py-2 px-3 rounded-xl text-xs font-semibold transition-all cursor-pointer flex flex-col items-center justify-center gap-0.5 ${
+                          autoPay && !couponApplied
+                            ? 'bg-white text-slate-900 shadow-sm ring-1 ring-purple-100 font-bold'
+                            : 'text-slate-600 hover:text-slate-900'
+                        }`}
+                      >
+                        <div className="flex items-center gap-1.5">
+                          <span>AutoPay</span>
+                          <span className="bg-emerald-100 text-emerald-700 text-[9px] font-bold px-1.5 py-0.5 rounded-full leading-none">
+                            Auto-Renew
+                          </span>
+                        </div>
+                        <span className="text-[10px] text-slate-500">UPI / Card • Cancel anytime</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setAutoPay(false)}
+                        className={`py-2 px-3 rounded-xl text-xs font-semibold transition-all cursor-pointer flex flex-col items-center justify-center gap-0.5 ${
+                          !autoPay || couponApplied
+                            ? 'bg-white text-slate-900 shadow-sm ring-1 ring-purple-100 font-bold'
+                            : 'text-slate-600 hover:text-slate-900'
+                        }`}
+                      >
+                        <span>One-Time Payment</span>
+                        <span className="text-[10px] text-slate-500">Pay once • Supports coupons</span>
                       </button>
                     </div>
                   </div>
@@ -1269,7 +1378,7 @@ export function CheckoutPage() {
                       <span>Pricing unavailable</span>
                     ) : (
                       <span className="flex items-center gap-1.5">
-                        <span>Pay</span>
+                        <span>{autoPay && !couponApplied ? 'Enable AutoPay & Pay' : 'Pay'}</span>
                         {couponApplied && (
                           <span className="line-through text-purple-200 text-xs font-normal">
                             ₹{basePrice}
