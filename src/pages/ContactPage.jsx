@@ -188,7 +188,7 @@ export function ContactPage() {
             <button
               type="submit"
               disabled={sending}
-              className="w-full py-3 px-5 bg-[#7C3AED] hover:bg-[#6D28D9] text-white rounded-full font-semibold text-xs sm:text-sm transition-all shadow-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+              className="w-full py-3 px-5 bg-[#7C3AED] hover:bg-[#6D28D9] text-white rounded-full font-semibold text-xs sm:text-sm transition-colors shadow-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
             >
               <MailIcon className="size-4" />
               <span>{sending ? 'Sending...' : 'Send Message'}</span>

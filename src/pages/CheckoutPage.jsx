@@ -773,7 +773,7 @@ export function CheckoutPage() {
                       value={verificationCode}
                       onChange={(e) => setVerificationCode(e.target.value.replace(/\D/g, ''))}
                       placeholder="0000"
-                      className="w-full h-11 text-center font-mono text-xl tracking-widest rounded-xl border border-slate-200 bg-white text-slate-900 outline-none focus:border-[#7C3AED] focus:ring-2 focus:ring-purple-100 transition-all shadow-sm"
+                      className="w-full h-11 text-center font-mono text-xl tracking-widest rounded-xl border border-slate-200 bg-white text-slate-900 outline-none focus:border-[#7C3AED] focus:ring-2 focus:ring-purple-100 transition-colors shadow-sm"
                       autoFocus
                     />
                   </div>
@@ -844,7 +844,7 @@ export function CheckoutPage() {
                       setAuthTab('login');
                       setAuthError('');
                     }}
-                    className={`flex-1 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
+                    className={`flex-1 py-1.5 rounded-full text-xs font-bold transition-colors cursor-pointer ${
                       authTab === 'login'
                         ? 'bg-white text-[#7C3AED] shadow-sm'
                         : 'text-slate-600 hover:text-slate-900'
@@ -858,7 +858,7 @@ export function CheckoutPage() {
                       setAuthTab('register');
                       setAuthError('');
                     }}
-                    className={`flex-1 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
+                    className={`flex-1 py-1.5 rounded-full text-xs font-bold transition-colors cursor-pointer ${
                       authTab === 'register'
                         ? 'bg-white text-[#7C3AED] shadow-sm'
                         : 'text-slate-600 hover:text-slate-900'
@@ -883,7 +883,7 @@ export function CheckoutPage() {
                           value={fullName}
                           onChange={(e) => setFullName(e.target.value)}
                           placeholder="Your full name"
-                          className="w-full h-10 px-3 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-white focus:bg-white text-slate-900 text-xs sm:text-sm placeholder:text-slate-400 outline-none focus:border-[#7C3AED] focus:ring-2 focus:ring-purple-100 transition-all shadow-sm"
+                          className="w-full h-10 px-3 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-white focus:bg-white text-slate-900 text-xs sm:text-sm placeholder:text-slate-400 outline-none focus:border-[#7C3AED] focus:ring-2 focus:ring-purple-100 transition-colors shadow-sm"
                         />
                       </div>
 
@@ -898,7 +898,7 @@ export function CheckoutPage() {
                           value={businessName}
                           onChange={(e) => setBusinessName(e.target.value)}
                           placeholder="Business or shop name"
-                          className="w-full h-10 px-3 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-white focus:bg-white text-slate-900 text-xs sm:text-sm placeholder:text-slate-400 outline-none focus:border-[#7C3AED] focus:ring-2 focus:ring-purple-100 transition-all shadow-sm"
+                          className="w-full h-10 px-3 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-white focus:bg-white text-slate-900 text-xs sm:text-sm placeholder:text-slate-400 outline-none focus:border-[#7C3AED] focus:ring-2 focus:ring-purple-100 transition-colors shadow-sm"
                         />
                       </div>
                     </>
@@ -916,7 +916,7 @@ export function CheckoutPage() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="name@business.com"
-                      className="w-full h-10 px-3 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-white focus:bg-white text-slate-900 text-xs sm:text-sm placeholder:text-slate-400 outline-none focus:border-[#7C3AED] focus:ring-2 focus:ring-purple-100 transition-all shadow-sm"
+                      className="w-full h-10 px-3 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-white focus:bg-white text-slate-900 text-xs sm:text-sm placeholder:text-slate-400 outline-none focus:border-[#7C3AED] focus:ring-2 focus:ring-purple-100 transition-colors shadow-sm"
                     />
                     {isFromDesktop && (
                       <p className="text-[11px] text-emerald-600 font-medium mt-1 flex items-center gap-1">
@@ -939,7 +939,7 @@ export function CheckoutPage() {
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                         placeholder={authTab === 'register' ? 'At least 6 characters' : 'Enter your password'}
-                        className="w-full h-10 px-3 pr-10 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-white focus:bg-white text-slate-900 text-xs sm:text-sm placeholder:text-slate-400 outline-none focus:border-[#7C3AED] focus:ring-2 focus:ring-purple-100 transition-all shadow-sm"
+                        className="w-full h-10 px-3 pr-10 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-white focus:bg-white text-slate-900 text-xs sm:text-sm placeholder:text-slate-400 outline-none focus:border-[#7C3AED] focus:ring-2 focus:ring-purple-100 transition-colors shadow-sm"
                       />
                       <button
                         type="button"
@@ -1024,7 +1024,7 @@ export function CheckoutPage() {
                     value={businessName}
                     onChange={(e) => setBusinessName(e.target.value)}
                     placeholder="e.g. Gupta Retail Stores"
-                    className="w-full h-10 px-3 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-white focus:bg-white text-slate-900 text-xs sm:text-sm placeholder:text-slate-400 outline-none focus:border-[#7C3AED] focus:ring-2 focus:ring-purple-100 transition-all shadow-sm"
+                    className="w-full h-10 px-3 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-white focus:bg-white text-slate-900 text-xs sm:text-sm placeholder:text-slate-400 outline-none focus:border-[#7C3AED] focus:ring-2 focus:ring-purple-100 transition-colors shadow-sm"
                     autoFocus
                   />
                 </div>
@@ -1039,7 +1039,7 @@ export function CheckoutPage() {
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="Your contact name"
-                    className="w-full h-10 px-3 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-white focus:bg-white text-slate-900 text-xs sm:text-sm placeholder:text-slate-400 outline-none focus:border-[#7C3AED] focus:ring-2 focus:ring-purple-100 transition-all shadow-sm"
+                    className="w-full h-10 px-3 rounded-xl border border-slate-200 bg-slate-50/50 hover:bg-white focus:bg-white text-slate-900 text-xs sm:text-sm placeholder:text-slate-400 outline-none focus:border-[#7C3AED] focus:ring-2 focus:ring-purple-100 transition-colors shadow-sm"
                   />
                 </div>
 
@@ -1161,7 +1161,7 @@ export function CheckoutPage() {
                   <div className="space-y-2.5 pt-2">
                     <a
                       href="invio://refresh-account?page=extensions"
-                      className="w-full py-3 px-5 bg-[#7C3AED] hover:bg-[#6D28D9] text-white rounded-full font-semibold text-xs sm:text-sm transition-all shadow-sm flex items-center justify-center gap-2 text-center cursor-pointer"
+                      className="w-full py-3 px-5 bg-[#7C3AED] hover:bg-[#6D28D9] text-white rounded-full font-semibold text-xs sm:text-sm transition-colors shadow-sm flex items-center justify-center gap-2 text-center cursor-pointer"
                     >
                       Open Invio Desktop
                     </a>
@@ -1210,7 +1210,7 @@ export function CheckoutPage() {
                       <button
                         type="button"
                         onClick={() => setBillingCycle('yearly')}
-                        className={`py-2 px-3 rounded-xl text-xs font-semibold transition-all cursor-pointer flex flex-col items-center justify-center gap-0.5 ${
+                        className={`py-2 px-3 rounded-xl text-xs font-semibold transition-colors cursor-pointer flex flex-col items-center justify-center gap-0.5 ${
                           billingCycle === 'yearly'
                             ? 'bg-white text-slate-900 shadow-sm ring-1 ring-purple-100 font-bold'
                             : 'text-slate-600 hover:text-slate-900'
@@ -1236,7 +1236,7 @@ export function CheckoutPage() {
                       <button
                         type="button"
                         onClick={() => setBillingCycle('monthly')}
-                        className={`py-2 px-3 rounded-xl text-xs font-semibold transition-all cursor-pointer flex flex-col items-center justify-center gap-0.5 ${
+                        className={`py-2 px-3 rounded-xl text-xs font-semibold transition-colors cursor-pointer flex flex-col items-center justify-center gap-0.5 ${
                           billingCycle === 'monthly'
                             ? 'bg-white text-slate-900 shadow-sm ring-1 ring-purple-100 font-bold'
                             : 'text-slate-600 hover:text-slate-900'
@@ -1257,7 +1257,7 @@ export function CheckoutPage() {
                           if (couponApplied) handleRemoveCoupon();
                           setAutoPay(true);
                         }}
-                        className={`py-2 px-3 rounded-xl text-xs font-semibold transition-all cursor-pointer flex flex-col items-center justify-center gap-0.5 ${
+                        className={`py-2 px-3 rounded-xl text-xs font-semibold transition-colors cursor-pointer flex flex-col items-center justify-center gap-0.5 ${
                           autoPay && !couponApplied
                             ? 'bg-white text-slate-900 shadow-sm ring-1 ring-purple-100 font-bold'
                             : 'text-slate-600 hover:text-slate-900'
@@ -1274,7 +1274,7 @@ export function CheckoutPage() {
                       <button
                         type="button"
                         onClick={() => setAutoPay(false)}
-                        className={`py-2 px-3 rounded-xl text-xs font-semibold transition-all cursor-pointer flex flex-col items-center justify-center gap-0.5 ${
+                        className={`py-2 px-3 rounded-xl text-xs font-semibold transition-colors cursor-pointer flex flex-col items-center justify-center gap-0.5 ${
                           !autoPay || couponApplied
                             ? 'bg-white text-slate-900 shadow-sm ring-1 ring-purple-100 font-bold'
                             : 'text-slate-600 hover:text-slate-900'
@@ -1332,7 +1332,7 @@ export function CheckoutPage() {
                             }
                           }}
                           placeholder="Enter coupon code"
-                          className="w-full h-10 pl-3.5 pr-20 text-xs font-mono font-bold tracking-wider rounded-xl border border-slate-300 bg-white text-slate-900 uppercase placeholder:normal-case placeholder:font-sans placeholder:font-normal placeholder:text-slate-400 outline-none focus:border-[#7C3AED] focus:ring-2 focus:ring-purple-100 transition-all shadow-sm"
+                          className="w-full h-10 pl-3.5 pr-20 text-xs font-mono font-bold tracking-wider rounded-xl border border-slate-300 bg-white text-slate-900 uppercase placeholder:normal-case placeholder:font-sans placeholder:font-normal placeholder:text-slate-400 outline-none focus:border-[#7C3AED] focus:ring-2 focus:ring-purple-100 transition-colors shadow-sm"
                           autoFocus
                         />
                         <button
@@ -1375,7 +1375,7 @@ export function CheckoutPage() {
                     type="button"
                     disabled={paying || pricingLoading || basePrice === null}
                     onClick={handleStartPayment}
-                    className="w-full py-3 px-5 bg-[#7C3AED] hover:bg-[#6D28D9] disabled:bg-purple-300 text-white rounded-full font-semibold text-xs sm:text-sm transition-all shadow-sm cursor-pointer flex items-center justify-center gap-2"
+                    className="w-full py-3 px-5 bg-[#7C3AED] hover:bg-[#6D28D9] disabled:bg-purple-300 text-white rounded-full font-semibold text-xs sm:text-sm transition-colors shadow-sm cursor-pointer flex items-center justify-center gap-2"
                   >
                     {paying ? (
                       <>

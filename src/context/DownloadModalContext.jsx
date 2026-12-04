@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useCallback } from 'react';
+import { createContext, useContext, useState, useCallback, useMemo } from 'react';
 import { detectDeviceOS, PLATFORM_DOWNLOADS } from '../utils/osDetector';
 
 const DownloadModalContext = createContext(null);
@@ -22,16 +22,19 @@ export function DownloadModalProvider({ children }) {
     setIsOpen(false);
   }, []);
 
+  const value = useMemo(
+    () => ({
+      isOpen,
+      platform,
+      setPlatform,
+      openDownloadModal,
+      closeDownloadModal,
+    }),
+    [isOpen, platform, openDownloadModal, closeDownloadModal]
+  );
+
   return (
-    <DownloadModalContext.Provider
-      value={{
-        isOpen,
-        platform,
-        setPlatform,
-        openDownloadModal,
-        closeDownloadModal,
-      }}
-    >
+    <DownloadModalContext.Provider value={value}>
       {children}
     </DownloadModalContext.Provider>
   );

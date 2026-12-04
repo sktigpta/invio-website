@@ -196,7 +196,7 @@ export function FinanceToolsDashboard({
                         }
                       }}
                       aria-current={isSelected ? 'page' : undefined}
-                      className={`w-full text-left px-2.5 py-2 rounded-lg transition-all flex items-center justify-between group cursor-pointer ${
+                      className={`w-full text-left px-2.5 py-2 rounded-lg transition-colors flex items-center justify-between group cursor-pointer ${
                         isSelected
                           ? 'bg-purple-100/70 text-[#7C3AED] font-bold shadow-sm'
                           : 'hover:bg-slate-100/80 text-slate-700 font-medium'

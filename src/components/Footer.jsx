@@ -100,8 +100,8 @@ export function Footer() {
         </div>
 
         {/* Popular Solutions Strip */}
-        <div className="py-3 border-t border-slate-100 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[11px] text-slate-500">
-          <span className="font-semibold uppercase tracking-wider text-slate-400">Solutions:</span>
+        <div className="py-3 border-t border-slate-100 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[11px] text-slate-600">
+          <span className="font-semibold uppercase tracking-wider text-slate-600">Solutions:</span>
           <Link to="/free-invoice-software" className="hover:text-[#7C3AED] transition-colors">Free Invoice Software</Link>
           <Link to="/offline-billing-software" className="hover:text-[#7C3AED] transition-colors">Offline Billing Software</Link>
           <Link to="/gst-billing-software" className="hover:text-[#7C3AED] transition-colors">GST Billing Software</Link>

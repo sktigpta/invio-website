@@ -129,8 +129,8 @@ export function ProgressiveImage({
         loading={priority ? 'eager' : 'lazy'}
         fetchPriority={priority ? 'high' : 'auto'}
         decoding="async"
-        className={`w-full h-full transition-all duration-500 ease-out ${
-          isHighLoaded ? 'filter-none opacity-100 scale-100' : 'filter blur-[1.5px] opacity-95 scale-[1.01]'
+        className={`w-full h-full transition-[opacity,filter] duration-500 ease-out ${
+          isHighLoaded ? 'filter-none opacity-100' : 'filter blur-[1.5px] opacity-95'
         } ${imgClassName}`}
         style={{
           ...(computedAspectRatio ? { aspectRatio: computedAspectRatio } : {}),

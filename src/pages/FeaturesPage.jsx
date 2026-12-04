@@ -24,7 +24,7 @@ export function FeaturesPage() {
   }, []);
 
   return (
-    <div className="w-full bg-white text-slate-900 overflow-hidden">
+    <main className="w-full bg-white text-slate-900 overflow-hidden">
       {/* 1. Official Add-ons / Extensions (Same alternating showcase as Home Page) */}
       <ModularPlatformSection id="extensions" asH1={true} badge="Add-ons & Features" />
 
@@ -86,12 +86,12 @@ export function FeaturesPage() {
                     </div>
 
                     <div className="flex-1 w-full flex items-center justify-center">
-                      <div className="w-full aspect-[16/10] sm:aspect-[3/2] rounded-squircle bg-white border border-slate-200/90 flex items-center justify-center relative overflow-hidden transition-all duration-300 shadow-sm hover:shadow-md group">
+                      <div className="w-full aspect-[16/10] sm:aspect-[3/2] rounded-squircle bg-white border border-slate-200/90 flex items-center justify-center relative overflow-hidden transition-[border-color,box-shadow] duration-300 shadow-sm hover:shadow-md group">
                         {feature.imageUrl ? (
                           <img
                             src={feature.imageUrl}
                             alt={feature.imageAlt || `${feature.title} - Invio free invoice software`}
-                            className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
+                            className="w-full h-full object-cover object-top"
                             loading="lazy"
                           />
                         ) : (
@@ -147,7 +147,7 @@ export function FeaturesPage() {
           </div>
         </div>
       </section>
-    </div>
+    </main>
   );
 }
 

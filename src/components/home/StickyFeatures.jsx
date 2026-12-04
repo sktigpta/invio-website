@@ -84,15 +84,7 @@ export function StickyFeatures() {
                 return (
                   <article
                     key={feature.id || feature.title}
-                    onClick={() => setExpandedId(isExpanded ? null : feature.id)}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        setExpandedId(isExpanded ? null : feature.id);
-                      }
-                    }}
-                    tabIndex={0}
-                    className={`group text-left relative p-6 rounded-squircle border transition-[border-color,box-shadow,background-color] duration-200 flex flex-col justify-between min-h-[240px] sm:min-h-[250px] h-full overflow-hidden cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3AED] ${
+                    className={`group text-left relative p-6 rounded-squircle border transition-[border-color,box-shadow,background-color] duration-200 flex flex-col justify-between min-h-[240px] sm:min-h-[250px] h-full overflow-hidden ${
                       isExpanded
                         ? 'bg-white border-[#7C3AED]/40 ring-1 ring-[#7C3AED]/15 shadow-sm'
                         : 'bg-white border-slate-200/80 hover:border-slate-300 shadow-xs'
@@ -123,13 +115,10 @@ export function StickyFeatures() {
                         </div>
                         <button
                           type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setExpandedId(isExpanded ? null : feature.id);
-                          }}
+                          onClick={() => setExpandedId(isExpanded ? null : feature.id)}
                           aria-expanded={isExpanded}
                           aria-label={`${isExpanded ? 'Hide details for' : 'Show details for'} ${feature.title}`}
-                          className={`text-xs font-medium px-2.5 py-0.5 rounded-md transition-colors duration-150 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3AED] ${
+                          className={`text-xs font-medium px-2.5 py-0.5 rounded-md transition-colors duration-150 cursor-pointer after:absolute after:inset-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3AED] ${
                             isExpanded
                               ? 'bg-purple-50 text-[#7C3AED]'
                               : 'bg-slate-100 text-slate-600 hover:text-slate-900'

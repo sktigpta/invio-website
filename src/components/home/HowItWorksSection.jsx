@@ -73,19 +73,11 @@ export function HowItWorksSection() {
             const Icon = item.icon;
             const isSelected = activeStep === item.step;
             return (
-              <div
+              <article
                 key={item.step}
-                role="button"
-                tabIndex={0}
                 onMouseEnter={() => setActiveStep(item.step)}
                 onClick={() => setActiveStep(item.step)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    setActiveStep(item.step);
-                  }
-                }}
-                className={`group p-6 rounded-squircle border transition-[border-color,box-shadow,background-color] duration-150 flex flex-col justify-between gap-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3AED] ${
+                className={`group p-6 rounded-squircle border transition-[border-color,box-shadow,background-color] duration-150 flex flex-col justify-between gap-4 ${
                   isSelected
                     ? 'bg-white border-[#7C3AED]/45 shadow-sm ring-1 ring-[#7C3AED]/10'
                     : 'bg-white border-slate-200/80 hover:border-slate-300'
@@ -98,11 +90,19 @@ export function HowItWorksSection() {
                     }`}>
                       <Icon className="size-5" />
                     </div>
-                    <span className={`text-xs font-medium tabular-nums px-2 py-0.5 rounded-md border ${
-                      isSelected ? 'text-[#7C3AED] border-purple-200/80 bg-purple-50' : 'text-slate-500 border-slate-200 bg-slate-50'
-                    }`}>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setActiveStep(item.step);
+                      }}
+                      aria-pressed={isSelected}
+                      className={`text-xs font-medium tabular-nums px-2 py-0.5 rounded-md border cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3AED] ${
+                        isSelected ? 'text-[#7C3AED] border-purple-200/80 bg-purple-50' : 'text-slate-500 border-slate-200 bg-slate-50'
+                      }`}
+                    >
                       Step {item.step}
-                    </span>
+                    </button>
                   </div>
                   <h3 className="text-base font-semibold text-slate-900 mb-1.5">{item.title}</h3>
                   <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
@@ -143,7 +143,7 @@ export function HowItWorksSection() {
                     </Link>
                   )}
                 </div>
-              </div>
+              </article>
             );
           })}
         </div>

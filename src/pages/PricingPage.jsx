@@ -131,10 +131,13 @@ export function PricingPage() {
       return;
     }
 
+    let active = true;
+
     // Fetch dynamic plan catalog and live prices from backend API (/api/account/plans)
     const loadPlans = async () => {
       try {
         const res = await fetchSubscriptionPlans();
+        if (!active) return;
         if (res.success && Array.isArray(res.plans)) {
           setPlansData((prev) => {
             const updated = { ...prev };
@@ -162,6 +165,9 @@ export function PricingPage() {
     };
 
     loadPlans();
+    return () => {
+      active = false;
+    };
   }, [isAutoCheckout, paramPlan, paramCycle, paramEmail, searchParams, navigate]);
 
   return (

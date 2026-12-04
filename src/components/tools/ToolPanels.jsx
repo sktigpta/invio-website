@@ -143,7 +143,7 @@ export function IndiaGstTool() {
                     key={s}
                     type="button"
                     onClick={() => setRate(s)}
-                    className={`py-2 rounded-lg text-xs font-bold border transition-all cursor-pointer ${
+                    className={`py-2 rounded-lg text-xs font-bold border transition-colors cursor-pointer ${
                       rate === s ? 'bg-[#7C3AED] text-white border-[#7C3AED]' : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-slate-300'
                     }`}
                   >
@@ -160,7 +160,7 @@ export function IndiaGstTool() {
                 <button
                   type="button"
                   onClick={() => setMode('exclusive')}
-                  className={`py-1.5 text-xs font-semibold rounded-md transition-all cursor-pointer ${
+                  className={`py-1.5 text-xs font-semibold rounded-md transition-colors cursor-pointer ${
                     mode === 'exclusive' ? 'bg-white text-[#7C3AED] shadow-sm' : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
@@ -169,7 +169,7 @@ export function IndiaGstTool() {
                 <button
                   type="button"
                   onClick={() => setMode('inclusive')}
-                  className={`py-1.5 text-xs font-semibold rounded-md transition-all cursor-pointer ${
+                  className={`py-1.5 text-xs font-semibold rounded-md transition-colors cursor-pointer ${
                     mode === 'inclusive' ? 'bg-white text-[#7C3AED] shadow-sm' : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
@@ -190,7 +190,7 @@ export function IndiaGstTool() {
                 placeholder="Enter amount (e.g. 10000)"
                 value={amount}
                 onChange={(e) => setAmount(e.target.value)}
-                className="w-full h-10 px-3.5 rounded-lg border border-slate-200 bg-slate-50/50 hover:bg-white focus:bg-white text-sm font-bold text-slate-900 focus:outline-none focus:border-[#7C3AED] focus:ring-1 focus:ring-[#7C3AED] transition-all"
+                className="w-full h-10 px-3.5 rounded-lg border border-slate-200 bg-slate-50/50 hover:bg-white focus:bg-white text-sm font-bold text-slate-900 focus:outline-none focus:border-[#7C3AED] focus:ring-1 focus:ring-[#7C3AED] transition-colors"
               />
             </div>
 
@@ -201,7 +201,7 @@ export function IndiaGstTool() {
                 <button
                   type="button"
                   onClick={() => setSupply('intra')}
-                  className={`p-2.5 rounded-lg border text-left text-xs transition-all cursor-pointer ${
+                  className={`p-2.5 rounded-lg border text-left text-xs transition-colors cursor-pointer ${
                     supply === 'intra' ? 'border-[#7C3AED] bg-purple-50 text-[#7C3AED] font-semibold' : 'border-slate-200 bg-slate-50/50 text-slate-600 hover:bg-slate-100'
                   }`}
                 >
@@ -211,7 +211,7 @@ export function IndiaGstTool() {
                 <button
                   type="button"
                   onClick={() => setSupply('inter')}
-                  className={`p-2.5 rounded-lg border text-left text-xs transition-all cursor-pointer ${
+                  className={`p-2.5 rounded-lg border text-left text-xs transition-colors cursor-pointer ${
                     supply === 'inter' ? 'border-[#7C3AED] bg-purple-50 text-[#7C3AED] font-semibold' : 'border-slate-200 bg-slate-50/50 text-slate-600 hover:bg-slate-100'
                   }`}
                 >
@@ -221,7 +221,7 @@ export function IndiaGstTool() {
                 <button
                   type="button"
                   onClick={() => setSupply('utgst')}
-                  className={`p-2.5 rounded-lg border text-left text-xs transition-all cursor-pointer ${
+                  className={`p-2.5 rounded-lg border text-left text-xs transition-colors cursor-pointer ${
                     supply === 'utgst' ? 'border-[#7C3AED] bg-purple-50 text-[#7C3AED] font-semibold' : 'border-slate-200 bg-slate-50/50 text-slate-600 hover:bg-slate-100'
                   }`}
                 >
@@ -430,7 +430,7 @@ export function IncomeTaxIndiaTool() {
                 <button
                   type="button"
                   onClick={() => setAssessmentYear('2025-26')}
-                  className={`py-2 rounded-lg text-xs font-bold border transition-all cursor-pointer ${
+                  className={`py-2 rounded-lg text-xs font-bold border transition-colors cursor-pointer ${
                     assessmentYear === '2025-26' ? 'bg-[#7C3AED] text-white border-[#7C3AED]' : 'bg-slate-50 text-slate-700 border-slate-200'
                   }`}
                 >
@@ -439,7 +439,7 @@ export function IncomeTaxIndiaTool() {
                 <button
                   type="button"
                   onClick={() => setAssessmentYear('2024-25')}
-                  className={`py-2 rounded-lg text-xs font-bold border transition-all cursor-pointer ${
+                  className={`py-2 rounded-lg text-xs font-bold border transition-colors cursor-pointer ${
                     assessmentYear === '2024-25' ? 'bg-[#7C3AED] text-white border-[#7C3AED]' : 'bg-slate-50 text-slate-700 border-slate-200'
                   }`}
                 >
@@ -620,7 +620,7 @@ export function UkVatTool() {
                     key={s.r}
                     type="button"
                     onClick={() => setRate(s.r)}
-                    className={`py-2 rounded-lg text-xs font-bold border transition-all cursor-pointer ${
+                    className={`py-2 rounded-lg text-xs font-bold border transition-colors cursor-pointer ${
                       rate === s.r ? 'bg-[#7C3AED] text-white border-[#7C3AED]' : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-slate-300'
                     }`}
                   >
@@ -637,7 +637,7 @@ export function UkVatTool() {
                 <button
                   type="button"
                   onClick={() => setMode('exclusive')}
-                  className={`py-1.5 text-xs font-semibold rounded-md transition-all cursor-pointer ${
+                  className={`py-1.5 text-xs font-semibold rounded-md transition-colors cursor-pointer ${
                     mode === 'exclusive' ? 'bg-white text-[#7C3AED] shadow-sm' : 'text-slate-600'
                   }`}
                 >
@@ -646,7 +646,7 @@ export function UkVatTool() {
                 <button
                   type="button"
                   onClick={() => setMode('inclusive')}
-                  className={`py-1.5 text-xs font-semibold rounded-md transition-all cursor-pointer ${
+                  className={`py-1.5 text-xs font-semibold rounded-md transition-colors cursor-pointer ${
                     mode === 'inclusive' ? 'bg-white text-[#7C3AED] shadow-sm' : 'text-slate-600'
                   }`}
                 >
@@ -798,7 +798,7 @@ export function UaeVatTool() {
                 <button
                   type="button"
                   onClick={() => setMode('exclusive')}
-                  className={`py-1.5 text-xs font-semibold rounded-md transition-all cursor-pointer ${
+                  className={`py-1.5 text-xs font-semibold rounded-md transition-colors cursor-pointer ${
                     mode === 'exclusive' ? 'bg-white text-[#7C3AED] shadow-sm' : 'text-slate-600'
                   }`}
                 >
@@ -807,7 +807,7 @@ export function UaeVatTool() {
                 <button
                   type="button"
                   onClick={() => setMode('inclusive')}
-                  className={`py-1.5 text-xs font-semibold rounded-md transition-all cursor-pointer ${
+                  className={`py-1.5 text-xs font-semibold rounded-md transition-colors cursor-pointer ${
                     mode === 'inclusive' ? 'bg-white text-[#7C3AED] shadow-sm' : 'text-slate-600'
                   }`}
                 >
@@ -1210,7 +1210,7 @@ export function PaycheckTool() {
                     key={t}
                     type="button"
                     onClick={() => setTaxRate(t)}
-                    className={`py-2 rounded-lg text-xs font-bold border transition-all cursor-pointer ${
+                    className={`py-2 rounded-lg text-xs font-bold border transition-colors cursor-pointer ${
                       taxRate === t ? 'bg-[#7C3AED] text-white border-[#7C3AED]' : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-slate-300'
                     }`}
                   >
@@ -1372,7 +1372,7 @@ export function HraExemptionTool() {
                 <button
                   type="button"
                   onClick={() => setIsMetro(true)}
-                  className={`py-2 text-xs font-semibold rounded-lg border transition-all cursor-pointer ${
+                  className={`py-2 text-xs font-semibold rounded-lg border transition-colors cursor-pointer ${
                     isMetro ? 'bg-[#7C3AED] text-white border-[#7C3AED]' : 'bg-slate-50 text-slate-700 border-slate-200'
                   }`}
                 >
@@ -1381,7 +1381,7 @@ export function HraExemptionTool() {
                 <button
                   type="button"
                   onClick={() => setIsMetro(false)}
-                  className={`py-2 text-xs font-semibold rounded-lg border transition-all cursor-pointer ${
+                  className={`py-2 text-xs font-semibold rounded-lg border transition-colors cursor-pointer ${
                     !isMetro ? 'bg-[#7C3AED] text-white border-[#7C3AED]' : 'bg-slate-50 text-slate-700 border-slate-200'
                   }`}
                 >
@@ -1709,7 +1709,7 @@ export function ProjectEstimateTool() {
                     key={c}
                     type="button"
                     onClick={() => setContingency(c)}
-                    className={`py-2 rounded-lg text-xs font-bold border transition-all cursor-pointer ${
+                    className={`py-2 rounded-lg text-xs font-bold border transition-colors cursor-pointer ${
                       contingency === c ? 'bg-[#7C3AED] text-white border-[#7C3AED]' : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-slate-300'
                     }`}
                   >
@@ -2519,7 +2519,7 @@ export function InvoiceGeneratorTool({ isOverview = false }) {
                       key={r}
                       type="button"
                       onClick={() => setTaxRate(r)}
-                      className={`flex-1 py-1.5 rounded-lg text-xs font-bold border transition-all cursor-pointer ${
+                      className={`flex-1 py-1.5 rounded-lg text-xs font-bold border transition-colors cursor-pointer ${
                         Number(taxRate) === r ? 'bg-[#7C3AED] text-white border-[#7C3AED]' : 'bg-slate-50 text-slate-700 border-slate-200'
                       }`}
                     >
