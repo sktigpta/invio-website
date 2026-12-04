@@ -150,10 +150,10 @@ export function Navbar() {
                 <Link
                   key={link.path}
                   to={link.path}
-                  className={`text-[13.5px] font-medium transition-colors duration-150 relative px-3 py-1.5 rounded-full ${
+                  className={`text-[13.5px] font-medium transition-colors duration-150 relative px-3 py-1.5 ${
                     active
                       ? 'text-[#7C3AED] font-semibold'
-                      : 'text-slate-600 hover:text-slate-900 hover:bg-slate-900/[0.04]'
+                      : 'text-slate-600 hover:text-[#7C3AED]'
                   }`}
                 >
                   {link.name}
@@ -218,10 +218,10 @@ export function Navbar() {
                 <Link
                   key={link.path}
                   to={link.path}
-                  className={`text-left text-base font-medium transition-colors py-2 px-3 rounded-lg ${
+                  className={`text-left text-base font-medium transition-colors py-2 px-3 ${
                     active
-                      ? 'bg-purple-50 text-[#7C3AED] font-bold'
-                      : 'text-slate-800 hover:bg-slate-50'
+                      ? 'text-[#7C3AED] font-semibold'
+                      : 'text-slate-800 hover:text-[#7C3AED]'
                   }`}
                 >
                   {link.name}

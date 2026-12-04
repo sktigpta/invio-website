@@ -235,7 +235,7 @@ export async function verifySubscriptionPayment({
   password,
 }) {
   const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 8000);
+  const timeoutId = setTimeout(() => controller.abort(), 15000);
   const token = getStoredToken();
   const headers = {
     'Content-Type': 'application/json',
@@ -340,7 +340,7 @@ export async function verifyPayment({
   password,
 }) {
   const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 8000);
+  const timeoutId = setTimeout(() => controller.abort(), 15000);
   const token = getStoredToken();
   const headers = {
     'Content-Type': 'application/json',
@@ -403,6 +403,65 @@ export async function checkPaymentStatus(orderId) {
   }
 
   return { success: false, status: 'unknown' };
+}
+
+/**
+ * Polls status for a Razorpay AutoPay subscription ID.
+ */
+export async function checkSubscriptionStatus(subscriptionId) {
+  if (!subscriptionId) return { success: false, status: 'unknown' };
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 6000);
+  try {
+    const response = await fetch(
+      `${apiBase()}/api/payment/subscription-status/${encodeURIComponent(subscriptionId)}`,
+      {
+        method: 'GET',
+        headers: { Accept: 'application/json' },
+        signal: controller.signal,
+      }
+    );
+    if (response.ok) {
+      const data = await response.json();
+      return {
+        success: true,
+        subscriptionId: data.subscription_id,
+        rawStatus: data.raw_status,
+        status: data.status || 'unknown',
+      };
+    }
+  } catch {
+    /* silent network retry */
+  } finally {
+    clearTimeout(timeoutId);
+  }
+  return { success: false, status: 'unknown' };
+}
+
+/**
+ * Fetches verified payment and AutoPay renewal history for the authenticated user.
+ */
+export async function fetchPaymentHistory() {
+  const token = getStoredToken();
+  if (!token) return { success: false, payments: [], error: 'Not authenticated.' };
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 8000);
+  try {
+    const response = await fetch(`${apiBase()}/api/payment/history`, {
+      method: 'GET',
+      headers: { Accept: 'application/json', Authorization: `Bearer ${token}` },
+      signal: controller.signal,
+    });
+    const data = await response.json().catch(() => ({}));
+    if (response.ok && data?.success && Array.isArray(data.payments)) {
+      return { success: true, payments: data.payments };
+    }
+    return { success: false, payments: [], error: data?.error || 'Could not load payment history.' };
+  } catch {
+    return { success: false, payments: [], error: 'Could not reach the server.' };
+  } finally {
+    clearTimeout(timeoutId);
+  }
 }
 
 let checkoutScriptPromise = null;

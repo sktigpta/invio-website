@@ -93,18 +93,9 @@ export function ModularPlatformSection({
               >
                 {/* Text & Highlights Column */}
                 <div className="flex-1 space-y-4">
-                  <div className="flex items-center gap-3">
-                    <img
-                      src={ext.logoUrl}
-                      alt={`${ext.name} add-on icon`}
-                      className="size-10 rounded-xl object-cover border border-slate-200/80 bg-white shrink-0"
-                      loading="lazy"
-                      onError={(e) => { e.currentTarget.style.display = 'none'; }}
-                    />
-                    <h3 className="text-2xl sm:text-3xl font-semibold text-slate-900 tracking-tight leading-tight">
-                      {ext.name}
-                    </h3>
-                  </div>
+                  <h3 className="text-2xl sm:text-3xl font-semibold text-slate-900 tracking-tight leading-tight">
+                    {ext.name}
+                  </h3>
 
                   <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-xl">
                     {ext.summary}

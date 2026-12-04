@@ -256,6 +256,8 @@ export function CheckoutPage() {
   useEffect(() => {
     applySEO('checkout');
     window.scrollTo(0, 0);
+    // Preload Razorpay Checkout script in the background so payment opens immediately on click
+    void loadRazorpayCheckout();
 
     // If an account is already stored, check its active membership status
     if (currentUser) {
@@ -367,6 +369,14 @@ export function CheckoutPage() {
               setStoredAuth(result.data.token, result.data.user);
               setCurrentUser(result.data.user);
             }
+            setMembershipInfo({
+              hasMembership: true,
+              plan: selectedPlanId,
+              status: 'active',
+              expiresAt: result.data?.expiresAt || null,
+              isAutoPay: useAutoPay,
+              cancelAtPeriodEnd: false,
+            });
             setSuccessData({
               email: targetEmail,
               businessName: effectiveBiz,
