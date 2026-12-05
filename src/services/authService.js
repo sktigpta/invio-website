@@ -130,6 +130,13 @@ export async function registerUser({ email, password, businessName, fullName }) 
 
 let activeGoogleCleanup = null;
 
+export function cancelGoogleSignIn() {
+  if (activeGoogleCleanup) {
+    activeGoogleCleanup();
+    activeGoogleCleanup = null;
+  }
+}
+
 export function triggerGoogleSignIn({ businessName = '', mode = 'signin', onSuccess, onError }) {
   if (activeGoogleCleanup) {
     activeGoogleCleanup();
@@ -140,7 +147,7 @@ export function triggerGoogleSignIn({ businessName = '', mode = 'signin', onSucc
     const sessionId = crypto.randomUUID();
     const base = apiBase();
     const authMode = mode === 'signup' ? 'signup' : 'signin';
-    const loginUrl = `${base}/api/auth/google/login?sessionId=${encodeURIComponent(sessionId)}&mode=${encodeURIComponent(authMode)}&businessName=${encodeURIComponent(businessName)}`;
+    const loginUrl = `${base}/api/auth/google/login?sessionId=${encodeURIComponent(sessionId)}&mode=${encodeURIComponent(authMode)}&businessName=${encodeURIComponent(businessName)}&client=website`;
 
     let resolved = false;
     let pollInterval = null;
@@ -160,47 +167,11 @@ export function triggerGoogleSignIn({ businessName = '', mode = 'signin', onSucc
 
     if (!popup) {
       if (onError) onError('Popup was blocked by your browser. Please allow popups for this site and try again.');
-      return;
+      return () => {};
     }
 
-    const cleanup = () => {
-      resolved = true;
-      activeGoogleCleanup = null;
-      if (pollInterval) clearInterval(pollInterval);
-      if (pollTimeout) clearTimeout(pollTimeout);
-      if (popup && !popup.closed) {
-        try { popup.close(); } catch { /* ignore */ }
-      }
-    };
-    activeGoogleCleanup = cleanup;
-
-    pollInterval = setInterval(async () => {
+    const pollOnce = async () => {
       if (resolved || pollInFlight) return;
-      if (popup && popup.closed) {
-        pollInFlight = true;
-        // Run a final poll before treating closure as cancellation in case user closed after success
-        try {
-          const res = await fetch(`${base}/api/auth/google/poll?sessionId=${encodeURIComponent(sessionId)}`, {
-            signal: AbortSignal.timeout(4000),
-          });
-          if (res.ok) {
-            const data = await res.json();
-            if (data.success && data.token && data.user) {
-              setStoredAuth(data.token, data.user);
-              cleanup();
-              if (onSuccess) onSuccess(data.user, data.token);
-              return;
-            }
-          }
-        } catch {
-          // ignore final attempt error
-        } finally {
-          pollInFlight = false;
-        }
-        cleanup();
-        if (onError) onError('Google sign-in window was closed.');
-        return;
-      }
       pollInFlight = true;
       try {
         const res = await fetch(`${base}/api/auth/google/poll?sessionId=${encodeURIComponent(sessionId)}`, {
@@ -222,6 +193,34 @@ export function triggerGoogleSignIn({ businessName = '', mode = 'signin', onSucc
       } finally {
         pollInFlight = false;
       }
+    };
+
+    const handleVisibilityOrFocus = () => {
+      if (document.visibilityState === 'visible') {
+        void pollOnce();
+      }
+    };
+
+    const cleanup = () => {
+      resolved = true;
+      activeGoogleCleanup = null;
+      if (pollInterval) clearInterval(pollInterval);
+      if (pollTimeout) clearTimeout(pollTimeout);
+      window.removeEventListener('focus', handleVisibilityOrFocus);
+      document.removeEventListener('visibilitychange', handleVisibilityOrFocus);
+      if (popup && !popup.closed) {
+        try { popup.close(); } catch { /* ignore */ }
+      }
+    };
+    activeGoogleCleanup = cleanup;
+
+    window.addEventListener('focus', handleVisibilityOrFocus);
+    document.addEventListener('visibilitychange', handleVisibilityOrFocus);
+
+    // Do NOT abort on popup.closed: accounts.google.com sets Cross-Origin-Opener-Policy (COOP),
+    // which makes popup.closed report true in the opener while the user is still signing in.
+    pollInterval = setInterval(() => {
+      void pollOnce();
     }, 1500);
 
     pollTimeout = setTimeout(() => {
@@ -230,8 +229,11 @@ export function triggerGoogleSignIn({ businessName = '', mode = 'signin', onSucc
         if (onError) onError('Google sign-in timed out. Please try again.');
       }
     }, 3 * 60 * 1000);
+
+    return cleanup;
   } catch (err) {
     if (onError) onError(err?.message || 'Unable to start Google sign-in window.');
+    return () => {};
   }
 }
 

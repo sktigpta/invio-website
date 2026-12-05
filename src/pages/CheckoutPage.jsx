@@ -10,6 +10,7 @@ import {
   loginUser,
   registerUser,
   triggerGoogleSignIn,
+  cancelGoogleSignIn,
   verifyEmail,
   resendVerification,
   updateAccountProfile,
@@ -108,6 +109,7 @@ export function CheckoutPage() {
 
   // Status & error states
   const [authLoading, setAuthLoading] = useState(false);
+  const [googleAuthPending, setGoogleAuthPending] = useState(false);
   const [authError, setAuthError] = useState('');
   const [authSuccess, setAuthSuccess] = useState('');
   const [paying, setPaying] = useState(false);
@@ -516,12 +518,14 @@ export function CheckoutPage() {
   const handleGoogleAuth = () => {
     setAuthError('');
     setAuthLoading(true);
+    setGoogleAuthPending(true);
     const authMode = authTab === 'register' ? 'signup' : 'signin';
     triggerGoogleSignIn({
       mode: authMode,
       businessName: businessName.trim() || undefined,
       onSuccess: async (user, token) => {
         setAuthLoading(false);
+        setGoogleAuthPending(false);
         // Check if businessName is provided and non-empty
         const hasValidBizName = Boolean(user?.businessName && user.businessName.trim().length > 0 && user.businessName.trim() !== user.email);
         setCurrentUser(user);
@@ -544,6 +548,7 @@ export function CheckoutPage() {
       },
       onError: (err) => {
         setAuthLoading(false);
+        setGoogleAuthPending(false);
         if (authMode === 'signin' && (err.includes('not found') || err.includes('sign up first'))) {
           setAuthTab('register');
           setAuthError('No account found for this Google email. Please create your account below.');
@@ -552,6 +557,12 @@ export function CheckoutPage() {
         }
       },
     });
+  };
+
+  const handleCancelGoogleAuth = () => {
+    cancelGoogleSignIn();
+    setAuthLoading(false);
+    setGoogleAuthPending(false);
   };
 
   // Handle Saving Business Details (for Google or missing profiles)
@@ -1038,11 +1049,22 @@ export function CheckoutPage() {
                   type="button"
                   disabled={authLoading}
                   onClick={handleGoogleAuth}
-                  className="w-full py-2.5 px-4 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 rounded-full font-semibold text-xs sm:text-sm transition-colors shadow-sm cursor-pointer flex items-center justify-center gap-2.5"
+                  className="w-full py-2.5 px-4 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 rounded-full font-semibold text-xs sm:text-sm transition-colors shadow-sm cursor-pointer flex items-center justify-center gap-2.5 disabled:opacity-60"
                 >
                   <GoogleIcon className="size-4" />
-                  <span>Continue with Google</span>
+                  <span>{googleAuthPending ? 'Waiting for Google sign-in...' : 'Continue with Google'}</span>
                 </button>
+                {googleAuthPending && (
+                  <div className="mt-2 text-center">
+                    <button
+                      type="button"
+                      onClick={handleCancelGoogleAuth}
+                      className="text-xs text-slate-500 hover:text-slate-800 underline cursor-pointer"
+                    >
+                      Cancel Google sign-in
+                    </button>
+                  </div>
+                )}
               </div>
             )
           ) : needsBusinessDetails ? (
