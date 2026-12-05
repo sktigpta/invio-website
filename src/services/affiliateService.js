@@ -52,7 +52,6 @@ export async function submitItInternApplication(payload) {
   const phone = String(payload?.phone || '').trim();
   const city = String(payload?.city || '').trim();
   const portfolioUrl = String(payload?.portfolioUrl || '').trim();
-  const postUrl = String(payload?.postUrl || '').trim();
   const websiteArea = String(payload?.websiteArea || 'Overall Website').trim();
   const suggestions = String(payload?.suggestions || '').trim();
 
@@ -75,7 +74,6 @@ export async function submitItInternApplication(payload) {
     ...(phone ? [`Phone / WhatsApp: ${phone}`] : []),
     ...(city ? [`City / College: ${city}`] : []),
     ...(portfolioUrl ? [`Portfolio / GitHub: ${portfolioUrl}`] : []),
-    ...(postUrl ? [`Published Post / Write-Up: ${postUrl}`] : []),
     `Reviewed Area: ${websiteArea}`,
     '',
     'Suggestions & Bug Findings:',

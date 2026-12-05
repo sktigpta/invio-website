@@ -101,8 +101,11 @@ export function ItInternPage() {
         </ul>
 
         <h2 className="text-sm font-semibold text-slate-900 pt-3">
-          3. How to Apply (Desktop App &amp; Website Review)
+          3. How to Apply &amp; Why This Evaluation
         </h2>
+        <p className="text-xs text-slate-600 leading-relaxed">
+          Every applicant is evaluated directly on real product observation and problem-solving rather than resumes or degrees. We review your findings carefully and let you know if we move forward.
+        </p>
         <ol className="list-decimal pl-5 space-y-1.5">
           <li>
             <strong>Test the Invio desktop application (most important):</strong>{' '}
@@ -121,13 +124,10 @@ export function ItInternPage() {
             <strong>Identify bugs &amp; improvements:</strong> Note functional bugs, broken or confusing flows, layout/alignment issues, accessibility gaps, copy improvements, or performance ideas in the desktop app and website (feel free to use AI tools to assist your review).
           </li>
           <li>
-            <strong>Optional exception (write on any platform):</strong> You can also write about Invio on any platform (blog, LinkedIn, Medium, YouTube, X, or GitHub) covering its features, improvements, and what else Invio can solve, and paste that link in the form below (optional).
-          </li>
-          <li>
             <strong>Submit your review below:</strong> Share clear, actionable suggestions using the application form.
           </li>
           <li>
-            <strong>We connect if we like your suggestions:</strong> Our team reviews every submission and will connect with you once if we like your suggestions.
+            <strong>Evaluation &amp; response:</strong> Our team reviews every submission and will connect with you once if we like your suggestions.
           </li>
         </ol>
 

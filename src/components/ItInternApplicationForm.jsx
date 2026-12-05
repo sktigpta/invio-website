@@ -17,7 +17,6 @@ export function ItInternApplicationForm() {
   const [phone, setPhone] = useState('');
   const [city, setCity] = useState('');
   const [portfolioUrl, setPortfolioUrl] = useState('');
-  const [postUrl, setPostUrl] = useState('');
   const [websiteArea, setWebsiteArea] = useState(REVIEW_AREAS[0]);
   const [suggestions, setSuggestions] = useState('');
 
@@ -37,7 +36,6 @@ export function ItInternApplicationForm() {
       phone,
       city,
       portfolioUrl,
-      postUrl,
       websiteArea,
       suggestions,
     });
@@ -186,20 +184,6 @@ export function ItInternApplicationForm() {
             ))}
           </select>
         </div>
-      </div>
-
-      <div>
-        <label htmlFor="intern-post-url" className="block text-[11px] font-semibold text-slate-700 mb-1">
-          Published Write-Up / Post Link about Invio (Optional, not required)
-        </label>
-        <input
-          id="intern-post-url"
-          type="url"
-          value={postUrl}
-          onChange={(e) => setPostUrl(e.target.value)}
-          placeholder="https://medium.com/... or LinkedIn / YouTube / Blog post link (optional)"
-          className="w-full h-9 px-3 rounded-lg border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-[#7C3AED]"
-        />
       </div>
 
       <div>
