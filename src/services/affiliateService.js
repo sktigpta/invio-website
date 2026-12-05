@@ -12,6 +12,15 @@ function apiBase() {
  * Submits affiliate partner onboarding + payout method (UPI or Bank) to the backend.
  */
 export async function onboardAffiliatePartner(payload) {
+  const email = String(payload?.email || '').trim().toLowerCase();
+  const phone = String(payload?.phone || '').trim();
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+    return { success: false, error: 'Please enter a valid email address. Your email acts as your Referral ID.' };
+  }
+  if (!phone || phone.replace(/\D/g, '').length < 7) {
+    return { success: false, error: 'Please enter a valid phone or WhatsApp number.' };
+  }
+
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), 10000);
   try {
@@ -61,6 +70,9 @@ export async function submitItInternApplication(payload) {
   if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
     return { success: false, error: 'Please enter a valid email address so we can connect with you.' };
   }
+  if (!phone || phone.replace(/\D/g, '').length < 7) {
+    return { success: false, error: 'Please enter a valid phone or WhatsApp number so we can connect with you.' };
+  }
   if (!suggestions || suggestions.length < 20) {
     return {
       success: false,
@@ -96,6 +108,7 @@ export async function submitItInternApplication(payload) {
         os: 'web',
         appVersion: '1.1.7',
         email,
+        phone,
         description: descriptionLines.slice(0, 5000),
         stepsToReproduce: `Opportunity: /opportunities/it-intern | Area: ${websiteArea}`.slice(0, 5000),
       }),

@@ -50,6 +50,7 @@ export function ItInternApplicationForm() {
       applicationId: res.applicationId,
       fullName,
       email,
+      phone,
       websiteArea,
       message: res.message,
     });
@@ -70,6 +71,7 @@ export function ItInternApplicationForm() {
         <div className="text-xs text-slate-700 bg-slate-50 rounded-lg border border-slate-200 p-3 space-y-1">
           <div><span className="text-slate-500">Reference ID:</span> <span className="font-mono text-slate-900">{submittedData.applicationId}</span></div>
           <div><span className="text-slate-500">Contact email:</span> <span className="text-slate-900">{submittedData.email}</span></div>
+          <div><span className="text-slate-500">Phone / WhatsApp:</span> <span className="text-slate-900">{submittedData.phone}</span></div>
           <div><span className="text-slate-500">Reviewed area:</span> <span className="text-slate-900">{submittedData.websiteArea}</span></div>
         </div>
         <button
@@ -125,11 +127,12 @@ export function ItInternApplicationForm() {
 
         <div>
           <label htmlFor="intern-phone" className="block text-[11px] font-semibold text-slate-700 mb-1">
-            Phone / WhatsApp
+            Phone / WhatsApp *
           </label>
           <input
             id="intern-phone"
             type="tel"
+            required
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             placeholder="+91 98765 43210"
