@@ -129,7 +129,7 @@ export function DownloadCard({
       )}
 
       {/* Platform Switcher Tabs */}
-      <div className="flex items-center justify-center gap-1.5 p-1 bg-slate-100/90 rounded-full mb-3 max-w-sm sm:max-w-md mx-auto">
+      <div className="flex items-center justify-start sm:justify-center gap-1 p-1 bg-slate-100/90 rounded-full mb-3 max-w-full overflow-x-auto scrollbar-none mx-auto">
         {Object.values(PLATFORM_DOWNLOADS).map((item) => {
           const isSelected = platform?.id === item.id;
           return (
@@ -137,7 +137,7 @@ export function DownloadCard({
               key={item.id}
               type="button"
               onClick={() => handleSelectPlatform(item)}
-              className={`flex-1 py-1 px-3 text-xs font-medium rounded-full transition-[color,background-color,box-shadow] duration-150 cursor-pointer ${
+              className={`flex-1 py-1.5 px-2.5 sm:px-3 text-[11px] sm:text-xs font-medium rounded-full whitespace-nowrap shrink-0 transition-[color,background-color,box-shadow] duration-150 cursor-pointer ${
                 isSelected
                   ? 'bg-white text-slate-900 shadow-xs font-semibold'
                   : 'text-slate-600 hover:text-slate-900'

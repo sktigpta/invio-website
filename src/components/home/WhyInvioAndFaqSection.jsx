@@ -118,7 +118,7 @@ export function WhyInvioAndFaqSection() {
                           <span className="text-xs font-bold text-slate-900">
                             {item.feature}:
                           </span>
-                          <span className="text-xs font-extrabold text-emerald-700">
+                          <span className="text-xs font-semibold text-emerald-700">
                             {item.highlight}
                           </span>
                         </div>
@@ -189,7 +189,7 @@ export function WhyInvioAndFaqSection() {
         {/* 2. Top FAQs */}
         <div className="max-w-3xl mx-auto">
           <div className="text-center mb-8">
-            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 mb-2">
+            <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 mb-2">
               Common questions about Invio Invoice
             </h2>
             <p className="text-xs sm:text-sm text-slate-600">

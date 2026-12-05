@@ -43,7 +43,7 @@ export function IntentLandingPage({ content }) {
       <section className="mb-12" aria-labelledby="intent-highlights-heading">
         <h2
           id="intent-highlights-heading"
-          className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight text-center mb-6"
+          className="text-xl sm:text-2xl font-semibold text-slate-900 tracking-tight text-center mb-6"
         >
           {content.highlightsTitle}
         </h2>
@@ -76,7 +76,7 @@ export function IntentLandingPage({ content }) {
         <section className="mb-12" aria-labelledby="intent-comparison-heading">
           <h2
             id="intent-comparison-heading"
-            className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight text-center mb-6"
+            className="text-xl sm:text-2xl font-semibold text-slate-900 tracking-tight text-center mb-6"
           >
             Invio Invoice vs Cloud Monthly Billing Apps
           </h2>
@@ -88,7 +88,7 @@ export function IntentLandingPage({ content }) {
                   <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full inline-block mb-2">
                     Recommended
                   </span>
-                  <h3 className="text-lg sm:text-xl font-extrabold text-slate-900">
+                  <h3 className="text-lg sm:text-xl font-semibold text-slate-900">
                     Invio (Offline Desktop)
                   </h3>
                 </div>
@@ -119,7 +119,7 @@ export function IntentLandingPage({ content }) {
                   <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 bg-slate-200/70 px-3 py-1 rounded-full inline-block mb-2">
                     Cloud Subscriptions
                   </span>
-                  <h3 className="text-lg sm:text-xl font-extrabold text-slate-700">
+                  <h3 className="text-lg sm:text-xl font-semibold text-slate-700">
                     Typical Cloud Billing Apps
                   </h3>
                 </div>

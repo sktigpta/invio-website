@@ -33,7 +33,6 @@ html {
     background-color: #ffffff;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    letter-spacing: -0.011em;
   }
 
   h1, h2 {
@@ -54,6 +53,14 @@ html {
   .rounded-squircle-lg {
     border-radius: 36px;
     corner-smoothing: 60%;
+  }
+
+  .scrollbar-none {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
   }
 
   /* Subtle architectural dot-grid textures for light & dark surfaces */

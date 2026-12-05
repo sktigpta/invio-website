@@ -5,15 +5,6 @@ import { FEATURES_DATA } from '../data/featuresData';
 import { useDownloadModal } from '../context/DownloadModalContext';
 import { ModularPlatformSection } from '../components/home/ModularPlatformSection';
 
-const CATEGORY_ACCENTS = [
-  'text-[#7C3AED] bg-purple-50 border-purple-200/70',
-  'text-sky-700 bg-sky-50 border-sky-200/70',
-  'text-emerald-700 bg-emerald-50 border-emerald-200/70',
-  'text-amber-700 bg-amber-50 border-amber-200/70',
-  'text-indigo-700 bg-indigo-50 border-indigo-200/70',
-  'text-rose-700 bg-rose-50 border-rose-200/70',
-];
-
 export function FeaturesPage() {
   const { openDownloadModal } = useDownloadModal();
   const coreFeatures = FEATURES_DATA.filter((f) => f.id !== 'extensions-marketplace');
@@ -31,10 +22,10 @@ export function FeaturesPage() {
       {/* 2. All Core Features (After Extensions) */}
       <section id="all-features" className="w-full pt-14 sm:pt-20 bg-white scroll-mt-20">
         <div className="container mx-auto px-6 sm:px-8 max-w-[1200px] text-center mb-4">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-[#7C3AED] bg-purple-100/70 border border-purple-200/80 px-3 py-1 rounded-full inline-block mb-3">
+          <p className="text-xs font-medium text-[#7C3AED] mb-2">
             Built-in Features (Free Forever)
-          </span>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight mb-3 leading-tight">
+          </p>
+          <h2 className="text-2xl sm:text-4xl lg:text-[42px] font-semibold text-slate-900 tracking-tight mb-3 leading-[1.15]">
             All everyday billing &amp; <span className="text-[#7C3AED]">shop features</span>
           </h2>
           <p className="text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
@@ -61,12 +52,12 @@ export function FeaturesPage() {
                     } items-center gap-12 lg:gap-16`}
                   >
                     {/* Content Column */}
-                    <div className="flex-1 space-y-5">
-                      <span className={`inline-block text-[11px] font-bold uppercase tracking-wider border px-3 py-1 rounded-full ${CATEGORY_ACCENTS[idx % CATEGORY_ACCENTS.length]}`}>
+                    <div className="flex-1 space-y-4">
+                      <span className="inline-block text-xs font-medium text-[#7C3AED] bg-purple-50 border border-purple-200/70 px-2.5 py-0.5 rounded-md">
                         {feature.category}
                       </span>
 
-                      <h3 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
+                      <h3 className="text-2xl sm:text-3xl lg:text-4xl font-semibold text-slate-900 tracking-tight leading-tight">
                         {feature.title}
                       </h3>
 
@@ -118,29 +109,25 @@ export function FeaturesPage() {
       </section>
 
       {/* 3. Bottom CTA Section */}
-      <section className="w-full bg-slate-50 text-center py-20 sm:py-28 relative overflow-hidden border-t border-slate-200">
-        <div
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#7C3AED]/10 rounded-full blur-[120px] pointer-events-none"
-          aria-hidden="true"
-        />
-        <div className="container mx-auto px-4 relative z-10 max-w-4xl">
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-slate-900 mb-6 leading-tight">
+      <section className="w-full bg-slate-50 text-center py-16 sm:py-24 relative overflow-hidden border-t border-slate-200">
+        <div className="container mx-auto px-6 sm:px-8 relative z-10 max-w-4xl">
+          <h2 className="text-2xl sm:text-4xl font-semibold text-slate-900 mb-4 leading-tight">
             Ready to simplify your shop&rsquo;s billing?
           </h2>
-          <p className="text-base sm:text-lg text-slate-600 mb-8 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-sm sm:text-base text-slate-600 mb-8 max-w-2xl mx-auto leading-relaxed">
             Download Invio for free. No credit card needed, easy 2-minute setup, and works 100% without internet on your computer.
           </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
             <button
               type="button"
               onClick={() => openDownloadModal()}
-              className="h-12 px-8 rounded-full bg-[#7C3AED] hover:bg-[#6D28D9] text-white text-sm font-semibold flex items-center justify-center transition-colors shadow-md select-none cursor-pointer"
+              className="w-full sm:w-auto h-12 px-7 rounded-full bg-[#7C3AED] hover:bg-[#6D28D9] btn-tactile text-white text-sm font-semibold flex items-center justify-center select-none cursor-pointer"
             >
               Download Free for Desktop →
             </button>
             <Link
               to="/pricing"
-              className="h-12 px-8 rounded-full bg-white hover:bg-slate-100 border border-slate-200 text-slate-900 text-sm font-semibold flex items-center justify-center transition-colors shadow-sm select-none"
+              className="w-full sm:w-auto h-12 px-7 rounded-full bg-white hover:bg-slate-100 border border-slate-200 text-slate-900 text-sm font-semibold flex items-center justify-center pill-interactive select-none"
             >
               View Free &amp; Plus Plans
             </Link>

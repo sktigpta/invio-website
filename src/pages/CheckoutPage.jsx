@@ -25,6 +25,7 @@ import {
   openRazorpayCheckout,
   validateDiscount,
 } from '../services/paymentService';
+import { validateAffiliateReferral } from '../services/affiliateService';
 import {
   CheckIcon,
   GoogleIcon,
@@ -71,6 +72,7 @@ export function CheckoutPage() {
       ? 'Invio Pro'
       : 'Invio Plus';
   const paramCoupon = searchParams.get('coupon') || searchParams.get('discount') || searchParams.get('promo') || '';
+  const paramRef = searchParams.get('ref') || searchParams.get('referred_by') || '';
   const isFromDesktop = Boolean(paramEmail || searchParams.get('source') === 'desktop');
 
   const [billingCycle, setBillingCycle] = useState(
@@ -88,6 +90,13 @@ export function CheckoutPage() {
   const [validatingCoupon, setValidatingCoupon] = useState(false);
   const [couponError, setCouponError] = useState('');
   const [showCouponInput, setShowCouponInput] = useState(() => Boolean(paramCoupon));
+
+  // Affiliate Referral State (tracked by partner email)
+  const [referralInput, setReferralInput] = useState(paramRef);
+  const [referralApplied, setReferralApplied] = useState(null);
+  const [validatingReferral, setValidatingReferral] = useState(false);
+  const [referralError, setReferralError] = useState('');
+  const [showReferralInput, setShowReferralInput] = useState(() => Boolean(paramRef));
 
   // Random feature from FEATURES_DATA for left-side image section
   const [featureIndex] = useState(CHECKOUT_FEATURE_INDEX);
@@ -287,6 +296,42 @@ export function CheckoutPage() {
     }
   }, [currentUser]);
 
+  const handleApplyReferral = async (emailToApply = referralInput) => {
+    const clean = String(emailToApply || '').trim().toLowerCase();
+    if (!clean) {
+      setReferralError('Please enter the referrer email address.');
+      return;
+    }
+    setValidatingReferral(true);
+    setReferralError('');
+    const buyerEmail = (currentUser?.email || email || '').trim().toLowerCase();
+    const res = await validateAffiliateReferral(clean, buyerEmail);
+    setValidatingReferral(false);
+    if (!res.valid) {
+      setReferralApplied(null);
+      setReferralError(res.error || 'Invalid affiliate email.');
+      return;
+    }
+    setReferralApplied({
+      affiliateEmail: res.affiliateEmail,
+      partnerName: res.partnerName,
+    });
+    setReferralInput(res.affiliateEmail);
+  };
+
+  const handleRemoveReferral = () => {
+    setReferralApplied(null);
+    setReferralInput('');
+    setReferralError('');
+  };
+
+  // Auto-apply referral email from URL (?ref=...) if present
+  useEffect(() => {
+    if (paramRef) {
+      handleApplyReferral(paramRef);
+    }
+  }, [paramRef]);
+
   // Re-validate coupon when billing cycle changes
   useEffect(() => {
     if (couponApplied?.code && currentUser) {
@@ -306,13 +351,20 @@ export function CheckoutPage() {
     const useAutoPay = autoPay && !couponApplied;
 
     try {
+      const referredByEmail = referralApplied?.affiliateEmail || null;
       const order = useAutoPay
-        ? await createAutoPaySubscription(selectedPlanId, billingCycle, user?.id || currentUser?.id)
+        ? await createAutoPaySubscription(
+            selectedPlanId,
+            billingCycle,
+            user?.id || currentUser?.id,
+            referredByEmail
+          )
         : await createSubscriptionOrder(
             selectedPlanId,
             billingCycle,
             couponApplied?.code || null,
-            user?.id || currentUser?.id
+            user?.id || currentUser?.id,
+            referredByEmail
           );
       if (!order.success) {
         setPayError(order.error || 'Could not start checkout. Please try again.');
@@ -349,6 +401,7 @@ export function CheckoutPage() {
                 businessName: effectiveBiz,
                 firstName: effectiveName || undefined,
                 password: currentUser ? undefined : password || undefined,
+                referredByEmail: referralApplied?.affiliateEmail || undefined,
               })
             : await verifyPayment({
                 orderId,
@@ -360,6 +413,7 @@ export function CheckoutPage() {
                 businessName: effectiveBiz,
                 firstName: effectiveName || undefined,
                 password: currentUser ? undefined : password || undefined,
+                referredByEmail: referralApplied?.affiliateEmail || undefined,
               });
 
           setPaying(false);
@@ -1354,6 +1408,69 @@ export function CheckoutPage() {
                       {couponError && (
                         <p className="mt-1.5 text-[11px] text-rose-600 font-medium">
                           {couponError}
+                        </p>
+                      )}
+                    </div>
+                  )}
+
+                  {/* Referred By (Affiliate Email) Section */}
+                  {referralApplied ? (
+                    <div className="mb-4 p-3 rounded-xl bg-purple-50 border border-purple-200 flex items-center justify-between gap-2">
+                      <div className="min-w-0">
+                        <div className="text-[11px] font-semibold text-purple-900 truncate">
+                          Referred by {referralApplied.partnerName || referralApplied.affiliateEmail}
+                        </div>
+                        <div className="text-[10px] text-purple-700 truncate">
+                          Partner ID: {referralApplied.affiliateEmail}
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={handleRemoveReferral}
+                        className="text-[11px] font-semibold text-purple-700 hover:text-purple-900 shrink-0 cursor-pointer"
+                      >
+                        Remove
+                      </button>
+                    </div>
+                  ) : !showReferralInput ? (
+                    <div className="mb-4">
+                      <button
+                        type="button"
+                        onClick={() => setShowReferralInput(true)}
+                        className="text-xs font-medium text-slate-600 hover:text-[#7C3AED] transition-colors cursor-pointer"
+                      >
+                        Referred by a partner? Add referrer email
+                      </button>
+                    </div>
+                  ) : (
+                    <div className="mb-4">
+                      <label htmlFor="checkout-referral-email" className="block text-[11px] font-semibold text-slate-700 mb-1.5">
+                        Referred by (Partner Email)
+                      </label>
+                      <div className="flex items-center gap-2">
+                        <input
+                          id="checkout-referral-email"
+                          type="email"
+                          value={referralInput}
+                          onChange={(e) => {
+                            setReferralInput(e.target.value);
+                            if (referralError) setReferralError('');
+                          }}
+                          placeholder="partner@example.com"
+                          className="flex-1 h-9 px-3 rounded-lg border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-[#7C3AED]"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => handleApplyReferral()}
+                          disabled={validatingReferral || !referralInput.trim()}
+                          className="h-9 px-3.5 rounded-lg bg-slate-900 hover:bg-slate-800 disabled:bg-slate-300 text-white text-xs font-semibold shrink-0 cursor-pointer"
+                        >
+                          {validatingReferral ? 'Checking...' : 'Verify'}
+                        </button>
+                      </div>
+                      {referralError && (
+                        <p className="mt-1.5 text-[11px] text-rose-600 font-medium">
+                          {referralError}
                         </p>
                       )}
                     </div>

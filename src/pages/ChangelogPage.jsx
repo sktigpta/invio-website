@@ -1186,7 +1186,7 @@ export function ChangelogPage() {
       {/* Sticky, Horizontal Scrollable Jump-To Navigation (Auto-Populates for Every Release) */}
       <div className="sticky top-16 z-30 bg-slate-50/95 backdrop-blur-md py-2.5 -mx-4 px-4 sm:-mx-6 sm:px-6 my-4 shadow-sm not-prose border-y border-slate-200/80">
         <div className="flex items-center gap-1.5 overflow-x-auto py-1 scroll-smooth scrollbar-thin">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 shrink-0 mr-1 flex items-center gap-1">
+          <span className="text-xs font-semibold text-slate-600 shrink-0 mr-1 flex items-center gap-1">
             <svg className="size-3.5 text-[#7C3AED]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
               <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3" />
             </svg>
@@ -1285,15 +1285,75 @@ export function ChangelogPage() {
           {rel.assets && rel.assets.length > 0 && (
             <div className="pt-2">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900">
+                <h3 className="text-xs font-semibold text-slate-900">
                   Verified Distribution Binaries ({rel.tag})
                 </h3>
-                <span className="text-[10px] font-mono text-slate-500">
+                <span className="text-[11px] font-mono tabular-nums text-slate-500">
                   {rel.assets.length} Verified Platform Packages
                 </span>
               </div>
 
-              <div className="overflow-x-auto rounded border border-slate-200 bg-white shadow-sm">
+              {/* Mobile Card Layout */}
+              <div className="sm:hidden space-y-2.5">
+                {rel.assets.map((asset, idx) => {
+                  const IconComp = asset.icon || WindowsIcon;
+                  return (
+                    <div
+                      key={idx}
+                      className="p-3.5 rounded-xl border border-slate-200 bg-white shadow-xs space-y-2"
+                    >
+                      <div className="flex items-start gap-2">
+                        <IconComp className="size-3.5 text-slate-500 shrink-0 mt-0.5" />
+                        <span className="font-mono text-xs font-semibold text-slate-900 break-all leading-snug">
+                          {asset.name}
+                        </span>
+                      </div>
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-mono text-slate-600">
+                        <span>{asset.arch}</span>
+                        <span className="text-slate-300">•</span>
+                        <span>{asset.format}</span>
+                        <span className="text-slate-300">•</span>
+                        <span>{asset.size}</span>
+                      </div>
+                      <div className="flex flex-wrap items-center gap-2 pt-1">
+                        {asset.platform === 'windows' && (
+                          <a
+                            href="https://apps.microsoft.com/detail/9nd42tj7n976?hl=en-US&gl=IN"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex-1 min-h-[34px] px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 font-semibold text-xs inline-flex items-center justify-center gap-1.5"
+                            title="Get from Microsoft Store (Safe & Verified)"
+                          >
+                            <span>Store</span>
+                            <ExternalLinkIcon className="size-3" />
+                          </a>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const basePlatform =
+                              asset.platform === 'windows'
+                                ? PLATFORM_DOWNLOADS.windows
+                                : PLATFORM_DOWNLOADS[asset.platformKey || asset.platform] || PLATFORM_DOWNLOADS.windows;
+                            openDownloadModal({
+                              ...basePlatform,
+                              filename: asset.name || basePlatform.filename,
+                              ...(asset.downloadUrl ? { downloadEndpoint: asset.downloadUrl } : {}),
+                            });
+                          }}
+                          className="flex-1 min-h-[34px] px-3 py-1.5 rounded-lg bg-purple-50 text-[#7C3AED] font-semibold text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                        >
+                          <span>Download</span>
+                          <DownloadIcon className="size-3" />
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Desktop Table Layout */}
+              <div className="hidden sm:block overflow-x-auto rounded border border-slate-200 bg-white shadow-sm">
                 <table className="w-full text-left font-mono text-[11px] border-collapse">
                   <thead className="bg-slate-100/70 text-slate-800 font-semibold border-b border-slate-200">
                     <tr>
@@ -1387,7 +1447,7 @@ export function ChangelogPage() {
       <section id="print-specs" className="pt-6 scroll-mt-32 space-y-3">
         <div className="flex items-center gap-2 pb-1 border-b border-slate-100">
           <PrinterIcon className="size-4 text-[#7C3AED]" />
-          <h2 className="text-base font-bold uppercase tracking-tight text-slate-900">
+          <h2 className="text-base font-semibold text-slate-900">
             Hardware Printing &amp; Receipt Specifications
           </h2>
         </div>
@@ -1397,7 +1457,7 @@ export function ChangelogPage() {
         </p>
 
         <div className="overflow-x-auto rounded border border-slate-200 bg-white shadow-sm mt-2">
-          <table className="w-full text-left font-mono text-[11px] border-collapse">
+          <table className="w-full min-w-[540px] text-left font-mono text-[11px] border-collapse">
             <thead className="bg-slate-100/70 text-slate-800 font-semibold border-b border-slate-200">
               <tr>
                 <th className="py-2 px-3">Format</th>

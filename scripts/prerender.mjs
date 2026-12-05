@@ -20,6 +20,7 @@ const ROUTES = [
   { url: '/pos-billing-software', outFile: 'pos-billing-software.html', seoKey: 'pos-billing-software' },
   { url: '/faq', outFile: 'faq.html', seoKey: 'faq' },
   { url: '/contact', outFile: 'contact.html', seoKey: 'contact' },
+  { url: '/opportunities/affiliate', outFile: 'opportunities/affiliate.html', seoKey: 'opportunities-affiliate' },
   { url: '/report-bug', outFile: 'report-bug.html', seoKey: 'report-bug' },
   { url: '/privacy-policy', outFile: 'privacy-policy.html', seoKey: 'privacy' },
   { url: '/terms', outFile: 'terms.html', seoKey: 'terms' },

@@ -122,7 +122,7 @@ export function Navbar() {
           <div className="flex flex-col justify-center leading-none select-none">
             <Link
               to="/"
-              className="font-extrabold text-[16px] tracking-tight text-slate-900 leading-none text-left hover:text-[#7C3AED] transition-colors"
+              className="font-semibold text-[16px] tracking-tight text-slate-900 leading-none text-left hover:text-[#7C3AED] transition-colors"
             >
               Invio
             </Link>

@@ -1,0 +1,118 @@
+import { API_BASE_URL } from '../utils/osDetector';
+
+function apiBase() {
+  try {
+    return new URL(API_BASE_URL).toString().replace(/\/$/, '');
+  } catch {
+    return API_BASE_URL;
+  }
+}
+
+/**
+ * Submits affiliate partner onboarding + payout method (UPI or Bank) to the backend.
+ */
+export async function onboardAffiliatePartner(payload) {
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 10000);
+  try {
+    const response = await fetch(`${apiBase()}/api/opportunities/affiliate/onboard`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify(payload),
+      signal: controller.signal,
+    });
+    const data = await response.json().catch(() => ({}));
+    if (response.ok && data?.success && data.partner) {
+      return { success: true, partner: data.partner, isNew: Boolean(data.isNew), message: data.message };
+    }
+    return {
+      success: false,
+      error: data?.error || 'Could not complete partner onboarding. Please check your details.',
+    };
+  } catch {
+    return {
+      success: false,
+      error: 'Could not reach the server. Please check your connection and try again.',
+    };
+  } finally {
+    clearTimeout(timeoutId);
+  }
+}
+
+/**
+ * Validates whether an email belongs to an active registered Invio affiliate partner.
+ */
+export async function validateAffiliateReferral(email, buyerEmail = '') {
+  const clean = String(email || '').trim().toLowerCase();
+  if (!clean) {
+    return { valid: false, error: 'Please enter the referrer email address.' };
+  }
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 8000);
+  try {
+    const params = new URLSearchParams({ email: clean });
+    if (buyerEmail) params.set('buyerEmail', String(buyerEmail).trim().toLowerCase());
+    const response = await fetch(`${apiBase()}/api/opportunities/affiliate/validate-referral?${params.toString()}`, {
+      method: 'GET',
+      headers: { Accept: 'application/json' },
+      signal: controller.signal,
+    });
+    const data = await response.json().catch(() => ({}));
+    if (response.ok && data?.valid) {
+      return {
+        valid: true,
+        affiliateEmail: data.affiliateEmail,
+        partnerName: data.partnerName || '',
+      };
+    }
+    return {
+      valid: false,
+      error: data?.error || 'No active affiliate partner found for this email.',
+    };
+  } catch {
+    return {
+      valid: false,
+      error: 'Could not verify referral email. Please try again.',
+    };
+  } finally {
+    clearTimeout(timeoutId);
+  }
+}
+
+/**
+ * Fetches an affiliate partner's referral link, masked payout method, and commission stats by email.
+ */
+export async function getAffiliateStatus(email) {
+  const clean = String(email || '').trim().toLowerCase();
+  if (!clean) {
+    return { success: false, error: 'Please enter your registered affiliate email.' };
+  }
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 8000);
+  try {
+    const params = new URLSearchParams({ email: clean });
+    const response = await fetch(`${apiBase()}/api/opportunities/affiliate/status?${params.toString()}`, {
+      method: 'GET',
+      headers: { Accept: 'application/json' },
+      signal: controller.signal,
+    });
+    const data = await response.json().catch(() => ({}));
+    if (response.ok && data?.success && data.partner) {
+      return { success: true, partner: data.partner };
+    }
+    return {
+      success: false,
+      error: data?.error || 'No affiliate partner account found for this email.',
+    };
+  } catch {
+    return {
+      success: false,
+      error: 'Could not reach the server. Please try again.',
+    };
+  } finally {
+    clearTimeout(timeoutId);
+  }
+}

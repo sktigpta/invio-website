@@ -32,7 +32,7 @@ export function Hero() {
   const selectedPlatformName = currentOS.name || selectedOSId;
 
   return (
-    <section className="relative w-full min-h-[80vh] flex items-center overflow-hidden bg-white border-b border-slate-100">
+    <section className="relative w-full lg:min-h-[80vh] flex items-center overflow-hidden bg-white border-b border-slate-100">
       {/* Background Software Hero Image (Desktop Only: hidden on mobile and tablet) */}
       <div
         className="hidden lg:flex absolute inset-0 w-full h-full overflow-hidden pointer-events-none justify-end z-0"
@@ -60,7 +60,7 @@ export function Hero() {
       />
 
       {/* Hero Foreground Content */}
-      <div className="relative z-10 w-full max-w-[1200px] mx-auto px-6 sm:px-8 py-16 sm:py-24">
+      <div className="relative z-10 w-full max-w-[1200px] mx-auto px-6 sm:px-8 pt-10 pb-14 sm:py-20 lg:py-24">
         <div className="max-w-2xl text-center lg:text-left flex flex-col items-center lg:items-start">
           <p className="text-xs font-medium text-[#7C3AED] mb-3">
             Free forever for Windows, Mac &amp; Linux

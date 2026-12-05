@@ -108,6 +108,17 @@ export const PAGE_METADATA = {
     parentCategory: 'Solutions',
     parentUrl: `${BASE_URL}/features`,
   },
+  'opportunities-affiliate': {
+    title: 'Invio Affiliate Partner Program | Invio by Timrio',
+    description:
+      'Join the Invio Affiliate Partner Program. No qualification needed. Earn 30% commission on qualifying Invio Plus sales.',
+    canonical: `${BASE_URL}/opportunities/affiliate`,
+    keywords:
+      'Invio affiliate program, Invio partner program, Timrio affiliate, freelance software sales, Invio Plus commission',
+    schemaType: 'WebPage',
+    parentCategory: 'Opportunities',
+    parentUrl: `${BASE_URL}/opportunities/affiliate`,
+  },
   changelog: {
     title: 'Changelog & Release Notes – Invio Desktop | Invio',
     description:

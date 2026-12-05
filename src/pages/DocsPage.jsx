@@ -293,23 +293,81 @@ export function DocsPage() {
               Invio is a desktop software that you install once onto your shop computer or laptop. It works completely offline without needing internet.
             </p>
 
-            <h2 className="text-xs font-bold uppercase tracking-wider text-slate-900 pt-4 pb-1">
+            <h2 className="text-sm font-semibold text-slate-900 pt-4 pb-1">
               1. Download for Your Computer
             </h2>
             <p>
               Click the button for the computer you use at your store:
             </p>
 
-            <div className="overflow-x-auto my-3">
+            {/* Mobile Card Layout */}
+            <div className="sm:hidden space-y-3 my-3">
+              <div className="p-4 rounded-xl border border-slate-200 bg-white space-y-2.5">
+                <div>
+                  <div className="text-xs font-semibold text-slate-900">Windows (10 or 11)</div>
+                  <div className="text-[11px] text-emerald-700 font-medium">Official Microsoft Store release</div>
+                  <div className="text-[11px] text-slate-500 mt-0.5">Microsoft Store (Recommended) or Direct Windows Setup</div>
+                </div>
+                <div className="flex flex-col gap-2 pt-1">
+                  <a
+                    href={MICROSOFT_STORE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full min-h-[38px] px-3 py-2 rounded-lg bg-[#7C3AED] text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5"
+                  >
+                    <span>Get from Microsoft Store</span>
+                    <span aria-hidden="true">&rarr;</span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => openDownloadModal('windows')}
+                    className="w-full min-h-[36px] px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium cursor-pointer"
+                  >
+                    Download for Windows
+                  </button>
+                </div>
+              </div>
+
+              <div className="p-4 rounded-xl border border-slate-200 bg-white space-y-2.5">
+                <div>
+                  <div className="text-xs font-semibold text-slate-900">Apple Mac (MacBook / iMac)</div>
+                  <div className="text-[11px] text-slate-500 mt-0.5">macOS Installer</div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => openDownloadModal('mac')}
+                  className="w-full min-h-[38px] px-3 py-2 rounded-lg bg-purple-50 text-[#7C3AED] text-xs font-semibold cursor-pointer"
+                >
+                  Download for Mac
+                </button>
+              </div>
+
+              <div className="p-4 rounded-xl border border-slate-200 bg-white space-y-2.5">
+                <div>
+                  <div className="text-xs font-semibold text-slate-900">Linux PC</div>
+                  <div className="text-[11px] text-slate-500 mt-0.5">Linux Package</div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => openDownloadModal('linux')}
+                  className="w-full min-h-[38px] px-3 py-2 rounded-lg bg-purple-50 text-[#7C3AED] text-xs font-semibold cursor-pointer"
+                >
+                  Download for Linux
+                </button>
+              </div>
+            </div>
+
+            {/* Desktop Table Layout */}
+            <div className="hidden sm:block overflow-x-auto my-3 rounded-lg border border-slate-200/80">
               <table className="w-full text-left text-xs border-collapse">
-                <thead className="bg-slate-50 text-slate-900 font-semibold">
+                <thead className="bg-slate-50 text-slate-900 font-semibold border-b border-slate-200">
                   <tr>
-                    <th className="py-2 px-3">Your Computer</th>
-                    <th className="py-2 px-3">File Type</th>
-                    <th className="py-2 px-3">Download Link</th>
+                    <th className="py-2.5 px-3">Your Computer</th>
+                    <th className="py-2.5 px-3">File Type</th>
+                    <th className="py-2.5 px-3">Download Link</th>
                   </tr>
                 </thead>
-                <tbody className="text-slate-700">
+                <tbody className="divide-y divide-slate-100 text-slate-700">
                   <tr>
                     <td className="py-2.5 px-3 font-medium text-slate-900">
                       <div>Windows (10 or 11)</div>
@@ -319,7 +377,7 @@ export function DocsPage() {
                       <div>Microsoft Store (Recommended)</div>
                       <div className="text-[10px] text-slate-400">or Direct Windows Setup</div>
                     </td>
-                    <td className="py-2.5 px-3 space-y-1">
+                    <td className="py-2.5 px-3 space-y-1 whitespace-nowrap">
                       <div>
                         <a
                           href={MICROSOFT_STORE_URL}
@@ -345,7 +403,7 @@ export function DocsPage() {
                   <tr>
                     <td className="py-2.5 px-3 font-medium text-slate-900">Apple Mac (MacBook / iMac)</td>
                     <td className="py-2.5 px-3">macOS Installer</td>
-                    <td className="py-2.5 px-3">
+                    <td className="py-2.5 px-3 whitespace-nowrap">
                       <button
                         type="button"
                         onClick={() => openDownloadModal('mac')}
@@ -358,7 +416,7 @@ export function DocsPage() {
                   <tr>
                     <td className="py-2.5 px-3 font-medium text-slate-900">Linux PC</td>
                     <td className="py-2.5 px-3">Linux Package</td>
-                    <td className="py-2.5 px-3">
+                    <td className="py-2.5 px-3 whitespace-nowrap">
                       <button
                         type="button"
                         onClick={() => openDownloadModal('linux')}
@@ -735,15 +793,16 @@ export function DocsPage() {
             </p>
             <ol className="list-decimal pl-5 space-y-2 text-xs text-slate-700 leading-relaxed my-2">
               <li>
-                Click this direct link to open Google&apos;s security page:{' '}
+                Open{' '}
                 <a
                   href="https://myaccount.google.com/apppasswords"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-[#7C3AED] underline font-bold"
                 >
-                  https://myaccount.google.com/apppasswords
+                  Google&apos;s App Passwords security page
                 </a>
+                .
               </li>
               <li>Sign in to your Google account if asked. (Note: Make sure 2-Step Verification is turned on in your Google account).</li>
               <li>In the box that says &ldquo;App name&rdquo;, type <strong>Invio</strong> and click <strong>Create</strong>.</li>

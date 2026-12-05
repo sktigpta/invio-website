@@ -106,7 +106,13 @@ export async function validateDiscount(code, planId = 'plus', validity = 'yearly
  * resolved server-side from the plan catalog — only `{ planId, validity, couponCode? }`
  * is sent, never an amount.
  */
-export async function createSubscriptionOrder(planId, validity, couponCode = null, customerUserId = null) {
+export async function createSubscriptionOrder(
+  planId,
+  validity,
+  couponCode = null,
+  customerUserId = null,
+  referredByEmail = null
+) {
   const plan = String(planId || '').trim().toLowerCase();
   const term = String(validity || '').trim().toLowerCase();
   const controller = new AbortController();
@@ -126,6 +132,7 @@ export async function createSubscriptionOrder(planId, validity, couponCode = nul
         validity: term,
         ...(couponCode ? { couponCode: String(couponCode).trim().toUpperCase() } : {}),
         ...(customerUserId ? { customerUserId } : {}),
+        ...(referredByEmail ? { referredByEmail: String(referredByEmail).trim().toLowerCase() } : {}),
       }),
       signal: controller.signal,
     });
@@ -164,7 +171,12 @@ export async function createSubscriptionOrder(planId, validity, couponCode = nul
 /**
  * Creates a Razorpay AutoPay (recurring) subscription on the backend.
  */
-export async function createAutoPaySubscription(planId, validity, customerUserId = null) {
+export async function createAutoPaySubscription(
+  planId,
+  validity,
+  customerUserId = null,
+  referredByEmail = null
+) {
   const plan = String(planId || '').trim().toLowerCase();
   const term = String(validity || '').trim().toLowerCase();
   const controller = new AbortController();
@@ -183,6 +195,7 @@ export async function createAutoPaySubscription(planId, validity, customerUserId
         planId: plan,
         validity: term,
         ...(customerUserId ? { customerUserId } : {}),
+        ...(referredByEmail ? { referredByEmail: String(referredByEmail).trim().toLowerCase() } : {}),
       }),
       signal: controller.signal,
     });
@@ -233,6 +246,7 @@ export async function verifySubscriptionPayment({
   firstName,
   lastName,
   password,
+  referredByEmail,
 }) {
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), 15000);
@@ -259,6 +273,7 @@ export async function verifySubscriptionPayment({
         firstName: firstName || undefined,
         lastName: lastName || undefined,
         password: password || undefined,
+        referredByEmail: referredByEmail ? String(referredByEmail).trim().toLowerCase() : undefined,
       }),
       signal: controller.signal,
     });
@@ -338,6 +353,7 @@ export async function verifyPayment({
   firstName,
   lastName,
   password,
+  referredByEmail,
 }) {
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), 15000);
@@ -364,6 +380,7 @@ export async function verifyPayment({
         firstName: firstName || undefined,
         lastName: lastName || undefined,
         password: password || undefined,
+        referredByEmail: referredByEmail ? String(referredByEmail).trim().toLowerCase() : undefined,
       }),
       signal: controller.signal,
     });

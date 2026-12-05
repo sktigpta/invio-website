@@ -40,7 +40,7 @@ export function Footer() {
 
           {/* Software */}
           <div className="lg:col-span-2">
-            <h3 className="font-semibold text-[11px] text-slate-900 uppercase tracking-wider mb-2.5">Software</h3>
+            <h3 className="font-semibold text-xs text-slate-900 mb-2.5">Software</h3>
             <ul className="space-y-1.5 text-xs">
               <li><Link to="/features" className="hover:text-[#7C3AED] transition-colors">Features</Link></li>
               <li><Link to="/download" className="hover:text-[#7C3AED] transition-colors">Download App</Link></li>
@@ -55,7 +55,6 @@ export function Footer() {
                   title="Rate Invio on Microsoft Store"
                 >
                   <span>Rate on Store</span>
-                  <span className="text-amber-500">★</span>
                 </a>
               </li>
             </ul>
@@ -63,19 +62,20 @@ export function Footer() {
 
           {/* Resources */}
           <div className="lg:col-span-2">
-            <h3 className="font-semibold text-[11px] text-slate-900 uppercase tracking-wider mb-2.5">Resources</h3>
+            <h3 className="font-semibold text-xs text-slate-900 mb-2.5">Resources</h3>
             <ul className="space-y-1.5 text-xs">
               <li><Link to="/docs" className="hover:text-[#7C3AED] transition-colors font-medium text-slate-700">Documentation</Link></li>
               <li><Link to="/faq" className="hover:text-[#7C3AED] transition-colors">FAQ</Link></li>
               <li><Link to="/docs/troubleshooting" className="hover:text-[#7C3AED] transition-colors">Support Center</Link></li>
               <li><Link to="/contact" className="hover:text-[#7C3AED] transition-colors">Contact Us</Link></li>
+              <li><Link to="/opportunities/affiliate" className="hover:text-[#7C3AED] transition-colors">Affiliate Program</Link></li>
               <li><Link to="/report-bug" className="hover:text-[#7C3AED] transition-colors">Report a Bug</Link></li>
             </ul>
           </div>
 
           {/* Free Tools */}
           <div className="lg:col-span-2">
-            <h3 className="font-semibold text-[11px] text-slate-900 uppercase tracking-wider mb-2.5">Free Tools</h3>
+            <h3 className="font-semibold text-xs text-slate-900 mb-2.5">Free Tools</h3>
             <ul className="space-y-1.5 text-xs">
               <li><Link to="/tools/invoice-generator" className="hover:text-[#7C3AED] transition-colors">Invoice Generator</Link></li>
               <li><Link to="/tools/gst-calculator" className="hover:text-[#7C3AED] transition-colors">GST Calculator</Link></li>
@@ -87,7 +87,7 @@ export function Footer() {
 
           {/* Legal & Trust */}
           <div className="lg:col-span-2">
-            <h3 className="font-semibold text-[11px] text-slate-900 uppercase tracking-wider mb-2.5">Legal &amp; Trust</h3>
+            <h3 className="font-semibold text-xs text-slate-900 mb-2.5">Legal &amp; Trust</h3>
             <ul className="space-y-1.5 text-xs">
               <li><Link to="/privacy-policy" className="hover:text-[#7C3AED] transition-colors">Privacy Policy</Link></li>
               <li><Link to="/terms" className="hover:text-[#7C3AED] transition-colors">Terms of Use</Link></li>
@@ -101,7 +101,7 @@ export function Footer() {
 
         {/* Popular Solutions Strip */}
         <div className="py-3 border-t border-slate-100 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[11px] text-slate-600">
-          <span className="font-semibold uppercase tracking-wider text-slate-600">Solutions:</span>
+          <span className="font-semibold text-slate-700">Solutions:</span>
           <Link to="/free-invoice-software" className="hover:text-[#7C3AED] transition-colors">Free Invoice Software</Link>
           <Link to="/offline-billing-software" className="hover:text-[#7C3AED] transition-colors">Offline Billing Software</Link>
           <Link to="/gst-billing-software" className="hover:text-[#7C3AED] transition-colors">GST Billing Software</Link>

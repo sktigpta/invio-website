@@ -12,6 +12,7 @@ export function ModularPlatformSection({
   badge = 'Official Invio add-ons',
 } = {}) {
   const [extensions, setExtensions] = useState(OFFICIAL_EXTENSIONS_SHOWCASE);
+  const [failedLogos, setFailedLogos] = useState({});
   const HeadingTag = asH1 ? 'h1' : 'h2';
 
   useEffect(() => {
@@ -80,22 +81,39 @@ export function ModularPlatformSection({
           </p>
         </div>
 
-        {/* Alternating Left-Right / Right-Left Add-on Showcase */}
-        <div className="space-y-16 sm:space-y-24 mb-16 sm:mb-20">
+        {/* Alternating Left-Right / Right-Left Add-on Showcase (Inline logo+heading row on mobile, alternating 2-col on desktop) */}
+        <div className="space-y-12 sm:space-y-20 lg:space-y-24 mb-16 sm:mb-20">
           {extensions.map((ext, idx) => {
             const isReversed = idx % 2 === 1;
+            const logoFailed = Boolean(failedLogos[ext.id]);
             return (
               <div
                 key={ext.id}
                 className={`flex flex-col ${
                   isReversed ? 'md:flex-row-reverse' : 'md:flex-row'
-                } items-center gap-10 lg:gap-16`}
+                } items-start md:items-center gap-6 sm:gap-10 lg:gap-16`}
               >
                 {/* Text & Highlights Column */}
-                <div className="flex-1 space-y-4">
-                  <h3 className="text-2xl sm:text-3xl font-semibold text-slate-900 tracking-tight leading-tight">
-                    {ext.name}
-                  </h3>
+                <div className="flex-1 space-y-4 w-full">
+                  <div className="flex flex-row items-center gap-3">
+                    <div className="md:hidden size-8 sm:size-9 rounded-lg bg-slate-50 border border-slate-200/90 overflow-hidden shrink-0 flex items-center justify-center">
+                      {!logoFailed && ext.logoUrl ? (
+                        <img
+                          src={ext.logoUrl}
+                          alt=""
+                          aria-hidden="true"
+                          className="w-full h-full object-cover"
+                          loading="lazy"
+                          onError={() => setFailedLogos((prev) => ({ ...prev, [ext.id]: true }))}
+                        />
+                      ) : (
+                        <PuzzleIcon className="size-4 text-[#7C3AED]" />
+                      )}
+                    </div>
+                    <h3 className="text-2xl sm:text-3xl font-semibold text-slate-900 tracking-tight leading-8 sm:leading-9">
+                      {ext.name}
+                    </h3>
+                  </div>
 
                   <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-xl">
                     {ext.summary}
@@ -113,16 +131,25 @@ export function ModularPlatformSection({
                   </ul>
                 </div>
 
-                {/* Visual Logo Card Column */}
-                <div className="flex-1 w-full flex items-center justify-center">
-                  <div className="relative w-full max-w-[224px] aspect-square rounded-squircle bg-slate-50/70 bg-dot-grid border border-slate-200/90 transition-colors duration-200 hover:border-slate-300 overflow-hidden group">
-                    <img
-                      src={ext.logoUrl}
-                      alt={`${ext.name} add-on`}
-                      className="relative z-10 w-full h-full object-cover"
-                      loading="lazy"
-                      onError={(e) => { e.currentTarget.style.opacity = '0'; }}
-                    />
+                {/* Visual Logo Card Column (Desktop Only) */}
+                <div className="hidden md:flex md:flex-1 w-full items-center justify-center">
+                  <div className="relative w-full max-w-[224px] aspect-square rounded-squircle bg-slate-50/70 bg-dot-grid border border-slate-200/90 transition-colors duration-200 hover:border-slate-300 overflow-hidden group flex items-center justify-center">
+                    {!logoFailed && ext.logoUrl ? (
+                      <img
+                        src={ext.logoUrl}
+                        alt={`${ext.name} add-on`}
+                        className="relative z-10 w-full h-full object-cover"
+                        loading="lazy"
+                        onError={() => setFailedLogos((prev) => ({ ...prev, [ext.id]: true }))}
+                      />
+                    ) : (
+                      <div className="relative z-10 flex flex-col items-center justify-center gap-2 p-4 text-center">
+                        <div className="size-12 rounded-squircle-sm bg-white border border-slate-200/90 shadow-xs flex items-center justify-center text-[#7C3AED]">
+                          <PuzzleIcon className="size-6" />
+                        </div>
+                        <span className="text-xs font-semibold text-slate-700 leading-tight">{ext.name}</span>
+                      </div>
+                    )}
                   </div>
                 </div>
               </div>

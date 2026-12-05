@@ -235,14 +235,14 @@ export function PricingPage() {
         <div className="p-6 rounded-squircle border border-slate-200/90 bg-white flex flex-col justify-between shadow-sm hover:shadow-sm transition-shadow">
           <div>
             <div className="flex items-center justify-between mb-3">
-              <h2 className="text-xl font-bold text-slate-900">{plansData.free.name}</h2>
-              <span className="text-[11px] font-bold uppercase tracking-wider bg-slate-100 text-slate-700 px-2.5 py-0.5 rounded-full">
+              <h2 className="text-xl font-semibold text-slate-900">{plansData.free.name}</h2>
+              <span className="text-xs font-medium bg-slate-100 text-slate-700 px-2.5 py-0.5 rounded-md">
                 {plansData.free.badge}
               </span>
             </div>
 
             <div className="mb-3">
-              <span className="text-3xl sm:text-4xl font-extrabold text-slate-900">₹0</span>
+              <span className="text-3xl sm:text-4xl font-semibold tabular-nums text-slate-900">₹0</span>
               <span className="text-xs text-slate-500 ml-1">/ forever</span>
             </div>
 
@@ -274,21 +274,21 @@ export function PricingPage() {
         {/* 2. Plus Plan (Highlighted) */}
         <div className="p-6 rounded-squircle border-2 border-[#7C3AED] bg-white relative flex flex-col justify-between shadow-md hover:shadow-lg transition-shadow">
           <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-            <span className="text-[10px] font-extrabold uppercase tracking-widest bg-[#7C3AED] text-white px-3 py-1 rounded-full shadow-sm">
+            <span className="text-[11px] font-semibold bg-[#7C3AED] text-white px-3 py-1 rounded-full shadow-sm whitespace-nowrap">
               {plansData.plus.badge}
             </span>
           </div>
 
           <div>
             <div className="flex items-center justify-between mb-3 pt-2">
-              <h2 className="text-xl font-bold text-slate-900">{plansData.plus.name}</h2>
-              <span className="text-[11px] font-bold uppercase tracking-wider bg-purple-100 text-[#7C3AED] px-2.5 py-0.5 rounded-full">
+              <h2 className="text-xl font-semibold text-slate-900">{plansData.plus.name}</h2>
+              <span className="text-xs font-medium bg-purple-100 text-[#7C3AED] px-2.5 py-0.5 rounded-md">
                 Retail POS
               </span>
             </div>
 
             <div className="mb-3" aria-live="polite" aria-atomic="true">
-              <span className="text-3xl sm:text-4xl font-extrabold text-[#7C3AED]">
+              <span className="text-3xl sm:text-4xl font-semibold tabular-nums text-[#7C3AED]">
                 ₹{formatPrice(billingCycle === 'yearly' ? plansData.plus.priceYearly : plansData.plus.priceMonthly)}
               </span>
               <span className="text-xs text-slate-500 ml-1">
@@ -332,14 +332,14 @@ export function PricingPage() {
         <div className="p-6 rounded-squircle border border-slate-200/90 bg-white flex flex-col justify-between shadow-sm hover:shadow-sm transition-shadow relative overflow-hidden">
           <div>
             <div className="flex items-center justify-between mb-3">
-              <h2 className="text-xl font-bold text-slate-900">{plansData.pro.name}</h2>
-              <span className="text-[10px] font-bold uppercase tracking-wider bg-purple-50 text-[#7C3AED] border border-purple-200/80 px-2.5 py-0.5 rounded-full">
+              <h2 className="text-xl font-semibold text-slate-900">{plansData.pro.name}</h2>
+              <span className="text-xs font-medium bg-purple-50 text-[#7C3AED] border border-purple-200/80 px-2.5 py-0.5 rounded-md">
                 {plansData.pro.badge}
               </span>
             </div>
 
             <div className="mb-3">
-              <span className="text-3xl sm:text-4xl font-extrabold text-slate-900">
+              <span className="text-3xl sm:text-4xl font-semibold tabular-nums text-slate-900">
                 ₹{formatPrice(billingCycle === 'yearly' ? plansData.pro.priceYearly : plansData.pro.priceMonthly)}
               </span>
               <span className="text-xs text-slate-500 ml-1">
