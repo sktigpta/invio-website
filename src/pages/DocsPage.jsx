@@ -142,6 +142,13 @@ export const DOC_CATEGORIES = [
         shortDesc: 'Send PDF bills by email or share on WhatsApp',
         seoKey: 'docs-email-whatsapp-extensions',
       },
+      {
+        id: 'ai-insights-extension',
+        stepNumber: 16,
+        title: 'AI Insights Assistant',
+        shortDesc: 'Connect Gemini, ChatGPT, or Claude for reports & help',
+        seoKey: 'docs-ai-insights-extension',
+      },
     ],
   },
   {
@@ -1034,6 +1041,36 @@ export function DocsPage() {
               <li>Click the <strong>WhatsApp</strong> button on any bill.</li>
               <li>Invio prepares a polite message with your shop name, bill number, total amount, and your UPI payment ID.</li>
               <li>Opens straight in WhatsApp Web or WhatsApp Desktop without even saving the customer&apos;s number first.</li>
+            </ul>
+          </>
+        );
+
+      case 'ai-insights-extension':
+        return (
+          <>
+            <p>
+              <strong>AI Insights</strong> adds a ChatGPT-style AI assistant inside Invio that reads your local sales, products, and invoices to generate daily or lifetime reports, spot slow-moving stock, verify invoice images, and run confirmation-gated catalog or email actions.
+            </p>
+
+            <h2 className="text-xs font-bold uppercase tracking-wider text-slate-900 pt-4 pb-1">
+              1. Installing &amp; Connecting an AI Provider
+            </h2>
+            <ol className="list-decimal pl-5 space-y-1.5 text-xs text-slate-700 leading-relaxed my-2">
+              <li>Open <strong>Extensions</strong> in Invio, find <strong>AI Insights</strong> (Free tier), and click <strong>Install</strong>, then enable it.</li>
+              <li>Open <strong>AI Insights</strong> from the sidebar and click <strong>Settings</strong> in the top-right corner.</li>
+              <li>Choose <strong>Google (Gemini)</strong>, <strong>ChatGPT (OpenAI)</strong>, or <strong>Claude (Anthropic)</strong>, click <strong>Get API key</strong> to sign in and create a key, paste your key, and click <strong>Connect</strong>.</li>
+              <li>Your API key is encrypted in your computer&apos;s OS keychain (never stored in plain text).</li>
+            </ol>
+
+            <h2 className="text-xs font-bold uppercase tracking-wider text-slate-900 pt-4 pb-1">
+              2. What You Can Ask &amp; Do
+            </h2>
+            <ul className="list-disc pl-5 space-y-1.5 text-xs text-slate-700 leading-relaxed my-2">
+              <li><strong>Daily, 30-Day &amp; Lifetime Reports:</strong> Ask for today&apos;s revenue, most-sold items, outdated/zero-sales products, or restock priorities.</li>
+              <li><strong>Files &amp; Image Verification:</strong> Click the paperclip icon or paste (<code>Ctrl/Cmd + V</code>) an old invoice image, receipt photo, PDF, or CSV/Excel file to verify against your local records or import products.</li>
+              <li><strong>Image Generation:</strong> Ask to generate or show an image (using connected Google Gemini or ChatGPT) and click any image to view or download it.</li>
+              <li><strong>Catalog &amp; Email Actions:</strong> Ask AI Insights to add/delete products or email a formatted HTML sales report through your connected Invio Email extension &mdash; every action shows a preview card and waits for your confirmation.</li>
+              <li><strong>Saved Threads:</strong> Conversations and their context are saved locally in <strong>Chat History</strong>; deleting a thread also deletes its saved context.</li>
             </ul>
           </>
         );

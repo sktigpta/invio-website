@@ -118,4 +118,21 @@ export const OFFICIAL_EXTENSIONS_SHOWCASE = [
       'Turn any table order into a paid Cash, UPI, or Card bill in one click',
     ],
   },
+  {
+    id: 'timrio.ai-insights',
+    name: 'AI Insights',
+    tier: 'Free',
+    status: 'Ready',
+    category: 'AI & Analytics',
+    icon: SparklesIcon,
+    logoUrl: `${API_BASE_URL}/api/extensions/logo/timrio.ai-insights`,
+    summary:
+      'Your built-in AI business analyst inside Invio. Connect Google Gemini, ChatGPT, or Claude to summarize sales, spot outdated stock, verify invoice images, and send HTML email reports.',
+    highlights: [
+      'Connect Google Gemini, ChatGPT (OpenAI), or Claude (Anthropic) with OS keychain-encrypted keys',
+      'Instant daily, 30-day, and lifetime sales reports, top sellers, and slow-moving stock alerts',
+      'Paste or attach invoice images, PDFs, or spreadsheets to verify against your local records',
+      'Confirm-before-apply actions to add/delete products or send formatted HTML reports via Email',
+    ],
+  },
 ];
