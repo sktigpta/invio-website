@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { submitItInternApplication } from '../services/affiliateService';
 
-const WEBSITE_AREAS = [
-  'Overall Website',
+const REVIEW_AREAS = [
+  'Desktop Application (Windows / macOS / Linux)',
+  'Desktop App & Website',
   'Home & Landing Page',
   'Features & Pricing',
   'Checkout & Payments',
@@ -17,7 +18,7 @@ export function ItInternApplicationForm() {
   const [city, setCity] = useState('');
   const [portfolioUrl, setPortfolioUrl] = useState('');
   const [postUrl, setPostUrl] = useState('');
-  const [websiteArea, setWebsiteArea] = useState(WEBSITE_AREAS[0]);
+  const [websiteArea, setWebsiteArea] = useState(REVIEW_AREAS[0]);
   const [suggestions, setSuggestions] = useState('');
 
   const [submitting, setSubmitting] = useState(false);
@@ -170,7 +171,7 @@ export function ItInternApplicationForm() {
 
         <div>
           <label htmlFor="intern-area" className="block text-[11px] font-semibold text-slate-700 mb-1">
-            Primary Website Area Reviewed
+            Primary Area Reviewed
           </label>
           <select
             id="intern-area"
@@ -178,7 +179,7 @@ export function ItInternApplicationForm() {
             onChange={(e) => setWebsiteArea(e.target.value)}
             className="w-full h-9 px-3 rounded-lg border border-slate-200 bg-white text-xs text-slate-900 focus:outline-none focus:border-[#7C3AED]"
           >
-            {WEBSITE_AREAS.map((area) => (
+            {REVIEW_AREAS.map((area) => (
               <option key={area} value={area}>
                 {area}
               </option>
@@ -211,7 +212,7 @@ export function ItInternApplicationForm() {
           required
           value={suggestions}
           onChange={(e) => setSuggestions(e.target.value)}
-          placeholder="List specific bugs (page, steps to reproduce, browser/device), UI/UX changes, accessibility or performance improvements you noticed while exploring the Invio website..."
+          placeholder="List specific bugs (desktop app screen or website page, steps to reproduce, OS/browser), UI/UX changes, or improvement ideas you noticed while testing Invio..."
           className="w-full p-3 rounded-lg border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-[#7C3AED]"
         />
       </div>

@@ -122,7 +122,7 @@ export const PAGE_METADATA = {
   'opportunities-it-intern': {
     title: 'SDE / IT Intern Opportunity | Invio by Timrio',
     description:
-      'Apply for the Invio SDE / IT Intern opportunity at Timrio. Explore the Invio website, share bugs and improvement suggestions, and we will connect if we like your suggestions.',
+      'Apply for the Invio SDE / IT Intern opportunity at Timrio. Test the Invio desktop application and website, share bugs and improvement suggestions, and we will connect if we like your suggestions.',
     canonical: `${BASE_URL}/opportunities/it-intern`,
     keywords:
       'Invio SDE intern, Timrio IT internship, software engineering intern, website review task, bug hunting internship',

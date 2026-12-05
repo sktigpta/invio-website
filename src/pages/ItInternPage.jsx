@@ -53,7 +53,7 @@ export function ItInternPage() {
               Invio by Timrio
             </div>
             <p className="text-xs text-slate-600 leading-relaxed">
-              Apply for our SDE / IT Intern role by reviewing the live Invio website and sharing practical bugs or improvements.
+              Apply for our SDE / IT Intern role by testing the Invio desktop application and website, then sharing practical bugs or improvements.
             </p>
           </div>
           <a
@@ -101,9 +101,13 @@ export function ItInternPage() {
         </ul>
 
         <h2 className="text-sm font-semibold text-slate-900 pt-3">
-          3. How to Apply (Website Review Task)
+          3. How to Apply (Desktop App &amp; Website Review)
         </h2>
         <ol className="list-decimal pl-5 space-y-1.5">
+          <li>
+            <strong>Test the Invio desktop application (most important):</strong>{' '}
+            <Link to="/download" className="text-[#7C3AED] hover:underline font-medium">Download Invio</Link> on Windows, macOS, or Linux and test real workflows such as invoice creation, GST tax calculation, customer/product inventory, thermal receipt printing, POS extensions, and offline SQLite behavior.
+          </li>
           <li>
             <strong>Explore the website thoroughly:</strong> Browse{' '}
             <Link to="/" className="text-[#7C3AED] hover:underline font-medium">Home</Link>,{' '}
@@ -114,7 +118,7 @@ export function ItInternPage() {
             <Link to="/tools" className="text-[#7C3AED] hover:underline font-medium">Free Tools</Link> across mobile and desktop screens.
           </li>
           <li>
-            <strong>Identify bugs &amp; improvements:</strong> Note functional bugs, broken or confusing flows, layout/alignment issues, accessibility gaps, copy improvements, or performance ideas (feel free to use AI tools to assist your review).
+            <strong>Identify bugs &amp; improvements:</strong> Note functional bugs, broken or confusing flows, layout/alignment issues, accessibility gaps, copy improvements, or performance ideas in the desktop app and website (feel free to use AI tools to assist your review).
           </li>
           <li>
             <strong>Optional exception (write on any platform):</strong> You can also write about Invio on any platform (blog, LinkedIn, Medium, YouTube, X, or GitHub) covering its features, improvements, and what else Invio can solve, and paste that link in the form below (optional).
@@ -128,7 +132,7 @@ export function ItInternPage() {
         </ol>
 
         <h2 className="text-sm font-semibold text-slate-900 pt-3">
-          4. Submit Your Application &amp; Website Suggestions
+          4. Submit Your Application &amp; Suggestions
         </h2>
         <ItInternApplicationForm />
 
