@@ -119,6 +119,17 @@ export const PAGE_METADATA = {
     parentCategory: 'Opportunities',
     parentUrl: `${BASE_URL}/opportunities/affiliate`,
   },
+  'opportunities-it-intern': {
+    title: 'SDE / IT Intern Opportunity | Invio by Timrio',
+    description:
+      'Apply for the Invio SDE / IT Intern opportunity at Timrio. Explore the Invio website, share bugs and improvement suggestions, and we will connect if we like your suggestions.',
+    canonical: `${BASE_URL}/opportunities/it-intern`,
+    keywords:
+      'Invio SDE intern, Timrio IT internship, software engineering intern, website review task, bug hunting internship',
+    schemaType: 'WebPage',
+    parentCategory: 'Opportunities',
+    parentUrl: `${BASE_URL}/opportunities/it-intern`,
+  },
   changelog: {
     title: 'Changelog & Release Notes – Invio Desktop | Invio',
     description:

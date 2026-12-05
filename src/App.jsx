@@ -31,6 +31,7 @@ const LazyPages = {
   GstBillingSoftwarePage: lazy(PAGE_LOADERS.GstBillingSoftwarePage),
   PosBillingSoftwarePage: lazy(PAGE_LOADERS.PosBillingSoftwarePage),
   AffiliateProgramPage: lazy(PAGE_LOADERS.AffiliateProgramPage),
+  ItInternPage: lazy(PAGE_LOADERS.ItInternPage),
   NotFoundPage: lazy(PAGE_LOADERS.NotFoundPage),
 };
 
@@ -76,6 +77,7 @@ export function App({ pageComponents = LazyPages }) {
     GstBillingSoftwarePage,
     PosBillingSoftwarePage,
     AffiliateProgramPage,
+    ItInternPage,
     NotFoundPage,
   } = pageComponents;
 
@@ -133,6 +135,7 @@ export function App({ pageComponents = LazyPages }) {
                 <Route path="/contact" element={<ContactPage />} />
                 <Route path="/opportunities" element={<Navigate to="/opportunities/affiliate" replace />} />
                 <Route path="/opportunities/affiliate" element={<AffiliateProgramPage />} />
+                <Route path="/opportunities/it-intern" element={<ItInternPage />} />
                 <Route path="/report-bug" element={<ReportBugPage />} />
                 <Route path="/bugs" element={<Navigate to="/report-bug" replace />} />
                 <Route path="/bug-report" element={<Navigate to="/report-bug" replace />} />

@@ -24,6 +24,7 @@ export const PAGE_LOADERS = {
   GstBillingSoftwarePage: () => import('../pages/GstBillingSoftwarePage'),
   PosBillingSoftwarePage: () => import('../pages/PosBillingSoftwarePage'),
   AffiliateProgramPage: () => import('../pages/AffiliateProgramPage'),
+  ItInternPage: () => import('../pages/ItInternPage'),
   NotFoundPage: () => import('../pages/NotFoundPage'),
 };
 
@@ -49,6 +50,9 @@ export function preloadRouteForPath(pathname = '/') {
   if (clean === '/pos-billing-software') return PAGE_LOADERS.PosBillingSoftwarePage();
   if (clean === '/opportunities' || clean === '/opportunities/affiliate') {
     return PAGE_LOADERS.AffiliateProgramPage();
+  }
+  if (clean === '/opportunities/it-intern') {
+    return PAGE_LOADERS.ItInternPage();
   }
   if (clean === '/docs' || clean.startsWith('/docs/') || clean === '/doc' || clean.startsWith('/doc/')) {
     return PAGE_LOADERS.DocsPage();

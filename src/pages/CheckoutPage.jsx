@@ -40,12 +40,6 @@ import { CheckoutMembershipSkeleton, Skeleton } from '../components/common/Skele
 // Deterministic feature index for SSR hydration consistency.
 const CHECKOUT_FEATURE_INDEX = 0;
 
-const DEFAULT_PRICES_BY_PLAN = {
-  plus: { monthly: 149, yearly: 999 },
-  pro: { monthly: 1299, yearly: 9999 },
-  enterprise: { monthly: 1299, yearly: 9999 },
-};
-
 function parsePrice(value) {
   if (value === null || value === undefined || value === '') return null;
   const parsed = Number(value);
@@ -78,10 +72,8 @@ export function CheckoutPage() {
   const [billingCycle, setBillingCycle] = useState(
     paramCycle === 'monthly' ? 'monthly' : 'yearly'
   );
-  const [prices, setPrices] = useState(
-    DEFAULT_PRICES_BY_PLAN[selectedPlanId] || DEFAULT_PRICES_BY_PLAN.plus
-  );
-  const [pricingLoading, setPricingLoading] = useState(false);
+  const [prices, setPrices] = useState({ monthly: null, yearly: null });
+  const [pricingLoading, setPricingLoading] = useState(true);
   const [pricingError, setPricingError] = useState('');
 
   // Discount & Coupon State
@@ -225,41 +217,38 @@ export function CheckoutPage() {
     return null;
   };
 
-  useEffect(() => {
-    let active = true;
-    setPrices(DEFAULT_PRICES_BY_PLAN[selectedPlanId] || DEFAULT_PRICES_BY_PLAN.plus);
-    setCouponApplied(null);
-    setCouponError('');
+  const loadLivePricing = (forceRefresh = false) => {
     setPricingLoading(true);
-
-    fetchSubscriptionPlans()
+    setPricingError('');
+    fetchSubscriptionPlans({ forceRefresh })
       .then((res) => {
-        if (!active) return;
         if (res.success && Array.isArray(res.plans)) {
           const targetPlan = res.plans.find((p) => String(p.id).toLowerCase() === selectedPlanId);
           if (targetPlan?.prices) {
             const monthly = parsePrice(targetPlan.prices.monthly);
             const yearly = parsePrice(targetPlan.prices.yearly);
             if (monthly !== null && yearly !== null) {
-              setPrices({
-                monthly,
-                yearly,
-              });
+              setPrices({ monthly, yearly });
               setPricingError('');
+              return;
             }
           }
         }
+        setPricingError('Unable to load live pricing.');
       })
       .catch(() => {
-        // Keep authoritative fallback prices
+        setPricingError('Unable to load live pricing.');
       })
       .finally(() => {
-        if (active) setPricingLoading(false);
+        setPricingLoading(false);
       });
+  };
 
-    return () => {
-      active = false;
-    };
+  useEffect(() => {
+    setPrices({ monthly: null, yearly: null });
+    setCouponApplied(null);
+    setCouponError('');
+    loadLivePricing(false);
   }, [selectedPlanId]);
 
   useEffect(() => {
@@ -1279,11 +1268,17 @@ export function CheckoutPage() {
                           )}
                         </div>
                         <span className="text-[11px] text-slate-500">
-                          ₹{prices.yearly} / year
-                          {effectiveMonthly !== null && (
-                            <span className="text-[10px] text-emerald-600 font-semibold ml-1">
-                              (₹{effectiveMonthly}/mo)
-                            </span>
+                          {pricingLoading || prices.yearly === null ? (
+                            <Skeleton className="h-3.5 w-20 rounded mt-0.5" />
+                          ) : (
+                            <>
+                              ₹{prices.yearly} / year
+                              {effectiveMonthly !== null && (
+                                <span className="text-[10px] text-emerald-600 font-semibold ml-1">
+                                  (₹{effectiveMonthly}/mo)
+                                </span>
+                              )}
+                            </>
                           )}
                         </span>
                       </button>
@@ -1297,7 +1292,13 @@ export function CheckoutPage() {
                         }`}
                       >
                         <span>Monthly</span>
-                        <span className="text-[11px] text-slate-500">₹{prices.monthly} / month</span>
+                        <span className="text-[11px] text-slate-500">
+                          {pricingLoading || prices.monthly === null ? (
+                            <Skeleton className="h-3.5 w-20 rounded mt-0.5" />
+                          ) : (
+                            <>₹{prices.monthly} / month</>
+                          )}
+                        </span>
                       </button>
                     </div>
                   </div>
@@ -1482,8 +1483,15 @@ export function CheckoutPage() {
                     </div>
                   )}
                   {pricingError && !payError && (
-                    <div className="mb-4 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-800">
-                      {pricingError} Refresh the page to try again.
+                    <div className="mb-4 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-800 flex items-center justify-between gap-2">
+                      <span>{pricingError}</span>
+                      <button
+                        type="button"
+                        onClick={() => loadLivePricing(true)}
+                        className="px-2.5 py-1 rounded-md bg-amber-900 text-white text-[11px] font-semibold shrink-0 cursor-pointer hover:bg-amber-800"
+                      >
+                        Retry
+                      </button>
                     </div>
                   )}
 

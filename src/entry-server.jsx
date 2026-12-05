@@ -23,6 +23,7 @@ import { OfflineBillingSoftwarePage } from './pages/OfflineBillingSoftwarePage';
 import { GstBillingSoftwarePage } from './pages/GstBillingSoftwarePage';
 import { PosBillingSoftwarePage } from './pages/PosBillingSoftwarePage';
 import { AffiliateProgramPage } from './pages/AffiliateProgramPage';
+import { ItInternPage } from './pages/ItInternPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 
 const SERVER_PAGES = {
@@ -46,6 +47,7 @@ const SERVER_PAGES = {
   GstBillingSoftwarePage,
   PosBillingSoftwarePage,
   AffiliateProgramPage,
+  ItInternPage,
   NotFoundPage,
 };
 

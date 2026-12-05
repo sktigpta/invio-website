@@ -110,55 +110,56 @@ export function AffiliateOnboardingForm() {
 
     return (
       <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5 space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
           <div>
             <div className="flex items-center gap-2">
-              <p className="text-xs sm:text-sm font-bold text-slate-900">{title}</p>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-100 text-emerald-800 uppercase">
+              <p className="text-sm font-semibold text-slate-900">{title}</p>
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600">
+                <span className="size-1.5 rounded-full bg-emerald-600" />
                 {partner.status}
               </span>
             </div>
-            <p className="text-[11px] text-slate-500 mt-0.5">
-              Referral ID: <strong className="text-slate-800">{partner.email}</strong> · Payout: <strong className="text-slate-800">{partner.payoutDestinationMasked}</strong>
+            <p className="text-xs text-slate-500 mt-1">
+              Referral ID: <span className="font-medium text-slate-800">{partner.email}</span> · Payout: <span className="font-medium text-slate-800">{partner.payoutDestinationMasked}</span>
             </p>
           </div>
           <button
             type="button"
             onClick={() => handleLookup(null, partner.email)}
             disabled={lookupLoading}
-            className="h-8 px-3 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-medium text-slate-700 shrink-0 self-start sm:self-auto cursor-pointer"
+            className="h-8 px-3 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-medium text-slate-700 shrink-0 self-start sm:self-auto cursor-pointer"
           >
-            {lookupLoading ? 'Refreshing...' : 'Refresh Dashboard'}
+            {lookupLoading ? 'Refreshing...' : 'Refresh'}
           </button>
         </div>
 
         {/* Transparent Sales & Earnings Breakdown */}
-        <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-xs">
-          <div className="rounded-lg border border-slate-200 bg-slate-50/70 p-2.5">
-            <span className="text-[10px] uppercase tracking-wider text-slate-500 block">Attempted</span>
-            <strong className="text-sm text-slate-900 tabular-nums">{partner.attemptedCount ?? 0}</strong>
+        <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs">
+          <div className="rounded-lg border border-slate-200 bg-slate-50/60 p-3">
+            <span className="text-xs text-slate-500 block">Attempted</span>
+            <strong className="text-sm font-semibold text-slate-900 tabular-nums mt-0.5 block">{partner.attemptedCount ?? 0}</strong>
           </div>
-          <div className="rounded-lg border border-slate-200 bg-slate-50/70 p-2.5">
-            <span className="text-[10px] uppercase tracking-wider text-slate-500 block">Paid Sales</span>
-            <strong className="text-sm text-slate-900 tabular-nums">
+          <div className="rounded-lg border border-slate-200 bg-slate-50/60 p-3">
+            <span className="text-xs text-slate-500 block">Paid sales</span>
+            <strong className="text-sm font-semibold text-slate-900 tabular-nums mt-0.5 block">
               {partner.paidCount ?? partner.totalReferrals ?? 0} · ₹{(partner.totalSalesRupees ?? 0).toFixed(2)}
             </strong>
           </div>
-          <div className="rounded-lg border border-purple-200 bg-purple-50/60 p-2.5">
-            <span className="text-[10px] uppercase tracking-wider text-purple-700 block">Total Earned (30%)</span>
-            <strong className="text-sm text-purple-900 tabular-nums">
+          <div className="rounded-lg border border-slate-200 bg-slate-50/60 p-3">
+            <span className="text-xs text-slate-500 block">Total earned (30%)</span>
+            <strong className="text-sm font-semibold text-slate-900 tabular-nums mt-0.5 block">
               ₹{(partner.totalCommissionRupees ?? 0).toFixed(2)}
             </strong>
           </div>
-          <div className="rounded-lg border border-amber-200 bg-amber-50/60 p-2.5">
-            <span className="text-[10px] uppercase tracking-wider text-amber-800 block">Unpaid / Pending</span>
-            <strong className="text-sm text-amber-900 tabular-nums">
+          <div className="rounded-lg border border-slate-200 bg-slate-50/60 p-3">
+            <span className="text-xs text-slate-500 block">Unpaid pending</span>
+            <strong className="text-sm font-semibold text-slate-900 tabular-nums mt-0.5 block">
               ₹{(partner.unpaidCommissionRupees ?? 0).toFixed(2)}
             </strong>
           </div>
-          <div className="rounded-lg border border-emerald-200 bg-emerald-50/60 p-2.5 col-span-2 sm:col-span-1">
-            <span className="text-[10px] uppercase tracking-wider text-emerald-800 block">Paid Out</span>
-            <strong className="text-sm text-emerald-900 tabular-nums">
+          <div className="rounded-lg border border-slate-200 bg-slate-50/60 p-3 col-span-2 sm:col-span-1">
+            <span className="text-xs text-slate-500 block">Paid out</span>
+            <strong className="text-sm font-semibold text-slate-900 tabular-nums mt-0.5 block">
               ₹{(partner.paidCommissionRupees ?? 0).toFixed(2)}
             </strong>
           </div>
@@ -176,58 +177,59 @@ export function AffiliateOnboardingForm() {
           <button
             type="button"
             onClick={() => handleCopyLink(partner.referralLink)}
-            className="h-9 px-3.5 rounded-lg bg-[#7C3AED] hover:bg-[#6D28D9] text-white text-xs font-semibold shrink-0 transition-colors cursor-pointer"
+            className="h-9 px-4 rounded-lg bg-[#7C3AED] hover:bg-[#6D28D9] text-white text-xs font-medium shrink-0 transition-colors cursor-pointer"
           >
-            {copied ? 'Copied Link' : 'Copy Referral Link'}
+            {copied ? 'Copied link' : 'Copy referral link'}
           </button>
         </div>
 
         {/* Transparent Referral & Payout Ledger */}
-        <div className="space-y-1.5">
-          <p className="text-[11px] font-semibold text-slate-800">
-            Transparent Referral &amp; Payout Activity
+        <div className="space-y-2">
+          <p className="text-xs font-semibold text-slate-800">
+            Referral and payout activity
           </p>
           {referrals.length === 0 ? (
             <div className="rounded-lg border border-dashed border-slate-200 p-3 text-xs text-slate-500">
-              No referral checkouts recorded yet. Share your link or ask buyers to enter <strong>{partner.email}</strong> at checkout — every attempted, paid, and unpaid order will appear here automatically.
+              No referral checkouts recorded yet. Share your link or ask buyers to enter <strong className="text-slate-700">{partner.email}</strong> at checkout.
             </div>
           ) : (
             <div className="overflow-x-auto rounded-lg border border-slate-200">
-              <table className="w-full text-left text-[11px] border-collapse">
-                <thead className="bg-slate-50 border-b border-slate-200 text-slate-700">
+              <table className="w-full text-left text-xs border-collapse">
+                <thead className="bg-slate-50 border-b border-slate-200 text-slate-600">
                   <tr>
-                    <th className="py-2 px-2.5 font-semibold">Date</th>
-                    <th className="py-2 px-2.5 font-semibold">Customer</th>
-                    <th className="py-2 px-2.5 font-semibold">Order / Payment</th>
-                    <th className="py-2 px-2.5 font-semibold">Sale</th>
-                    <th className="py-2 px-2.5 font-semibold">30% Comm.</th>
-                    <th className="py-2 px-2.5 font-semibold">Order Status</th>
-                    <th className="py-2 px-2.5 font-semibold">Payout</th>
-                    <th className="py-2 px-2.5 font-semibold">Details / Issue</th>
+                    <th className="py-2 px-3 font-medium">Date</th>
+                    <th className="py-2 px-3 font-medium">Customer</th>
+                    <th className="py-2 px-3 font-medium">Reference</th>
+                    <th className="py-2 px-3 font-medium text-right">Sale</th>
+                    <th className="py-2 px-3 font-medium text-right">Commission</th>
+                    <th className="py-2 px-3 font-medium">Order</th>
+                    <th className="py-2 px-3 font-medium">Payout</th>
+                    <th className="py-2 px-3 font-medium">Note</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 text-slate-700">
                   {referrals.map((r) => (
                     <tr key={r.id}>
-                      <td className="py-2 px-2.5 whitespace-nowrap">{formatDate(r.createdAt)}</td>
-                      <td className="py-2 px-2.5 whitespace-nowrap">{r.buyerEmailMasked}</td>
-                      <td className="py-2 px-2.5 font-mono text-[10px] whitespace-nowrap">
+                      <td className="py-2 px-3 whitespace-nowrap">{formatDate(r.createdAt)}</td>
+                      <td className="py-2 px-3 whitespace-nowrap">{r.buyerEmailMasked}</td>
+                      <td className="py-2 px-3 font-mono text-[11px] whitespace-nowrap">
                         {r.paymentId || r.orderId || '—'}
                       </td>
-                      <td className="py-2 px-2.5 tabular-nums whitespace-nowrap">₹{r.saleRupees.toFixed(2)}</td>
-                      <td className="py-2 px-2.5 tabular-nums font-semibold text-slate-900 whitespace-nowrap">
+                      <td className="py-2 px-3 tabular-nums text-right whitespace-nowrap">₹{r.saleRupees.toFixed(2)}</td>
+                      <td className="py-2 px-3 tabular-nums text-right font-medium text-slate-900 whitespace-nowrap">
                         ₹{r.commissionRupees.toFixed(2)}
                       </td>
-                      <td className="py-2 px-2.5 whitespace-nowrap">
-                        <span
-                          className={`px-1.5 py-0.5 rounded text-[10px] font-semibold ${
-                            r.paymentStatus === 'paid'
-                              ? 'bg-emerald-100 text-emerald-800'
-                              : r.paymentStatus === 'failed'
-                              ? 'bg-rose-100 text-rose-800'
-                              : 'bg-slate-100 text-slate-700'
-                          }`}
-                        >
+                      <td className="py-2 px-3 whitespace-nowrap">
+                        <span className="inline-flex items-center gap-1.5 text-xs">
+                          <span
+                            className={`size-1.5 rounded-full ${
+                              r.paymentStatus === 'paid'
+                                ? 'bg-emerald-600'
+                                : r.paymentStatus === 'failed'
+                                ? 'bg-rose-600'
+                                : 'bg-slate-400'
+                            }`}
+                          />
                           {r.paymentStatus === 'paid'
                             ? 'Paid'
                             : r.paymentStatus === 'failed'
@@ -235,16 +237,8 @@ export function AffiliateOnboardingForm() {
                             : 'Attempted'}
                         </span>
                       </td>
-                      <td className="py-2 px-2.5 whitespace-nowrap">
-                        <span
-                          className={`px-1.5 py-0.5 rounded text-[10px] font-semibold ${
-                            r.payoutStatus === 'paid'
-                              ? 'bg-emerald-100 text-emerald-800'
-                              : r.payoutStatus === 'pending'
-                              ? 'bg-amber-100 text-amber-800'
-                              : 'bg-slate-100 text-slate-500'
-                          }`}
-                        >
+                      <td className="py-2 px-3 whitespace-nowrap">
+                        <span className="text-xs text-slate-700">
                           {r.payoutStatus === 'paid'
                             ? 'Paid'
                             : r.payoutStatus === 'pending'
@@ -252,7 +246,7 @@ export function AffiliateOnboardingForm() {
                             : '—'}
                         </span>
                       </td>
-                      <td className="py-2 px-2.5 text-slate-600 min-w-[180px]">
+                      <td className="py-2 px-3 text-slate-500 min-w-[180px]">
                         {r.issueNote || '—'}
                       </td>
                     </tr>

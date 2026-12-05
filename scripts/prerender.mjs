@@ -21,6 +21,7 @@ const ROUTES = [
   { url: '/faq', outFile: 'faq.html', seoKey: 'faq' },
   { url: '/contact', outFile: 'contact.html', seoKey: 'contact' },
   { url: '/opportunities/affiliate', outFile: 'opportunities/affiliate.html', seoKey: 'opportunities-affiliate' },
+  { url: '/opportunities/it-intern', outFile: 'opportunities/it-intern.html', seoKey: 'opportunities-it-intern' },
   { url: '/report-bug', outFile: 'report-bug.html', seoKey: 'report-bug' },
   { url: '/privacy-policy', outFile: 'privacy-policy.html', seoKey: 'privacy' },
   { url: '/terms', outFile: 'terms.html', seoKey: 'terms' },

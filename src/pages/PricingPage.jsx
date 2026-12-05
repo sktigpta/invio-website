@@ -6,6 +6,7 @@ import { DownloadCta } from '../components/DownloadCta';
 import { FaqAccordion } from '../components/FaqAccordion';
 import { useDownloadModal } from '../context/DownloadModalContext';
 import { fetchSubscriptionPlans } from '../services/paymentService';
+import { PricingCardSkeleton, Skeleton } from '../components/common/Skeleton';
 import { PRICING_FAQS } from '../data/faqData';
 
 function parsePrice(value) {
@@ -51,8 +52,8 @@ const DEFAULT_PLANS_STATE = {
     id: 'plus',
     name: 'Plus',
     description: 'Extra tools for busy counters, receipt printers, and restaurants.',
-    priceMonthly: 149,
-    priceYearly: 999,
+    priceMonthly: null,
+    priceYearly: null,
     badge: 'Most Popular',
     ctaText: 'Get Invio Plus',
     ctaLink: '/download',
@@ -71,8 +72,8 @@ const DEFAULT_PLANS_STATE = {
     id: 'pro',
     name: 'Pro',
     description: 'For larger teams and multiple cashiers. Coming soon.',
-    priceMonthly: 1299,
-    priceYearly: 9999,
+    priceMonthly: null,
+    priceYearly: null,
     badge: 'Coming Soon',
     ctaText: 'Coming Soon',
     ctaLink: '#',
@@ -106,6 +107,7 @@ export function PricingPage() {
     paramCycle === 'monthly' ? 'monthly' : 'yearly'
   );
   const [plansData, setPlansData] = useState(DEFAULT_PLANS_STATE);
+  const [plansLoading, setPlansLoading] = useState(true);
   const [plansError, setPlansError] = useState('');
   const plusSavings = getYearlySavings(
     plansData.plus.priceMonthly,
@@ -116,10 +118,47 @@ export function PricingPage() {
     plansData.pro.priceYearly
   );
 
+  const loadPlans = async (forceRefresh = false) => {
+    setPlansLoading(true);
+    setPlansError('');
+    try {
+      const res = await fetchSubscriptionPlans({ forceRefresh });
+      if (res.success && Array.isArray(res.plans)) {
+        setPlansData((prev) => {
+          const updated = { ...prev };
+          res.plans.forEach((p) => {
+            const planKey = String(p.id).toLowerCase();
+            if (updated[planKey]) {
+              const parsedMonthly = parsePrice(p.prices?.monthly);
+              const parsedYearly = parsePrice(p.prices?.yearly);
+              updated[planKey] = {
+                ...updated[planKey],
+                name: p.name || updated[planKey].name,
+                description: p.description || updated[planKey].description,
+                priceMonthly: parsedMonthly !== null ? parsedMonthly : updated[planKey].priceMonthly,
+                priceYearly: parsedYearly !== null ? parsedYearly : updated[planKey].priceYearly,
+              };
+            }
+          });
+          return updated;
+        });
+      } else {
+        setPlansError(res.error || 'Unable to load latest pricing.');
+      }
+    } catch {
+      setPlansError('Unable to load latest pricing.');
+    } finally {
+      setPlansLoading(false);
+    }
+  };
+
   useEffect(() => {
     applySEO('pricing');
     window.scrollTo(0, 0);
+    loadPlans(false);
+  }, []);
 
+  useEffect(() => {
     // If query params specified auto-checkout or a purchasable plan, redirect to dedicated /checkout page
     // Pro / Enterprise are marked Coming Soon on PricingPage, so only Plus is purchasable.
     if (isAutoCheckout || (paramPlan && paramPlan.toLowerCase() === 'plus')) {
@@ -128,46 +167,7 @@ export function PricingPage() {
       redirectParams.set('cycle', paramCycle || 'yearly');
       if (paramEmail) redirectParams.set('email', paramEmail);
       navigate(`/checkout?${redirectParams.toString()}`, { replace: true });
-      return;
     }
-
-    let active = true;
-
-    // Fetch dynamic plan catalog and live prices from backend API (/api/account/plans)
-    const loadPlans = async () => {
-      try {
-        const res = await fetchSubscriptionPlans();
-        if (!active) return;
-        if (res.success && Array.isArray(res.plans)) {
-          setPlansData((prev) => {
-            const updated = { ...prev };
-            res.plans.forEach((p) => {
-              const planKey = String(p.id).toLowerCase();
-              if (updated[planKey]) {
-                const parsedMonthly = parsePrice(p.prices?.monthly);
-                const parsedYearly = parsePrice(p.prices?.yearly);
-                updated[planKey] = {
-                  ...updated[planKey],
-                  name: p.name || updated[planKey].name,
-                  description: p.description || updated[planKey].description,
-                  priceMonthly: parsedMonthly !== null ? parsedMonthly : updated[planKey].priceMonthly,
-                  priceYearly: parsedYearly !== null ? parsedYearly : updated[planKey].priceYearly,
-                };
-              }
-            });
-            return updated;
-          });
-          setPlansError('');
-        }
-      } catch {
-        // Retain authoritative fallback prices
-      }
-    };
-
-    loadPlans();
-    return () => {
-      active = false;
-    };
   }, [isAutoCheckout, paramPlan, paramCycle, paramEmail, searchParams, navigate]);
 
   return (
@@ -215,19 +215,38 @@ export function PricingPage() {
             <span className={`text-[10px] px-1.5 py-0.5 rounded-full font-bold ${
               billingCycle === 'yearly' ? 'bg-white/20 text-white' : 'bg-purple-100 text-[#7C3AED]'
             }`}>
-              {plusSavings === null ? 'Annual pricing' : `Save ${plusSavings}%`}
+              {plansLoading ? (
+                <Skeleton className="h-3 w-14 rounded-full inline-block align-middle" />
+              ) : plusSavings === null ? (
+                'Annual pricing'
+              ) : (
+                `Save ${plusSavings}%`
+              )}
             </span>
           </button>
         </div>
       </div>
 
       {/* 3-Column Pricing Grid (Free, Plus, Pro) */}
-      {plansData.plus.priceMonthly === null || plansData.plus.priceYearly === null ? (
-        <div className="my-8 rounded-2xl border border-amber-200 bg-amber-50 p-6 text-center">
+      {plansLoading ? (
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 my-8 items-stretch" aria-busy="true" aria-label="Loading pricing plans">
+          <PricingCardSkeleton />
+          <PricingCardSkeleton isFeatured />
+          <PricingCardSkeleton />
+        </div>
+      ) : plansData.plus.priceMonthly === null || plansData.plus.priceYearly === null ? (
+        <div className="my-8 rounded-2xl border border-amber-200 bg-amber-50 p-6 text-center space-y-2.5">
           <p className="text-sm font-semibold text-amber-900">
             {plansError || 'Pricing is temporarily unavailable.'}
           </p>
-          <p className="mt-1 text-xs text-amber-800">Refresh the page to load the latest prices.</p>
+          <p className="text-xs text-amber-800">Click retry to fetch the latest live prices.</p>
+          <button
+            type="button"
+            onClick={() => loadPlans(true)}
+            className="h-8 px-4 rounded-lg bg-[#7C3AED] hover:bg-[#6D28D9] text-white text-xs font-semibold inline-flex items-center justify-center cursor-pointer transition-colors"
+          >
+            Retry
+          </button>
         </div>
       ) : (
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 my-8 items-stretch">

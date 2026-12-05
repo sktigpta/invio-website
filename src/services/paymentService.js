@@ -20,30 +20,86 @@ function apiBase() {
   }
 }
 
-/**
- * Fetches public plan pricing from the backend catalog (GET /api/account/plans).
- * This is the single source of truth for subscription prices.
- */
-export async function fetchSubscriptionPlans() {
-  const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 8000);
-  try {
-    const response = await fetch(`${apiBase()}/api/account/plans`, {
-      method: 'GET',
-      cache: 'no-store',
-      headers: { Accept: 'application/json' },
-      signal: controller.signal,
-    });
-    const data = await response.json().catch(() => ({}));
-    if (response.ok && data && data.success && Array.isArray(data.plans)) {
-      return { success: true, plans: data.plans };
-    }
-    return { success: false, error: (data && data.error) || 'Could not load plans from server.' };
-  } catch {
-    return { success: false, error: 'Could not reach the server.' };
-  } finally {
-    clearTimeout(timeoutId);
+const PLANS_CACHE_KEY = 'invio_plans_cache_v1';
+const PLANS_CACHE_TTL_MS = 60_000;
+let memoryPlansCache = null;
+let inflightPlansPromise = null;
+
+function readCachedPlans() {
+  const now = Date.now();
+  if (memoryPlansCache && now - memoryPlansCache.ts < PLANS_CACHE_TTL_MS) {
+    return memoryPlansCache.plans;
   }
+  try {
+    if (typeof sessionStorage !== 'undefined') {
+      const raw = sessionStorage.getItem(PLANS_CACHE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.plans) && now - Number(parsed.ts || 0) < PLANS_CACHE_TTL_MS) {
+          memoryPlansCache = { ts: parsed.ts, plans: parsed.plans };
+          return parsed.plans;
+        }
+      }
+    }
+  } catch {
+    // Ignore storage access errors
+  }
+  return null;
+}
+
+function writeCachedPlans(plans) {
+  const entry = { ts: Date.now(), plans };
+  memoryPlansCache = entry;
+  try {
+    if (typeof sessionStorage !== 'undefined') {
+      sessionStorage.setItem(PLANS_CACHE_KEY, JSON.stringify(entry));
+    }
+  } catch {
+    // Ignore storage quota/access errors
+  }
+}
+
+/**
+ * Fetches public plan pricing from the backend catalog (GET /api/account/plans)
+ * with in-flight deduplication and a short-lived 60s session cache.
+ */
+export async function fetchSubscriptionPlans({ forceRefresh = false } = {}) {
+  if (!forceRefresh) {
+    const cached = readCachedPlans();
+    if (cached) {
+      return { success: true, plans: cached, cached: true };
+    }
+    if (inflightPlansPromise) {
+      return inflightPlansPromise;
+    }
+  }
+
+  const run = (async () => {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 8000);
+    try {
+      const response = await fetch(`${apiBase()}/api/account/plans`, {
+        method: 'GET',
+        cache: 'no-store',
+        headers: { Accept: 'application/json' },
+        signal: controller.signal,
+      });
+      const data = await response.json().catch(() => ({}));
+      if (response.ok && data && data.success && Array.isArray(data.plans)) {
+        writeCachedPlans(data.plans);
+        return { success: true, plans: data.plans };
+      }
+      return { success: false, error: (data && data.error) || 'Could not load plans from server.' };
+    } catch {
+      return { success: false, error: 'Could not reach the server.' };
+    } finally {
+      clearTimeout(timeoutId);
+      inflightPlansPromise = null;
+    }
+  })();
+
+  inflightPlansPromise = run;
+  return run;
 }
 
 /**

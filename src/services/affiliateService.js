@@ -43,6 +43,89 @@ export async function onboardAffiliatePartner(payload) {
 }
 
 /**
+ * Submits an SDE / IT Intern application through the unified /api/bugs intake route
+ * (logged to Google Sheets with category "opportunities-it-intern").
+ */
+export async function submitItInternApplication(payload) {
+  const fullName = String(payload?.fullName || '').trim();
+  const email = String(payload?.email || '').trim().toLowerCase();
+  const phone = String(payload?.phone || '').trim();
+  const city = String(payload?.city || '').trim();
+  const portfolioUrl = String(payload?.portfolioUrl || '').trim();
+  const postUrl = String(payload?.postUrl || '').trim();
+  const websiteArea = String(payload?.websiteArea || 'Overall Website').trim();
+  const suggestions = String(payload?.suggestions || '').trim();
+
+  if (!fullName || fullName.length < 2) {
+    return { success: false, error: 'Please enter your full name.' };
+  }
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+    return { success: false, error: 'Please enter a valid email address so we can connect with you.' };
+  }
+  if (!suggestions || suggestions.length < 20) {
+    return {
+      success: false,
+      error: 'Please share meaningful bug findings or improvement suggestions (at least 20 characters).',
+    };
+  }
+
+  const descriptionLines = [
+    `Applicant: ${fullName}`,
+    `Email: ${email}`,
+    ...(phone ? [`Phone / WhatsApp: ${phone}`] : []),
+    ...(city ? [`City / College: ${city}`] : []),
+    ...(portfolioUrl ? [`Portfolio / GitHub: ${portfolioUrl}`] : []),
+    ...(postUrl ? [`Published Post / Write-Up: ${postUrl}`] : []),
+    `Reviewed Area: ${websiteArea}`,
+    '',
+    'Suggestions & Bug Findings:',
+    suggestions,
+  ].join('\n');
+
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 10000);
+  try {
+    const response = await fetch(`${apiBase()}/api/bugs`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify({
+        title: `[SDE/IT Intern] ${websiteArea} - ${fullName}`.slice(0, 200),
+        category: 'opportunities-it-intern',
+        severity: 'medium',
+        os: 'web',
+        appVersion: '1.1.7',
+        email,
+        description: descriptionLines.slice(0, 5000),
+        stepsToReproduce: `Opportunity: /opportunities/it-intern | Area: ${websiteArea}`.slice(0, 5000),
+      }),
+      signal: controller.signal,
+    });
+    const data = await response.json().catch(() => ({}));
+    if (response.ok && data?.success) {
+      return {
+        success: true,
+        applicationId: data.ticketId || data?.report?.ticketId || '',
+        message: 'Thank you for your suggestions. We will review them and connect with you once if we like your suggestions.',
+      };
+    }
+    return {
+      success: false,
+      error: data?.error || 'Could not submit your intern application. Please check your details.',
+    };
+  } catch {
+    return {
+      success: false,
+      error: 'Could not reach the server. Please check your connection and try again.',
+    };
+  } finally {
+    clearTimeout(timeoutId);
+  }
+}
+
+/**
  * Validates whether an email belongs to an active registered Invio affiliate partner.
  */
 export async function validateAffiliateReferral(email, buyerEmail = '') {
